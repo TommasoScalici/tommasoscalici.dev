@@ -14,9 +14,9 @@ export const safeString = (minLength = 1, maxLength = 500) =>
 export const safeUrl = () =>
     z
         .string()
-        .regex(/^https:\/\/[^\s/$.?#].[^\s]*$/, { message: 'Must be a valid HTTPS URL' })
+        .regex(/^https:\/\/[^\s/$.?#].[^\s]*$/, { error: 'Must be a valid HTTPS URL' })
         .refine((url) => url.startsWith('https://'), {
-            message: 'URL must use HTTPS protocol for security',
+            error: 'URL must use HTTPS protocol for security',
         });
 
 // Helper for safe internal route or HTTPS URL validation
@@ -24,7 +24,7 @@ export const safeRouteOrUrl = (minLength = 1, maxLength = 500) =>
     z.union([
         safeUrl(),
         safeString(minLength, maxLength).refine((val) => val.startsWith('/'), {
-            message: 'Internal route must start with /',
+            error: 'Internal route must start with /',
         }),
     ]);
 
@@ -47,7 +47,7 @@ export const musicLinksSchema = z
         bandcamp: safeUrl().optional(),
     })
     .refine((links) => Object.values(links).some((link) => typeof link === 'string'), {
-        message: 'At least one music platform link must be provided',
+        error: 'At least one music platform link must be provided',
     });
 
 // Year validation (accepts current year +/- 10 years for releases)

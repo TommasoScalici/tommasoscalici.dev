@@ -78,7 +78,7 @@ const getIdentitySchema = (url: URL, image: string, worksForName = 'BC Soft S.r.
     ],
 });
 
-export const getMusicReleasesSchema = (origin: string) =>
+const getMusicReleasesSchema = (origin: string) =>
     rawReleases.map(({ slug, data }) => {
         const spotifyUrl = data.links?.spotify;
         const genres = data.genre

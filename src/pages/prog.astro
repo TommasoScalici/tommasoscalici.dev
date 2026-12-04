@@ -3,17 +3,16 @@ import SpotifyDeepLinkButton from '../components/common/SpotifyDeepLinkButton.as
 import SpotifyLandingLayout from '../layouts/SpotifyLandingLayout.astro';
 import { getPlaylistCover } from '../lib/spotify';
 
-const title = 'Modern Prog | Instrumental Metal';
-const description =
-    'The best Modern Instrumental Progressive Metal. Djent, Math Rock & Heavy Riffs.';
+const title = 'Instrumental Prog | Progressive Metal';
+const description = 'The best Instrumental Progressive Metal. Djent, Math Rock & Heavy Riffs.';
 const playlistId = '32xYNI24QWMWfSgG1xZgjI';
 
-// Fetch thumbnail at build time with cache and guaranteed fallback
-const coverImage = await getPlaylistCover(playlistId);
+// Resolve local playlist cover artwork
+const coverImage = getPlaylistCover(playlistId);
 ---
 
 <SpotifyLandingLayout title={title} description={description} coverImage={coverImage} theme="prog">
-    <h1 class="mb-2 text-2xl font-extrabold uppercase tracking-wider">Modern Prog ⚡</h1>
+    <h1 class="mb-2 text-2xl font-extrabold uppercase tracking-wider">Instrumental Prog ⚡</h1>
     <p class="text-muted mb-7 text-sm leading-normal">
         The ultimate Progressive Instrumental collection.
         <br />
@@ -29,5 +28,5 @@ const coverImage = await getPlaylistCover(playlistId);
         .
     </p>
 
-    <SpotifyDeepLinkButton playlistId={playlistId} eventName="Modern Prog" />
+    <SpotifyDeepLinkButton playlistId={playlistId} eventName="Instrumental Prog" />
 </SpotifyLandingLayout>

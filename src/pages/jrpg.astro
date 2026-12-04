@@ -8,8 +8,8 @@ const description =
     'Epic symphonic, orchestral, and heavy battle themes from anime, JRPGs, and game soundtracks.';
 const playlistId = '0B9L4giAynskXuohTu4MgI';
 
-// Fetch thumbnail at build time with cache and guaranteed fallback
-const coverImage = await getPlaylistCover(playlistId);
+// Resolve local playlist cover artwork
+const coverImage = getPlaylistCover(playlistId);
 ---
 
 <SpotifyLandingLayout title={title} description={description} coverImage={coverImage} theme="jrpg">

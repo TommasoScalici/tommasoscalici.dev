@@ -1,4 +1,4 @@
-name: CI/CD & Release
+name: CI/CD
 on:
     push:
         branches:
@@ -6,6 +6,7 @@ on:
     pull_request:
         branches:
             - main
+    workflow_dispatch:
 
 env:
     FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -54,40 +55,10 @@ jobs:
                   path: dist
                   retention-days: 1
 
-    release:
-        name: Semantic Release
-        needs: check
-        if: github.ref == 'refs/heads/main'
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write # to be able to publish a GitHub release
-            issues: write # to be able to comment on released issues
-            pull-requests: write # to be able to comment on released pull requests
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v6
-              with:
-                  fetch-depth: 0 # Required for semantic-release to analyze commits
-                  token: ${{ secrets.GITHUB_TOKEN }}
-
-            - name: Setup Node
-              uses: actions/setup-node@v6
-              with:
-                  node-version-file: '.nvmrc'
-                  cache: 'npm'
-
-            - name: Install dependencies
-              run: npm ci
-
-            - name: Release
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: npx semantic-release
-
     deploy:
         name: Deploy to Cloudflare Pages
-        needs: [check, release]
-        if: github.ref == 'refs/heads/main'
+        needs: check
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         runs-on: ubuntu-latest
         permissions:
             contents: read

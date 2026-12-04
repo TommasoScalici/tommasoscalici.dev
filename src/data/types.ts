@@ -34,23 +34,8 @@ export interface MusicRelease {
     releaseDate?: string;
     genre: string;
     coverImage: ImageMetadata;
-    coverImageSet?: {
-        avif: string;
-        webp: string;
-        png?: string;
-    };
     type: 'Album' | 'EP' | 'Single';
     links?: PlatformLinks;
     isUpcoming?: boolean; // New flag for 2026 release
     presaveLink?: string; // Optional pre-save link
-}
-
-export interface Bio {
-    heroTitle: string;
-    heroSubtitle: string;
-    description: string;
-    role: string;
-    title: string;
-    paragraph1: string;
-    paragraph2: string;
 }

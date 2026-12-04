@@ -7,8 +7,8 @@ const title = 'Coding Lofi | Focus Music for Devs';
 const description = 'Focus music designed for Developers. Python, JS, C++ & Deep Work.';
 const playlistId = '0yF9pJ62XkAgxDGMlbyenf';
 
-// Fetch thumbnail at build time with cache and guaranteed fallback
-const coverImage = await getPlaylistCover(playlistId);
+// Resolve local playlist cover artwork
+const coverImage = getPlaylistCover(playlistId);
 ---
 
 <SpotifyLandingLayout title={title} description={description} coverImage={coverImage} theme="lofi">

@@ -2,6 +2,5 @@ dist/
 .astro/
 node_modules/
 .wrangler/
-CHANGELOG.md
 package-lock.json
 wrangler.jsonc

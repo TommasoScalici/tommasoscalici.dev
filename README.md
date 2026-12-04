@@ -1,14 +1,14 @@
 # Tommaso Scalici - Personal Website
 
-![CI/CD & Release](https://github.com/TommasoScalici/tommasoscalici.dev/actions/workflows/ci.yml/badge.svg)
+![CI/CD](https://github.com/TommasoScalici/tommasoscalici.dev/actions/workflows/ci.yml/badge.svg)
 
 A personal portfolio website that bridges the worlds of software engineering and music composition. Built with modern web technologies, this site features a bilingual interface (English/Italian) and showcases both technical projects and musical releases.
 
 ## 🚀 Tech Stack
 
-- **Framework:** [Astro 5](https://astro.build) (SSG Mode)
+- **Framework:** [Astro 7](https://astro.build) (SSG Mode)
 - **UI Architecture:** Native Web Components (Vanilla TypeScript)
-- **Styling:** [Tailwind CSS 3](https://tailwindcss.com) & [Lucide Icons](https://lucide.dev)
+- **Styling:** [Tailwind CSS 4](https://tailwindcss.com) & [Lucide Icons](https://lucide.dev)
 - **Typography:** Inter & JetBrains Mono (via [@fontsource](https://fontsource.org))
 - **Deployment:** [Cloudflare Pages](https://pages.cloudflare.com) via GitHub Actions
 
@@ -40,14 +40,15 @@ A personal portfolio website that bridges the worlds of software engineering and
 
 All commands are run from the root of the project, from a terminal:
 
-| Command           | Action                                       |
-| :---------------- | :------------------------------------------- |
-| `npm install`     | Installs dependencies                        |
-| `npm run dev`     | Starts local dev server at `localhost:4321`  |
-| `npm run build`   | Build your production site to `./dist/`      |
-| `npm run preview` | Preview your build locally, before deploying |
-| `npm run check`   | Run Astro's TypeScript checker               |
-| `npm run lint`    | Run ESLint to verify code quality            |
+| Command                 | Action                                      |
+| :---------------------- | :------------------------------------------ |
+| `npm install`           | Installs dependencies                       |
+| `npm run dev`           | Starts local dev server at `localhost:4321` |
+| `npm run build`         | Build your production site to `./dist/`     |
+| `npm run preview:local` | Preview your build locally with Wrangler    |
+| `npm run check`         | Run Astro's TypeScript checker              |
+| `npm run lint`          | Run ESLint to verify code quality           |
+| `npm test`              | Run Vitest unit test suite                  |
 
 ## 📄 License
 

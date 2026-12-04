@@ -14,17 +14,6 @@ import {
     trackSchema,
     yearSchema,
 } from './content/schemas';
-import { getPlaylistCover } from './lib/spotify';
-
-export {
-    multilingualString,
-    musicLinksSchema,
-    safeRouteOrUrl,
-    safeString,
-    safeUrl,
-    trackSchema,
-    yearSchema,
-};
 
 // ============= COLLECTIONS =============
 
@@ -75,8 +64,7 @@ const music = defineCollection({
                     return !!data.links;
                 },
                 {
-                    message:
-                        'Upcoming releases must have presaveLink or links; released music must have links',
+                    error: 'Upcoming releases must have presaveLink or links; released music must have links',
                 },
             ),
 });
@@ -112,17 +100,9 @@ const playlists = defineCollection({
                     [key: string]: string | number | boolean | undefined;
                 }[];
 
-                // Fetch thumbnails for each playlist with caching & fallback
-                const enrichedPlaylists = await Promise.all(
-                    playlistData.map(async (playlist) => ({
-                        ...playlist,
-                        coverImage: await getPlaylistCover(playlist.spotifyId),
-                    })),
-                );
-
                 entries.push({
                     id: lang,
-                    playlists: enrichedPlaylists,
+                    playlists: playlistData,
                 });
             } catch (error) {
                 console.error(`Error loading playlists for ${lang}:`, error);
@@ -136,7 +116,6 @@ const playlists = defineCollection({
                 z.object({
                     title: safeString(1, 200),
                     description: safeString(10, 500),
-                    coverImage: safeRouteOrUrl(),
                     spotifyId: z
                         .string()
                         .trim()

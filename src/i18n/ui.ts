@@ -8,7 +8,6 @@ export const defaultLang = 'en';
 export const ui = {
     en: {
         'nav.home': 'Home',
-        'nav.about': 'About',
         'nav.projects': 'Projects',
         'nav.music': 'Music',
         'nav.playlists': 'Playlists',
@@ -62,7 +61,6 @@ export const ui = {
     },
     it: {
         'nav.home': 'Home',
-        'nav.about': 'Chi Sono',
         'nav.projects': 'Progetti',
         'nav.music': 'Musica',
         'nav.playlists': 'Playlist',
@@ -117,5 +115,3 @@ export const ui = {
         'aria.moreSocials': 'Altri Social',
     },
 } as const;
-
-export type TranslationKey = keyof typeof ui.en;

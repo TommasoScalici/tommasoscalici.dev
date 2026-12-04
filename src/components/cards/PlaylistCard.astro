@@ -2,10 +2,11 @@
 import { Picture } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
+import { getPlaylistCover } from '../../lib/spotify';
+
 interface Playlist {
     title: string;
     description: string;
-    coverImage: string;
     spotifyId: string;
     genre: string;
 }
@@ -16,6 +17,7 @@ interface Props {
 }
 
 const { playlist, t } = Astro.props;
+const coverImage = getPlaylistCover(playlist.spotifyId);
 ---
 
 <a
@@ -28,7 +30,7 @@ const { playlist, t } = Astro.props;
 >
     <!-- Background Image -->
     <Picture
-        src={playlist.coverImage}
+        src={coverImage}
         alt={playlist.title}
         width={400}
         height={400}

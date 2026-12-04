@@ -58,9 +58,6 @@ export default defineConfig({
             prefixDefaultLocale: false,
         },
     },
-    image: {
-        remotePatterns: [{ protocol: 'https' }],
-    },
     env: {
         schema: {
             PUBLIC_GA_ID: envField.string({

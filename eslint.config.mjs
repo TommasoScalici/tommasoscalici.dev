@@ -69,7 +69,6 @@ export default [
             'node_modules/**',
             'wrangler.jsonc',
             '.prettierrc.mjs',
-            'release.config.mjs',
             'eslint.config.mjs',
         ],
     },
