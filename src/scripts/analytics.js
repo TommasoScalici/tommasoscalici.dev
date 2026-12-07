@@ -97,17 +97,24 @@
 
         gtag('config', gaId, gtagConfig);
 
+        window.__loadGaScript = function () {
+            if (document.querySelector('script[src*="gtag/js?id=' + gaId + '"]')) return;
+            var script = document.createElement('script');
+            script.type = 'text/javascript';
+            script.async = true;
+            script.crossOrigin = 'anonymous';
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+            var firstScript = document.getElementsByTagName('script')[0];
+            if (firstScript && firstScript.parentNode) {
+                firstScript.parentNode.insertBefore(script, firstScript);
+            } else {
+                document.head.appendChild(script);
+            }
+        };
+
         // Optimization: Inherit consent -> load script with idle/interaction scheduling
         if (savedConsent === 'granted') {
-            scheduleSDKLoad(function () {
-                var script = document.createElement('script');
-                script.type = 'text/javascript';
-                script.async = true;
-                script.crossOrigin = 'anonymous';
-                script.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
-                var firstScript = document.getElementsByTagName('script')[0];
-                firstScript.parentNode.insertBefore(script, firstScript);
-            });
+            scheduleSDKLoad(window.__loadGaScript);
         }
     }
 
@@ -132,6 +139,55 @@
             }
         } catch (e) {}
 
+        var fbLoadPromise = null;
+        window.__loadFbPixel = function () {
+            if (typeof window.fbq === 'function' && typeof window.fbq.callMethod === 'function') {
+                return Promise.resolve(true);
+            }
+            if (fbLoadPromise) {
+                return fbLoadPromise;
+            }
+
+            fbLoadPromise = new Promise(function (resolve) {
+                var existing = document.querySelector('script[src*="fbevents.js"]');
+                if (existing) {
+                    existing.addEventListener(
+                        'load',
+                        function () {
+                            resolve(true);
+                        },
+                        { once: true },
+                    );
+                    existing.addEventListener(
+                        'error',
+                        function () {
+                            resolve(false);
+                        },
+                        { once: true },
+                    );
+                    return;
+                }
+
+                var t = document.createElement('script');
+                t.async = true;
+                t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+                t.onload = function () {
+                    resolve(true);
+                };
+                t.onerror = function () {
+                    resolve(false);
+                };
+                var s = document.getElementsByTagName('script')[0];
+                if (s && s.parentNode) {
+                    s.parentNode.insertBefore(t, s);
+                } else {
+                    document.head.appendChild(t);
+                }
+            });
+
+            return fbLoadPromise;
+        };
+
         if (savedConsent === 'revoke') {
             fbq('consent', 'revoke');
             fbq('set', 'autoConfig', false, fbPixelId);
@@ -143,11 +199,7 @@
             fbq('track', 'PageView');
 
             scheduleSDKLoad(function () {
-                var t = document.createElement('script');
-                t.async = true;
-                t.src = 'https://connect.facebook.net/en_US/fbevents.js';
-                var s = document.getElementsByTagName('script')[0];
-                s.parentNode.insertBefore(t, s);
+                window.__loadFbPixel();
             });
         }
     }

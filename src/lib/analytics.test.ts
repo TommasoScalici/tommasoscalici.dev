@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
-import { trackEvent } from './analytics';
+import { trackEvent, waitForPixelFlush } from './analytics';
 
 interface CustomWindow extends Omit<Window, 'ttq' | 'gtag' | 'fbq'> {
     gtag: Mock;
@@ -153,5 +153,152 @@ describe('analytics', () => {
         expect(window.gtag).toHaveBeenCalled();
         expect(window.ttq.track).toHaveBeenCalled();
         expect(window.fbq).not.toHaveBeenCalled();
+    });
+});
+
+describe('waitForPixelFlush', () => {
+    let storage: Record<string, string>;
+    let sessionStore: Record<string, string>;
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        storage = { 'user-consent': 'granted' };
+        sessionStore = {};
+
+        vi.stubGlobal('localStorage', {
+            getItem: vi.fn((key: string) => storage[key] || null),
+            setItem: vi.fn((key: string, value: string) => {
+                storage[key] = value;
+            }),
+            removeItem: vi.fn((key: string) => {
+                // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+                delete storage[key];
+            }),
+            clear: vi.fn(() => {
+                storage = {};
+            }),
+        });
+
+        vi.stubGlobal('sessionStorage', {
+            getItem: vi.fn((key: string) => sessionStore[key] || null),
+            setItem: vi.fn((key: string, value: string) => {
+                sessionStore[key] = value;
+            }),
+            removeItem: vi.fn((key: string) => {
+                // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+                delete sessionStore[key];
+            }),
+            clear: vi.fn(() => {
+                sessionStore = {};
+            }),
+        });
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.unstubAllGlobals();
+    });
+
+    it('returns immediately without loading pixel when consent is denied or pending', async () => {
+        const loadFbPixel = vi.fn(() => Promise.resolve(true));
+        vi.stubGlobal('window', { __loadFbPixel: loadFbPixel });
+
+        storage['user-consent'] = 'denied';
+        await waitForPixelFlush();
+        expect(loadFbPixel).not.toHaveBeenCalled();
+
+        storage['user-consent'] = 'pending';
+        await waitForPixelFlush();
+        expect(loadFbPixel).not.toHaveBeenCalled();
+    });
+
+    it('returns immediately when traffic_origin is tiktok', async () => {
+        const loadFbPixel = vi.fn(() => Promise.resolve(true));
+        vi.stubGlobal('window', { __loadFbPixel: loadFbPixel });
+        sessionStore.traffic_origin = 'tiktok';
+
+        await waitForPixelFlush();
+        expect(loadFbPixel).not.toHaveBeenCalled();
+    });
+
+    it('awaits __loadFbPixel and flushDelayMs when SDK is not yet loaded', async () => {
+        const loadFbPixel = vi.fn(() => Promise.resolve(true));
+        vi.stubGlobal('window', {
+            fbq: vi.fn(),
+            __loadFbPixel: loadFbPixel,
+        });
+
+        let resolved = false;
+        const promise = waitForPixelFlush({ sdkTimeoutMs: 1500, flushDelayMs: 300 }).then(() => {
+            resolved = true;
+        });
+
+        await Promise.resolve();
+        await Promise.resolve();
+        expect(loadFbPixel).toHaveBeenCalledTimes(1);
+        expect(resolved).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(299);
+        expect(resolved).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1);
+        await promise;
+        expect(resolved).toBe(true);
+    });
+
+    it('skips flushDelayMs when __loadFbPixel resolves false', async () => {
+        const loadFbPixel = vi.fn(() => Promise.resolve(false));
+        vi.stubGlobal('window', {
+            fbq: vi.fn(),
+            __loadFbPixel: loadFbPixel,
+        });
+
+        let resolved = false;
+        const promise = waitForPixelFlush({ sdkTimeoutMs: 1500, flushDelayMs: 300 }).then(() => {
+            resolved = true;
+        });
+
+        await promise;
+        expect(loadFbPixel).toHaveBeenCalledTimes(1);
+        expect(resolved).toBe(true);
+    });
+
+    it('resolves cleanly at sdkTimeoutMs if __loadFbPixel never settles', async () => {
+        const loadFbPixel = vi.fn(() => new Promise<boolean>(() => undefined));
+        vi.stubGlobal('window', {
+            fbq: vi.fn(),
+            __loadFbPixel: loadFbPixel,
+        });
+
+        let resolved = false;
+        const promise = waitForPixelFlush({ sdkTimeoutMs: 1500, flushDelayMs: 300 }).then(() => {
+            resolved = true;
+        });
+
+        await vi.advanceTimersByTimeAsync(1499);
+        expect(resolved).toBe(false);
+
+        await vi.advanceTimersByTimeAsync(1);
+        await promise;
+        expect(resolved).toBe(true);
+    });
+
+    it('skips __loadFbPixel and waits only flushDelayMs when fbq.callMethod is ready', async () => {
+        const loadFbPixel = vi.fn(() => Promise.resolve(true));
+        const fbqMock = Object.assign(vi.fn(), { callMethod: vi.fn() });
+        vi.stubGlobal('window', {
+            fbq: fbqMock,
+            __loadFbPixel: loadFbPixel,
+        });
+
+        let resolved = false;
+        const promise = waitForPixelFlush({ sdkTimeoutMs: 1500, flushDelayMs: 300 }).then(() => {
+            resolved = true;
+        });
+
+        expect(loadFbPixel).not.toHaveBeenCalled();
+        await vi.advanceTimersByTimeAsync(300);
+        await promise;
+        expect(resolved).toBe(true);
     });
 });

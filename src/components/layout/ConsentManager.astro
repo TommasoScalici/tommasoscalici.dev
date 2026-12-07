@@ -13,32 +13,15 @@
             if (consent === 'granted') {
                 if (typeof window.gtag === 'function') {
                     window.gtag('consent', 'update', gtagPayload);
-                    if (window.ANALYTICS_CONFIG && window.ANALYTICS_CONFIG.gaId) {
-                        var gaId = window.ANALYTICS_CONFIG.gaId;
-                        if (!document.querySelector('script[src*="gtag/js?id=' + gaId + '"]')) {
-                            var s = document.createElement('script');
-                            s.type = 'text/javascript';
-                            s.async = true;
-                            s.crossOrigin = 'anonymous';
-                            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
-                            var f = document.getElementsByTagName('script')[0];
-                            f.parentNode.insertBefore(s, f);
-                        }
+                    if (typeof window.__loadGaScript === 'function') {
+                        window.__loadGaScript();
                     }
                     if (isUpdate) window.gtag('event', 'page_view');
                 }
                 if (typeof window.fbq === 'function') {
                     window.fbq('consent', 'grant');
-                    if (window.ANALYTICS_CONFIG && window.ANALYTICS_CONFIG.fbPixelId) {
-                        var fbPixelId = window.ANALYTICS_CONFIG.fbPixelId;
-                        if (!document.querySelector('script[src*="fbevents.js"]')) {
-                            var fbScript = document.createElement('script');
-                            fbScript.async = true;
-                            fbScript.src = 'https://connect.facebook.net/en_US/fbevents.js';
-                            var fbFirstScript = document.getElementsByTagName('script')[0];
-                            fbFirstScript.parentNode.insertBefore(fbScript, fbFirstScript);
-                        }
-                        window.fbq('set', 'autoConfig', false, fbPixelId);
+                    if (typeof window.__loadFbPixel === 'function') {
+                        window.__loadFbPixel();
                     }
                     if (isUpdate) window.fbq('track', 'PageView');
                 }

@@ -62,3 +62,51 @@ export const trackEvent = (eventName: EventName, data?: EventData) => {
         window.ttq.track(ttName, ttData);
     }
 };
+
+export interface PixelFlushOptions {
+    sdkTimeoutMs?: number;
+    flushDelayMs?: number;
+}
+
+/**
+ * Ensures the Meta Pixel SDK has finished loading and gives pending network
+ * requests a short flush window before a mobile deep-link app switch.
+ */
+export const waitForPixelFlush = async (options?: PixelFlushOptions): Promise<void> => {
+    if (typeof window === 'undefined') return;
+    if (getConsent() !== 'granted') return;
+
+    const trafficOrigin = sessionStorage.getItem('traffic_origin');
+    if (trafficOrigin === 'tiktok') return;
+
+    const sdkTimeoutMs = options?.sdkTimeoutMs ?? 1500;
+    const flushDelayMs = options?.flushDelayMs ?? 300;
+
+    let sdkReady = typeof window.fbq?.callMethod === 'function';
+
+    if (!sdkReady && typeof window.__loadFbPixel === 'function') {
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+        try {
+            sdkReady = await Promise.race([
+                window.__loadFbPixel(),
+                new Promise<boolean>((resolve) => {
+                    timeoutId = setTimeout(() => {
+                        resolve(false);
+                    }, sdkTimeoutMs);
+                }),
+            ]);
+        } catch {
+            sdkReady = false;
+        } finally {
+            if (timeoutId !== undefined) {
+                clearTimeout(timeoutId);
+            }
+        }
+    }
+
+    if (sdkReady && flushDelayMs > 0) {
+        await new Promise<void>((resolve) => {
+            setTimeout(resolve, flushDelayMs);
+        });
+    }
+};

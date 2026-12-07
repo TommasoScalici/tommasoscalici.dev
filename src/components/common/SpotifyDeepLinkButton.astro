@@ -24,7 +24,7 @@ const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
 </a>
 
 <script>
-    import { trackEvent } from '../../lib/analytics';
+    import { trackEvent, waitForPixelFlush } from '../../lib/analytics';
     import { getConsent } from '../../lib/consent';
 
     class SpotifyDeepLinkManager {
@@ -62,6 +62,11 @@ const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
 
         #handleClick = (e: MouseEvent) => {
             const link = e.currentTarget as HTMLAnchorElement;
+            if (link.hasAttribute('data-navigating')) {
+                e.preventDefault();
+                return;
+            }
+
             const playlistId = link.getAttribute('data-playlist-id') || '';
             const eventName = link.getAttribute('data-event-name') || 'Spotify Playlist';
             const labelEl = link.querySelector('.label-text');
@@ -82,34 +87,56 @@ const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
                 link.removeAttribute('data-skip-intercept');
             }
 
+            link.setAttribute('data-navigating', 'true');
             if (labelEl) labelEl.textContent = 'Opening...';
             link.classList.add('cursor-wait', 'opacity-75');
 
             // 2. Fire unified conversion event (trackEvent checks consent internally)
             trackEvent('select_content', {
                 content_type: 'spotify_playlist',
+                content_ids: [playlistId],
                 item_id: playlistId,
                 content_name: eventName,
                 content_category: 'Spotify Playlist Deep Link',
             });
 
             const userAgent = navigator.userAgent || '';
+            const isAndroid = /Android/i.test(userAgent);
             const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+            const isMobile = isAndroid || isIOS;
 
-            // On iOS, fallback to web player if the app is not installed
-            if (isIOS) {
+            const scheduleReset = () => {
+                setTimeout(() => {
+                    link.removeAttribute('data-navigating');
+                    link.classList.remove('cursor-wait', 'opacity-75');
+                    if (labelEl) labelEl.textContent = 'OPEN IN SPOTIFY';
+                }, 2500);
+            };
+
+            const scheduleIosFallback = () => {
+                if (!isIOS) return;
                 const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
                 setTimeout(() => {
                     if (!document.hidden) {
                         window.location.href = webUrl;
                     }
                 }, 1500);
+            };
+
+            if (isMobile && getConsent() === 'granted') {
+                e.preventDefault();
+                const targetUrl = link.href;
+                void (async () => {
+                    await waitForPixelFlush({ sdkTimeoutMs: 1500, flushDelayMs: 300 });
+                    window.location.href = targetUrl;
+                    scheduleIosFallback();
+                    scheduleReset();
+                })();
+                return;
             }
 
-            setTimeout(() => {
-                link.classList.remove('cursor-wait', 'opacity-75');
-                if (labelEl) labelEl.textContent = 'OPEN IN SPOTIFY';
-            }, 2500);
+            scheduleIosFallback();
+            scheduleReset();
         };
     }
 

@@ -33,7 +33,12 @@ const { title, lang = 'en', gaId = PUBLIC_GA_ID, hideCookieBanner = false } = As
 
         <!-- Preconnect to analytics domains -->
         <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-        {ENABLE_FACEBOOK_PIXEL && <link rel="dns-prefetch" href="https://connect.facebook.net" />}
+        {ENABLE_FACEBOOK_PIXEL && (
+            <>
+                <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+                <link rel="preconnect" href="https://www.facebook.com" crossorigin />
+            </>
+        )}
         {ENABLE_TIKTOK_PIXEL && <link rel="dns-prefetch" href="https://analytics.tiktok.com" />}
 
         <AnalyticsHead

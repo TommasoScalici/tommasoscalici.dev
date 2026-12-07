@@ -29,4 +29,6 @@ interface Window {
         fbPixelId?: string;
         tiktokPixelId?: string;
     };
+    __loadFbPixel?: () => Promise<boolean>;
+    __loadGaScript?: () => void;
 }
