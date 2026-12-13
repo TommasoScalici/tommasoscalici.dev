@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 
@@ -122,16 +122,20 @@ const quickLinks = [
                         aria-hidden="true"
                     ></div>
                     <div class="border-surface bg-surface/40 relative h-full w-full overflow-hidden rounded-3xl border shadow-2xl">
-                        <Image
+                        <Picture
                             src={profileImage}
                             alt="Tommaso Scalici"
-                            widths={[192, 256, 320, 384, 576, 768, 1152]}
-                            sizes="(max-width: 640px) 208px, (max-width: 1024px) 256px, (max-width: 1280px) 320px, 384px"
+                            width={384}
+                            height={384}
+                            widths={[208, 320, 416, 544, 640, 768]}
+                            sizes="(max-width: 639px) 208px, (max-width: 1023px) 256px, (max-width: 1279px) 320px, 384px"
+                            formats={['avif', 'webp']}
+                            fallbackFormat="webp"
                             quality="mid"
-                            format="webp"
                             loading="eager"
                             fetchpriority="high"
                             transition:name="profile-image"
+                            pictureAttributes={{ class: 'block h-full w-full' }}
                             class="h-full w-full object-cover"
                         />
                     </div>
