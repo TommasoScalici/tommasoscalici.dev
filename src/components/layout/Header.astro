@@ -74,7 +74,7 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                         data-astro-scroll="manual"
                         data-astro-history="replace"
                         class="border-glass-border text-muted hover:border-primary/50 hover:text-primary bg-surface/60 flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors"
-                        aria-label={t['aria.switchLanguage'] || 'Switch Language'}
+                        aria-label={`${t['aria.switchLanguage'] || 'Switch Language'} (${lang === 'en' ? 'IT' : 'EN'})`}
                     >
                         <Icon name="lucide:languages" class="h-3.5 w-3.5" />
                         <span>{lang === 'en' ? 'IT' : 'EN'}</span>

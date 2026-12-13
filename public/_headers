@@ -5,6 +5,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Link: <https://tommasoscalici.dev/llms.txt>; rel="llms"
+  Link: <https://tommasoscalici.dev/.well-known/api-catalog.json>; rel="api-catalog"
+  Link: <https://tommasoscalici.dev/.well-known/openapi.yaml>; rel="service-desc"
 
 # Extended CSP for Spotify campaign landing pages only (Meta & TikTok opt-in pixels)
 /prog
@@ -25,12 +28,6 @@
 /jrpg/
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://analytics.tiktok.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.facebook.com https://www.google-analytics.com https://region1.google-analytics.com https://www.google.com https://www.google.it; connect-src 'self' https://connect.facebook.net https://www.google-analytics.com https://region1.google-analytics.com https://region1.analytics.google.com https://analytics.tiktok.com https://facebook.com https://www.facebook.com https://analytics-ipv6.tiktokw.us https://cloudflareinsights.com; font-src 'self' data:; frame-src 'self' https://open.spotify.com; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; upgrade-insecure-requests;
-
-# Agent Discovery Headers
-/*
-  Link: <https://tommasoscalici.dev/llms.txt>; rel="llms"
-  Link: <https://tommasoscalici.dev/.well-known/api-catalog.json>; rel="api-catalog"
-  Link: <https://tommasoscalici.dev/.well-known/openapi.yaml>; rel="service-desc"
 
 # Ensure correct MIME types for machine-readable files
 /sitemap-index.xml
