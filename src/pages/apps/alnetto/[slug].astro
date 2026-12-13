@@ -1,0 +1,37 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+
+import LegalLayout from '../../../layouts/LegalLayout.astro';
+
+export async function getStaticPaths() {
+    const allLegal = await getCollection('legal');
+    const alNettoDocs = allLegal.filter(
+        (doc: CollectionEntry<'legal'>) => doc.id.startsWith('alnetto/') && !doc.id.endsWith('it'),
+    );
+
+    return alNettoDocs.map((doc: CollectionEntry<'legal'>) => {
+        const slug = doc.id.split('/').pop() ?? '';
+        return {
+            params: { slug },
+            props: { doc },
+        };
+    });
+}
+
+interface Props {
+    doc: CollectionEntry<'legal'>;
+}
+
+const { doc } = Astro.props;
+const { Content } = await render(doc);
+---
+
+<LegalLayout
+    title={doc.data.title}
+    description={doc.data.description}
+    lang="en"
+    backHref="/apps/alnetto/"
+    backLabel="AlNetto"
+>
+    <Content />
+</LegalLayout>

@@ -15,12 +15,18 @@ export const ui = {
         'nav.contact': 'Contact',
         'nav.submitMusic': 'Submit your music!',
         'nav.skipToContent': 'Skip to content',
+        'nav.backToProjects': 'Back to Projects',
+        'nav.backToApp': 'Back to App',
         'footer.copyright': 'All rights reserved.',
         'footer.privacy': 'Privacy Policy',
         'footer.cookiePreferences': 'Cookie Preferences',
         'footer.llms': 'llms.txt',
         'dialog.choosePlatform': 'Choose your Platform',
+        'dialog.tracklist': 'Tracklist',
         'card.listenNow': 'Listen Now',
+        'card.listenAndTracklist': 'Listen & Tracklist',
+        'card.viewDetails': 'View details',
+        'card.tracks': 'tracks',
         'card.presave': 'Pre-save Now!',
         'card.playOnSpotify': 'PLAY ON SPOTIFY',
         'card.comingSoon': 'Coming Soon',
@@ -52,6 +58,16 @@ export const ui = {
         'section.projects.title': 'Featured Products',
         'section.projects.subtitle':
             'Published mobile apps and software built with privacy-first architecture.',
+        'domains.title': 'Core Engineering Domains',
+        'domains.enterprise.title': 'Enterprise & Cloud Architecture',
+        'domains.enterprise.desc':
+            'Mission-critical .NET, C#, Azure, and SharePoint systems designed for long-term maintainability and scale.',
+        'domains.mobile.title': 'Mobile & Product Engineering',
+        'domains.mobile.desc':
+            'Offline-first Android and Wear OS apps in Flutter and Dart, with local SQLite/Hive persistence and clean UX.',
+        'domains.ai.title': 'Cloud AI & Agentic Workflows',
+        'domains.ai.desc':
+            'Pragmatic Gemini and LLM integration, ephemeral OCR document extraction, and structured agent-ready APIs.',
         'section.music.title': 'Discography',
         'section.music.subtitle':
             'Progressive metal albums and EPs written, arranged, and produced independently.',
@@ -96,12 +112,18 @@ export const ui = {
         'nav.contact': 'Contatti',
         'nav.submitMusic': 'Invia la tua musica!',
         'nav.skipToContent': 'Vai al contenuto',
+        'nav.backToProjects': 'Torna ai Progetti',
+        'nav.backToApp': 'Torna all’App',
         'footer.copyright': 'Tutti i diritti riservati.',
         'footer.privacy': 'Privacy Policy',
         'footer.cookiePreferences': 'Preferenze Cookie',
         'footer.llms': 'llms.txt',
         'dialog.choosePlatform': 'Scegli la tua Piattaforma',
+        'dialog.tracklist': 'Tracklist',
         'card.listenNow': 'Ascolta Ora',
+        'card.listenAndTracklist': 'Ascolta & Tracklist',
+        'card.viewDetails': 'Dettagli app',
+        'card.tracks': 'tracce',
         'card.presave': 'Pre-salva Ora!',
         'card.playOnSpotify': 'ASCOLTA SU SPOTIFY',
         'card.comingSoon': 'Presto Disponibile',
@@ -133,6 +155,16 @@ export const ui = {
         'section.projects.title': 'Prodotti',
         'section.projects.subtitle':
             'App mobile pubblicate e software progettati con architettura privacy-first.',
+        'domains.title': 'Ambiti di Ingegneria',
+        'domains.enterprise.title': 'Architetture Enterprise & Cloud',
+        'domains.enterprise.desc':
+            'Sistemi mission-critical .NET, C#, Azure e SharePoint progettati per manutenibilità e scalabilità nel lungo periodo.',
+        'domains.mobile.title': 'Ingegneria Mobile & Prodotto',
+        'domains.mobile.desc':
+            'App Android e Wear OS offline-first in Flutter e Dart, con persistenza locale SQLite/Hive e UX curata.',
+        'domains.ai.title': 'Cloud AI & Workflow Agentici',
+        'domains.ai.desc':
+            'Integrazione pragmatica di Gemini e LLM, estrazione OCR effimera di documenti e API strutturate pronte per agenti AI.',
         'section.music.title': 'Discografia',
         'section.music.subtitle':
             'Album ed EP progressive metal scritti, arrangiati e prodotti in modo indipendente.',

@@ -1,0 +1,266 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import type { AppShowcaseData, LocalizedText } from '../../data/app-showcase';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+
+interface Props {
+    lang: 'en' | 'it';
+    app: AppShowcaseData;
+}
+
+const { lang, app } = Astro.props;
+const t = ui[lang];
+
+const getLocalized = (content: string | LocalizedText | undefined): string => {
+    if (!content) return '';
+    if (typeof content === 'string') return content;
+    return content[lang];
+};
+
+const title = getLocalized(app.seo.title);
+const description = getLocalized(app.seo.description);
+const basePath = lang === 'it' ? `/it/apps/${app.slug}` : `/apps/${app.slug}`;
+const backHref = lang === 'it' ? '/it/#projects' : '/#projects';
+const isComingSoon = app.status === 'coming-soon';
+---
+
+<Layout title={title} description={description} lang={lang}>
+    <!-- Breadcrumb -->
+    <div class="mx-auto max-w-5xl px-6 pt-10">
+        <a
+            href={backHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
+            <span>{t['nav.backToProjects']}</span>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative px-6 pt-8 pb-16 md:pt-12 md:pb-24">
+        <div class="mx-auto max-w-5xl text-center">
+            <!-- Status + Platform Badges -->
+            <div class="mb-6 flex flex-wrap items-center justify-center gap-2">
+                {app.hero.statusLabel && (
+                    <span
+                        class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold uppercase ${
+                            isComingSoon
+                                ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                                : 'border-primary/30 bg-primary/10 text-primary'
+                        }`}
+                    >
+                        <span
+                            class={`h-1.5 w-1.5 rounded-full ${isComingSoon ? 'bg-secondary' : 'bg-primary'}`}
+                            aria-hidden="true"
+                        ></span>
+                        {getLocalized(app.hero.statusLabel)}
+                    </span>
+                )}
+                {app.hero.badges.map((badge) => {
+                    const accentClass =
+                        badge.accent === 'primary'
+                            ? 'border-primary/30 bg-primary/10 text-primary'
+                            : badge.accent === 'secondary'
+                              ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                              : 'border-surface bg-surface/50 text-muted';
+
+                    return (
+                        <span
+                            class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs font-semibold ${accentClass}`}
+                        >
+                            <Icon name={badge.icon} class="h-3.5 w-3.5" />
+                            {typeof badge.label === 'string'
+                                ? badge.label
+                                : getLocalized(badge.label)}
+                        </span>
+                    );
+                })}
+            </div>
+
+            <!-- Main App Name -->
+            <h1 class="text-main mb-5 font-sans text-4xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
+                {app.hero.appNamePrefix}
+                {app.hero.appNameSuffix && (
+                    <>
+                        {' '}
+                        <span class="text-primary">{app.hero.appNameSuffix}</span>
+                    </>
+                )}
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-muted mx-auto mb-8 max-w-3xl text-lg leading-relaxed md:text-xl">
+                {getLocalized(app.hero.subtitle)}
+            </p>
+
+            <!-- Call To Actions -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                {app.playStoreUrl && app.hero.ctaPlayStore && (
+                    <a
+                        href={app.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 font-sans text-sm font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="simple-icons:googleplay" class="h-5 w-5" />
+                        {getLocalized(app.hero.ctaPlayStore)}
+                    </a>
+                )}
+                {app.repoUrl && app.hero.ctaGitHub && (
+                    <a
+                        href={app.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="border-surface bg-surface/50 text-main hover:border-primary/50 hover:text-primary focus-visible:ring-primary inline-flex min-h-12 items-center gap-2 rounded-xl border px-6 py-3 font-sans text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="simple-icons:github" class="h-5 w-5" />
+                        {getLocalized(app.hero.ctaGitHub)}
+                    </a>
+                )}
+                {isComingSoon && !app.playStoreUrl && app.hero.ctaComingSoon && (
+                    <span class="border-secondary/30 bg-secondary/10 text-secondary inline-flex min-h-12 items-center gap-2 rounded-xl border px-6 py-3 font-mono text-xs font-semibold tracking-wide">
+                        <Icon name="lucide:clock" class="h-4 w-4" />
+                        {getLocalized(app.hero.ctaComingSoon)}
+                    </span>
+                )}
+            </div>
+
+            {app.hero.disclaimer && (
+                <p class="text-muted mx-auto mt-6 max-w-2xl text-xs">
+                    {getLocalized(app.hero.disclaimer)}
+                </p>
+            )}
+        </div>
+    </section>
+
+    <!-- Key Features Grid -->
+    <section class="relative px-6 py-12 md:py-16">
+        <div class="mx-auto max-w-5xl">
+            <div class="mb-12 text-center">
+                <h2 class="text-main font-sans text-2xl font-bold tracking-tight md:text-3xl">
+                    {getLocalized(app.features.sectionTitle)}
+                </h2>
+                <p class="text-muted mt-2 text-sm md:text-base">
+                    {getLocalized(app.features.sectionSubtitle)}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {app.features.items.map((feature) => (
+                    <div class="border-surface bg-surface/40 group hover:border-primary/40 flex flex-col rounded-2xl border p-6 backdrop-blur-xl transition-colors">
+                        <div class="border-surface bg-background/60 group-hover:border-primary/30 mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors">
+                            <Icon name={feature.icon} class="text-primary h-5 w-5" />
+                        </div>
+                        <h3 class="text-main group-hover:text-primary mb-2 font-sans text-lg font-bold transition-colors">
+                            {getLocalized(feature.title)}
+                        </h3>
+                        <p class="text-muted grow text-sm leading-relaxed">
+                            {getLocalized(feature.description)}
+                        </p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- Google OAuth & Data Transparency Section -->
+    <section class="relative px-6 py-12 md:py-16">
+        <div class="mx-auto max-w-4xl">
+            <div class="border-surface bg-surface/40 rounded-3xl border p-8 backdrop-blur-xl md:p-12">
+                <div class="mb-6 flex items-center gap-3">
+                    <div class="border-primary/30 bg-primary/10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+                        <Icon name="lucide:key-round" class="text-primary h-5 w-5" />
+                    </div>
+                    <div>
+                        <h2 class="text-main font-sans text-xl font-bold md:text-2xl">
+                            {getLocalized(app.oauth.title)}
+                        </h2>
+                        <p class="text-muted text-xs">{getLocalized(app.oauth.subtitle)}</p>
+                    </div>
+                </div>
+
+                <div class="text-muted space-y-4 text-sm leading-relaxed">
+                    <p>
+                        <strong class="text-main">{getLocalized(app.oauth.p1Label)}</strong>{' '}
+                        {getLocalized(app.oauth.p1Text)}
+                    </p>
+                    <p>
+                        <strong class="text-main">{getLocalized(app.oauth.p2Label)}</strong>{' '}
+                        {getLocalized(app.oauth.p2Part1)}
+                        <code class="text-primary font-mono text-xs">openid</code>,{' '}
+                        <code class="text-primary font-mono text-xs">profile</code>,{' '}
+                        <code class="text-primary font-mono text-xs">email</code>
+                        {getLocalized(app.oauth.p2Part2)}
+                    </p>
+                    <p>
+                        <strong class="text-main">{getLocalized(app.oauth.p3Label)}</strong>{' '}
+                        {getLocalized(app.oauth.p3Part1)}
+                        <a
+                            href={app.googleUserPolicyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-primary hover:text-secondary underline"
+                        >
+                            {app.oauth.policyLinkText}
+                        </a>
+                        .
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal & Policies Section -->
+    <section class="relative px-6 py-12 pb-24 md:py-16 md:pb-32">
+        <div class="mx-auto max-w-5xl">
+            <div class="mb-10 text-center">
+                <h2 class="text-main font-sans text-2xl font-bold tracking-tight md:text-3xl">
+                    {getLocalized(app.legal.sectionTitle)}
+                </h2>
+                <p class="text-muted mt-2 text-sm md:text-base">
+                    {getLocalized(app.legal.sectionSubtitle)}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {app.legal.links.map((link) => (
+                    <a
+                        href={`${basePath}/${link.slug}/`}
+                        class="border-surface bg-surface/40 group hover:border-primary/40 flex flex-col rounded-2xl border p-6 backdrop-blur-xl transition-colors"
+                    >
+                        <div class="border-surface bg-background/60 group-hover:border-primary/30 mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors">
+                            <Icon name={link.icon} class="text-primary h-5 w-5" />
+                        </div>
+                        <h3 class="text-main group-hover:text-primary mb-2 font-sans text-lg font-bold transition-colors">
+                            {getLocalized(link.title)}
+                        </h3>
+                        <p class="text-muted mb-4 grow text-xs leading-relaxed">
+                            {getLocalized(link.description)}
+                        </p>
+                        <span class="text-primary inline-flex items-center gap-1 font-mono text-xs font-semibold group-hover:underline">
+                            {getLocalized(app.legal.readDocument)}
+                            <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" />
+                        </span>
+                    </a>
+                ))}
+            </div>
+
+            <!-- Support & Contact -->
+            <div class="text-muted mt-12 text-center text-xs">
+                <p>
+                    {getLocalized(app.contact.developerLabel)}{' '}
+                    <strong class="text-main">{app.developerName}</strong> •{' '}
+                    {getLocalized(app.contact.supportLabel)}{' '}
+                    <a
+                        href={`mailto:${app.supportEmail}`}
+                        class="text-primary hover:text-secondary underline"
+                    >
+                        {app.supportEmail}
+                    </a>
+                </p>
+            </div>
+        </div>
+    </section>
+</Layout>

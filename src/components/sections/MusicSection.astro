@@ -14,25 +14,23 @@ const { lang } = Astro.props;
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
 ---
 
-<section id="music" class="relative scroll-mt-20 overflow-hidden px-6 py-32">
-    {/* Background Gradient */}
-    <div class="via-secondary/5 pointer-events-none absolute inset-0 bg-linear-to-b from-transparent to-transparent"></div>
-
+<section id="music" class="relative scroll-mt-20 overflow-hidden px-6 py-28 md:py-32">
     <div class="relative z-10 mx-auto max-w-7xl">
-        <div class="mb-16 flex items-end justify-between">
+        <div class="mb-14 flex items-end justify-between">
             <div>
                 <h2
-                    class="mb-4 font-mono text-4xl font-bold md:text-5xl"
+                    class="mb-3 font-sans text-4xl font-bold tracking-tight md:text-5xl"
                     transition:name="music-header"
                 >
-                    <span class="text-secondary">02.</span>
+                    <span class="text-secondary mr-2 font-mono text-2xl md:text-3xl">02.</span>
                     {t['section.music.title']}
                 </h2>
-                <p class="text-muted">{t['section.music.subtitle']}</p>
+                <p class="text-muted text-base md:text-lg">{t['section.music.subtitle']}</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Balanced 2x2 Grid */}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
             {musicReleases.map((release) => (
                 <MusicReleaseCard release={release.data} t={t} />
             ))}

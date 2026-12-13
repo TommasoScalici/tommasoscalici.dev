@@ -1,7 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
 
-import type { SmartLink } from '../../data/types';
+import type { SmartLink, TrackItem } from '../../data/types';
+import { formatTrackDuration } from '../../lib/duration';
 
 export type { SmartLink };
 
@@ -9,6 +10,9 @@ interface Props {
     id: string;
     links: SmartLink[];
     title: string;
+    subtitle?: string;
+    tracks?: TrackItem[];
+    tracklistLabel?: string;
     trackingType: string;
     trackingName: string;
     trackingId?: string;
@@ -20,6 +24,9 @@ const {
     id,
     links,
     title,
+    subtitle,
+    tracks = [],
+    tracklistLabel = 'Tracklist',
     trackingType,
     trackingName,
     trackingId,
@@ -46,20 +53,21 @@ const iconMapping: Record<string, string> = {
 };
 
 const titleId = `smart-dialog-title-${id}`;
-const isScrollable = scrollable || links.length > 5;
+const hasTracks = tracks.length > 0;
+const isScrollable = scrollable || (!hasTracks && links.length > 5);
 ---
 
 <dialog
     id={id}
     data-smart-dialog
     aria-labelledby={titleId}
-    class="border-glass-border open:zoom-in-95 dark:bg-background fixed inset-0 m-auto w-[90%] max-w-sm rounded-2xl border bg-white p-6 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+    class={`border-glass-border bg-background text-main open:zoom-in-95 fixed inset-0 m-auto max-h-[90vh] w-[92%] overflow-y-auto rounded-2xl border p-6 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm ${hasTracks ? 'max-w-md' : 'max-w-sm'}`}
 >
     <!-- Close Button -->
     <form method="dialog">
         <button
             type="submit"
-            class="text-muted hover:text-main focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg p-1 absolute top-4 right-4 transition-colors"
+            class="text-muted hover:text-main focus-visible:ring-primary absolute top-4 right-4 flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
             aria-label={closeLabel}
         >
             <Icon name="lucide:x" class="h-5 w-5" />
@@ -67,15 +75,16 @@ const isScrollable = scrollable || links.length > 5;
     </form>
 
     <!-- Header -->
-    <div class="mb-6 flex flex-col items-center">
-        <h3 id={titleId} class="text-main font-mono text-lg font-bold">
+    <div class="mb-5 pr-8">
+        <h3 id={titleId} class="text-main font-sans text-lg font-bold tracking-tight">
             {title}
         </h3>
+        {subtitle && <p class="text-muted mt-1 font-mono text-xs">{subtitle}</p>}
     </div>
 
     <!-- Links Grid -->
     <div
-        class={`flex flex-col gap-3 ${isScrollable ? 'custom-scrollbar max-h-[60vh] overflow-y-auto pr-2' : ''}`}
+        class={`flex flex-col gap-2.5 ${isScrollable ? 'custom-scrollbar max-h-[60vh] overflow-y-auto pr-2' : ''}`}
     >
         {links.map((link) => (
             <a
@@ -87,15 +96,46 @@ const isScrollable = scrollable || links.length > 5;
                 data-track-name={trackingName}
                 data-track-ids={trackingId}
                 data-track-item={link.label}
-                class={`border-glass-border/5 group bg-glass-bg/5 hover:bg-glass-bg/10 flex w-full items-center gap-3 rounded-xl border p-3 transition-all ${link.hoverBorder}`}
+                class={`border-surface bg-surface/40 hover:bg-surface/80 group flex min-h-11 w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${link.hoverBorder}`}
             >
                 <span class={`text-muted transition-colors ${link.color}`}>
                     <Icon name={iconMapping[link.icon] || 'lucide:link'} class="h-5 w-5" />
                 </span>
-                <span class="text-muted group-hover:text-main font-medium">{link.label}</span>
+                <span class="text-muted group-hover:text-main text-sm font-medium">
+                    {link.label}
+                </span>
             </a>
         ))}
     </div>
+
+    <!-- Tracklist -->
+    {hasTracks && (
+        <div class="border-surface mt-6 border-t pt-5">
+            <h4 class="text-muted mb-3 font-mono text-[11px] font-semibold tracking-wider uppercase">
+                {tracklistLabel}
+            </h4>
+            <ol class="custom-scrollbar max-h-56 space-y-2 overflow-y-auto pr-1">
+                {tracks.map((track, idx) => {
+                    const duration = formatTrackDuration(track.duration);
+                    return (
+                        <li class="flex items-baseline justify-between gap-3 text-sm">
+                            <div class="flex min-w-0 items-baseline gap-2.5">
+                                <span class="text-muted shrink-0 font-mono text-xs">
+                                    {(idx + 1).toString().padStart(2, '0')}
+                                </span>
+                                <span class="text-main truncate">{track.name}</span>
+                            </div>
+                            {duration && (
+                                <span class="text-muted shrink-0 font-mono text-xs">
+                                    {duration}
+                                </span>
+                            )}
+                        </li>
+                    );
+                })}
+            </ol>
+        </div>
+    )}
 </dialog>
 
 <script>

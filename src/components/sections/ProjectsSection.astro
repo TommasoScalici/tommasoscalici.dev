@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 
 import { defaultLang, ui } from '../../i18n/ui';
 import { getLocalizedContent } from '../../lib/i18n-utils';
@@ -35,24 +36,46 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
         demoUrl,
     };
 });
+
+const engineeringDomains = [
+    {
+        icon: 'lucide:server',
+        title: t['domains.enterprise.title'],
+        description: t['domains.enterprise.desc'],
+        stack: '.NET · C# · Azure · SharePoint',
+    },
+    {
+        icon: 'lucide:smartphone',
+        title: t['domains.mobile.title'],
+        description: t['domains.mobile.desc'],
+        stack: 'Flutter · Dart · Android · Wear OS',
+    },
+    {
+        icon: 'lucide:sparkles',
+        title: t['domains.ai.title'],
+        description: t['domains.ai.desc'],
+        stack: 'Gemini · Document AI · OpenAPI',
+    },
+];
 ---
 
-<section id="projects" class="scroll-mt-20 bg-white/50 px-6 py-32 dark:bg-transparent">
+<section id="projects" class="scroll-mt-20 px-6 py-28 md:py-32">
     <div class="mx-auto max-w-7xl">
-        <div class="mb-16 flex items-end justify-between">
+        <div class="mb-14 flex items-end justify-between">
             <div>
                 <h2
-                    class="mb-4 font-mono text-4xl font-bold md:text-5xl"
+                    class="mb-3 font-sans text-4xl font-bold tracking-tight md:text-5xl"
                     transition:name="projects-header"
                 >
-                    <span class="text-primary">01.</span>
+                    <span class="text-primary mr-2 font-mono text-2xl md:text-3xl">01.</span>
                     {t['section.projects.title']}
                 </h2>
-                <p class="text-muted">{t['section.projects.subtitle']}</p>
+                <p class="text-muted text-base md:text-lg">{t['section.projects.subtitle']}</p>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Flagship Products (2-Column Showcase) */}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
             {localizedProjects.map((project) => (
                 <ProjectCard
                     project={project}
@@ -60,9 +83,33 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
                         viewSource: t['aria.viewSource'],
                         viewPlayStore: t['aria.viewPlayStore'],
                         viewProject: t['aria.viewProject'],
+                        viewDetails: t['card.viewDetails'],
+                        statusLive: t['card.live'],
+                        statusComingSoon: t['card.comingSoon'],
                     }}
                 />
             ))}
+        </div>
+
+        {/* Core Engineering Domains */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <h3 class="text-muted mb-8 font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['domains.title']}
+            </h3>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {engineeringDomains.map((domain) => (
+                    <div class="border-surface bg-surface/20 flex flex-col rounded-2xl border p-6">
+                        <div class="border-primary/20 bg-primary/10 text-primary mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border">
+                            <Icon name={domain.icon} class="h-5 w-5" />
+                        </div>
+                        <h4 class="text-main mb-2 font-sans text-base font-bold">{domain.title}</h4>
+                        <p class="text-muted mb-4 grow text-sm leading-relaxed">
+                            {domain.description}
+                        </p>
+                        <span class="text-muted font-mono text-xs">{domain.stack}</span>
+                    </div>
+                ))}
+            </div>
         </div>
     </div>
 </section>
