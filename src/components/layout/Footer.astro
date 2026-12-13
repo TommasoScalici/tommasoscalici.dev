@@ -14,44 +14,65 @@ interface Props {
 const { lang, t, copyrightDate } = Astro.props;
 ---
 
-<footer class="border-glass-border dark:border-surface mt-20 border-t bg-white/70 backdrop-blur-md dark:bg-black/50">
+<footer class="border-surface bg-background/80 mt-20 border-t backdrop-blur-md">
     <div class="mx-auto flex max-w-7xl flex-col items-center gap-8 px-6 py-10 md:flex-row md:justify-between md:py-8">
-        <div class="flex flex-col items-center gap-6 md:items-start md:gap-4">
+        <div class="flex flex-col items-center gap-5 md:items-start md:gap-4">
             <p class="text-muted text-center font-mono text-xs sm:text-sm md:text-left">
                 &copy; {copyrightDate} Tommaso Scalici. {t['footer.copyright']}
             </p>
-            <nav class="flex flex-wrap justify-center gap-3 md:justify-start">
+            <nav class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
                 <a
                     href={lang === 'en' ? '/uses/' : `/${lang}/uses/`}
-                    class="border-primary/20 text-primary hover:border-primary/50 hover:bg-primary/10 hover:shadow-primary-glow shadow-primary-glow-subtle rounded-full border bg-white/5 px-3 py-1.5 text-xs font-bold tracking-wide transition-all sm:py-1"
+                    class="border-surface bg-surface/50 text-main hover:border-primary/50 hover:text-primary rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
                     aria-label={t['footer.uses']}
                 >
                     {t['footer.uses']}
                 </a>
                 <a
                     href={lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-policy/`}
-                    class="border-secondary/20 text-secondary hover:border-secondary/50 hover:bg-secondary/10 hover:shadow-secondary-glow shadow-secondary-glow-subtle rounded-full border bg-white/5 px-3 py-1.5 text-xs font-bold tracking-wide transition-all sm:py-1"
+                    class="border-surface bg-surface/50 text-muted hover:border-primary/50 hover:text-main rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
                     aria-label={t['footer.privacy']}
                 >
                     {t['footer.privacy']}
                 </a>
                 <a
                     href={lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`}
-                    class="border-secondary/20 text-secondary hover:border-secondary/50 hover:bg-secondary/10 hover:shadow-secondary-glow shadow-secondary-glow-subtle rounded-full border bg-white/5 px-3 py-1.5 text-xs font-bold tracking-wide transition-all sm:py-1"
+                    class="border-surface bg-surface/50 text-muted hover:border-primary/50 hover:text-main rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
                     aria-label={t['cookie.title']}
                 >
                     {t['cookie.title']}
                 </a>
+                <button
+                    type="button"
+                    data-footer-cookie-btn
+                    class="border-surface bg-surface/50 text-muted hover:border-primary/50 hover:text-main rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                >
+                    {t['footer.cookiePreferences']}
+                </button>
+                <a
+                    href="/llms.txt"
+                    class="text-muted hover:text-primary px-2 py-1.5 font-mono text-xs transition-colors"
+                >
+                    {t['footer.llms']}
+                </a>
             </nav>
         </div>
 
-        <div class="flex gap-6">
+        <div class="flex items-center gap-2">
+            <button
+                type="button"
+                data-footer-contact-trigger
+                class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                aria-label={t['aria.openContact']}
+            >
+                <Icon name="lucide:mail" class="h-5 w-5" />
+            </button>
             <a
                 href="https://github.com/TommasoScalici"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-footer="GitHub"
-                class="text-muted hover:text-primary transition-colors"
+                class="text-muted hover:text-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors"
                 aria-label="GitHub"
             >
                 <Icon name="simple-icons:github" class="h-5 w-5" />
@@ -61,7 +82,7 @@ const { lang, t, copyrightDate } = Astro.props;
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-footer="LinkedIn"
-                class="text-muted hover:text-primary transition-colors"
+                class="text-muted hover:text-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors"
                 aria-label="LinkedIn"
             >
                 <Icon name="simple-icons:linkedin" class="h-5 w-5" />
@@ -70,7 +91,7 @@ const { lang, t, copyrightDate } = Astro.props;
             <button
                 type="button"
                 data-dialog-trigger="artist-links-dialog"
-                class="text-muted hover:text-secondary transition-colors"
+                class="text-muted hover:text-secondary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors"
                 aria-label={t['aria.musicPlatforms'] || 'Music Platforms'}
             >
                 <Icon name="lucide:music" class="h-5 w-5" />
@@ -81,7 +102,7 @@ const { lang, t, copyrightDate } = Astro.props;
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track-footer="Instagram"
-                class="text-muted hover:text-secondary transition-colors"
+                class="text-muted hover:text-secondary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors"
                 aria-label="Instagram"
             >
                 <Icon name="simple-icons:instagram" class="h-5 w-5" />
@@ -90,7 +111,7 @@ const { lang, t, copyrightDate } = Astro.props;
             <button
                 type="button"
                 data-dialog-trigger="social-links-dialog"
-                class="text-muted hover:text-main transition-colors"
+                class="text-muted hover:text-main flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors"
                 aria-label={t['aria.moreSocials'] || 'More Socials'}
             >
                 <Icon name="lucide:ellipsis" class="h-5 w-5" />
@@ -138,6 +159,28 @@ const { lang, t, copyrightDate } = Astro.props;
             for (const btn of dialogTriggers) {
                 btn.setAttribute('data-initialized', 'true');
                 btn.addEventListener('click', this.#handleDialogOpen);
+            }
+
+            const cookieBtns = document.querySelectorAll<HTMLButtonElement>(
+                '[data-footer-cookie-btn]:not([data-initialized])',
+            );
+            for (const btn of cookieBtns) {
+                btn.setAttribute('data-initialized', 'true');
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.dispatchEvent(new Event('show-cookie-banner'));
+                });
+            }
+
+            const contactBtns = document.querySelectorAll<HTMLButtonElement>(
+                '[data-footer-contact-trigger]:not([data-initialized])',
+            );
+            for (const btn of contactBtns) {
+                btn.setAttribute('data-initialized', 'true');
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.dispatchEvent(new Event('open-contact-dialog'));
+                });
             }
         }
 

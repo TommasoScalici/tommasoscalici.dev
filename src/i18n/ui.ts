@@ -17,6 +17,8 @@ export const ui = {
         'nav.skipToContent': 'Skip to content',
         'footer.copyright': 'All rights reserved.',
         'footer.privacy': 'Privacy Policy',
+        'footer.cookiePreferences': 'Cookie Preferences',
+        'footer.llms': 'llms.txt',
         'dialog.choosePlatform': 'Choose your Platform',
         'card.listenNow': 'Listen Now',
         'card.presave': 'Pre-save Now!',
@@ -30,9 +32,23 @@ export const ui = {
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Instrumentals, prog, and soundtrack selections curated for deep focus and coding sessions.',
+        'hero.telemetry':
+            'Senior Software Engineer (.NET · Azure · Flutter · AI) // Prog Metal Composer',
         'hero.viewProjects': 'View Projects',
         'hero.listenMusic': 'Listen to Music',
         'hero.enterFlow': 'Playlists',
+        'contact.title': 'Get in Touch',
+        'contact.subtitle':
+            'Direct channels for software engineering, architecture, or music inquiries.',
+        'contact.emailLabel': 'Direct Email',
+        'contact.copyEmail': 'Copy',
+        'contact.copied': 'Copied',
+        'contact.sendEmail': 'Send email',
+        'contact.channelsTitle': 'Profiles & Platforms',
+        'playlists.submitTitle': 'Submit a track for consideration',
+        'playlists.submitText':
+            'Independent progressive metal, instrumental, or lofi artist? Pitch your release directly via SubmitLink.',
+        'playlists.submitCta': 'Pitch via SubmitLink',
         'section.projects.title': 'Featured Products',
         'section.projects.subtitle':
             'Published mobile apps and software built with privacy-first architecture.',
@@ -68,6 +84,8 @@ export const ui = {
         'aria.close': 'Close',
         'aria.musicPlatforms': 'Music Platforms',
         'aria.moreSocials': 'More Socials',
+        'aria.copyEmail': 'Copy email address',
+        'aria.openContact': 'Open contact dialog',
     },
     it: {
         'nav.home': 'Home',
@@ -80,6 +98,8 @@ export const ui = {
         'nav.skipToContent': 'Vai al contenuto',
         'footer.copyright': 'Tutti i diritti riservati.',
         'footer.privacy': 'Privacy Policy',
+        'footer.cookiePreferences': 'Preferenze Cookie',
+        'footer.llms': 'llms.txt',
         'dialog.choosePlatform': 'Scegli la tua Piattaforma',
         'card.listenNow': 'Ascolta Ora',
         'card.presave': 'Pre-salva Ora!',
@@ -93,9 +113,23 @@ export const ui = {
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Selezioni strumentali, prog e colonne sonore curate per deep work e sessioni di coding.',
+        'hero.telemetry':
+            'Senior Software Engineer (.NET · Azure · Flutter · AI) // Compositore Prog Metal',
         'hero.viewProjects': 'Vedi Progetti',
         'hero.listenMusic': 'Ascolta Musica',
         'hero.enterFlow': 'Playlist',
+        'contact.title': 'Contatti',
+        'contact.subtitle':
+            'Canali diretti per progetti software, consulenza architetturale o collaborazioni musicali.',
+        'contact.emailLabel': 'Email Diretta',
+        'contact.copyEmail': 'Copia',
+        'contact.copied': 'Copiata',
+        'contact.sendEmail': 'Scrivi email',
+        'contact.channelsTitle': 'Profili e Piattaforme',
+        'playlists.submitTitle': 'Proponi un brano per le playlist',
+        'playlists.submitText':
+            'Artista indipendente prog metal, strumentale o lofi? Puoi proporre un tuo brano tramite SubmitLink.',
+        'playlists.submitCta': 'Invia su SubmitLink',
         'section.projects.title': 'Prodotti',
         'section.projects.subtitle':
             'App mobile pubblicate e software progettati con architettura privacy-first.',
@@ -132,5 +166,7 @@ export const ui = {
         'aria.close': 'Chiudi',
         'aria.musicPlatforms': 'Piattaforme Musicali',
         'aria.moreSocials': 'Altri Social',
+        'aria.copyEmail': 'Copia indirizzo email',
+        'aria.openContact': 'Apri finestra contatti',
     },
 } as const;
