@@ -19,9 +19,16 @@ interface Props {
     lang?: string;
     gaId?: string;
     hideCookieBanner?: boolean;
+    enableMarketingPixels?: boolean;
 }
 
-const { title, lang = 'en', gaId = PUBLIC_GA_ID, hideCookieBanner = false } = Astro.props;
+const {
+    title,
+    lang = 'en',
+    gaId = PUBLIC_GA_ID,
+    hideCookieBanner = false,
+    enableMarketingPixels = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -31,22 +38,12 @@ const { title, lang = 'en', gaId = PUBLIC_GA_ID, hideCookieBanner = false } = As
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
 
-        <!-- Preconnect to analytics domains -->
-        <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
-        {ENABLE_FACEBOOK_PIXEL && (
-            <>
-                <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
-                <link rel="preconnect" href="https://www.facebook.com" crossorigin />
-            </>
-        )}
-        {ENABLE_TIKTOK_PIXEL && <link rel="dns-prefetch" href="https://analytics.tiktok.com" />}
-
         <AnalyticsHead
             gaId={gaId}
             fbPixelId={PUBLIC_FACEBOOK_PIXEL_ID}
             tiktokPixelId={PUBLIC_TIKTOK_PIXEL_ID}
-            enableFbPixel={ENABLE_FACEBOOK_PIXEL}
-            enableTiktokPixel={ENABLE_TIKTOK_PIXEL}
+            enableFbPixel={enableMarketingPixels && ENABLE_FACEBOOK_PIXEL}
+            enableTiktokPixel={enableMarketingPixels && ENABLE_TIKTOK_PIXEL}
         />
 
         <slot name="head" />

@@ -25,7 +25,7 @@ const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
 
 <script>
     import { trackEvent, waitForPixelFlush } from '../../lib/analytics';
-    import { getConsent } from '../../lib/consent';
+    import { getConsent, hasMarketingConsent } from '../../lib/consent';
 
     class SpotifyDeepLinkManager {
         constructor() {
@@ -123,7 +123,7 @@ const webUrl = `https://open.spotify.com/playlist/${playlistId}`;
                 }, 1500);
             };
 
-            if (isMobile && getConsent() === 'granted') {
+            if (isMobile && hasMarketingConsent()) {
                 e.preventDefault();
                 const targetUrl = link.href;
                 void (async () => {

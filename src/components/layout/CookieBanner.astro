@@ -1,4 +1,6 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 import { defaultLang, ui } from '../../i18n/ui';
 
 interface Props {
@@ -7,34 +9,61 @@ interface Props {
 
 const { lang = defaultLang } = Astro.props;
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
+const privacyHref = lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-policy/`;
+const cookieHref = lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`;
 ---
 
 <cookie-banner data-lang={lang} class="hidden">
-    <div class="shadow-glass-light animate-in slide-in-from-bottom fixed right-4 bottom-4 left-4 z-[9999] mx-auto flex max-w-lg flex-col gap-4 rounded-2xl border border-white/10 bg-black/80 p-5 backdrop-blur-xl duration-500 will-change-transform md:right-4 md:mr-0 md:ml-auto">
-        <div class="space-y-2">
-            <h3 class="text-sm font-bold text-white">{t['cookie.title']}</h3>
-            <p class="text-xs leading-relaxed text-gray-300">
-                {t['cookie.text']}{' '}
-                <a
-                    href={lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-policy/`}
-                    class="underline text-gray-200 hover:text-white transition-colors"
-                >
-                    {t['footer.privacy']}
-                </a>
-            </p>
-        </div>
-        <div class="flex gap-3">
+    <div
+        role="region"
+        aria-labelledby="cookie-banner-title"
+        class="border-glass-border bg-background/95 text-main slide-in-from-bottom fixed right-4 bottom-4 left-4 z-[9999] mx-auto flex max-w-lg flex-col gap-4 rounded-2xl border p-5 shadow-2xl backdrop-blur-xl duration-300 will-change-transform md:right-4 md:mr-0 md:ml-auto"
+    >
+        <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1.5">
+                <h2 id="cookie-banner-title" class="text-main text-sm font-bold tracking-tight">
+                    {t['cookie.bannerTitle']}
+                </h2>
+                <p class="text-muted text-xs leading-relaxed">
+                    {t['cookie.bannerText']}{' '}
+                    <a
+                        href={privacyHref}
+                        class="text-main hover:text-primary underline transition-colors"
+                    >
+                        {t['footer.privacy']}
+                    </a>
+                    {' · '}
+                    <a
+                        href={cookieHref}
+                        class="text-main hover:text-primary underline transition-colors"
+                    >
+                        {t['cookie.policyLink']}
+                    </a>
+                </p>
+            </div>
             <button
                 type="button"
                 data-consent="denied"
-                class="flex-1 rounded-lg border border-white/10 bg-transparent py-2 text-xs font-bold text-gray-400 transition-colors hover:bg-white/5 hover:text-white"
+                aria-label={t['aria.close']}
+                class="text-muted hover:text-main focus-visible:ring-primary flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:x" class="h-4 w-4" />
+            </button>
+        </div>
+
+        {/* Equal-prominence Deny / Accept buttons (Zero Dark Patterns) */}
+        <div class="grid grid-cols-2 gap-3">
+            <button
+                type="button"
+                data-consent="denied"
+                class="border-surface bg-surface/60 text-main hover:border-main/40 focus-visible:ring-primary min-h-11 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
                 {t['cookie.deny']}
             </button>
             <button
                 type="button"
                 data-consent="granted"
-                class="bg-primary flex-1 rounded-lg py-2 text-xs font-bold text-black transition-transform hover:scale-105 hover:brightness-110"
+                class="border-primary bg-primary/15 text-main hover:bg-primary/25 focus-visible:ring-primary min-h-11 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
                 {t['cookie.accept']}
             </button>
@@ -43,9 +72,11 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
 </cookie-banner>
 
 <script>
-    import { getConsent, setConsent } from '../../lib/consent';
+    import { getConsent, setConsentPreferences } from '../../lib/consent';
 
     class CookieBanner extends HTMLElement {
+        #showTimer: ReturnType<typeof setTimeout> | null = null;
+
         connectedCallback() {
             this.#checkConsent();
 
@@ -53,8 +84,13 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
             for (const btn of buttons) {
                 btn.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const consent = btn.getAttribute('data-consent') as 'granted' | 'denied';
-                    setConsent(consent);
+                    const consent = btn.getAttribute('data-consent');
+                    if (consent === 'granted') {
+                        // Portfolio pages only use optional GA4 analytics (no marketing pixels)
+                        setConsentPreferences({ analytics: true, marketing: false });
+                    } else {
+                        setConsentPreferences({ analytics: false, marketing: false });
+                    }
                     this.classList.add('hidden');
                 });
             }
@@ -66,22 +102,33 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
         disconnectedCallback() {
             window.removeEventListener('consent-update', this.#checkConsent);
             window.removeEventListener('show-cookie-banner', this.#showBanner);
+            if (this.#showTimer !== null) {
+                clearTimeout(this.#showTimer);
+                this.#showTimer = null;
+            }
         }
 
         #checkConsent = () => {
             if (getConsent() === 'pending') {
-                setTimeout(() => {
+                if (this.#showTimer !== null) clearTimeout(this.#showTimer);
+                this.#showTimer = setTimeout(() => {
                     this.classList.remove('hidden');
-                }, 1000);
+                }, 800);
             } else {
                 this.classList.add('hidden');
             }
         };
 
         #showBanner = () => {
+            if (this.#showTimer !== null) {
+                clearTimeout(this.#showTimer);
+                this.#showTimer = null;
+            }
             this.classList.remove('hidden');
         };
     }
 
-    customElements.define('cookie-banner', CookieBanner);
+    if (!customElements.get('cookie-banner')) {
+        customElements.define('cookie-banner', CookieBanner);
+    }
 </script>

@@ -19,17 +19,21 @@ declare let window: CustomWindow;
 
 describe('analytics', () => {
     beforeEach(() => {
-        // Mock global window objects
         const mockGtag = vi.fn();
         const mockFbq = vi.fn();
         const mockTtqTrack = vi.fn();
 
-        // Mock localStorage and sessionStorage
-        let storage: Record<string, string> = { 'user-consent': 'granted' };
+        let storage: Record<string, string> = {
+            'user-consent': JSON.stringify({
+                analytics: true,
+                marketing: true,
+                updatedAt: Date.now(),
+            }),
+        };
         let sessionStore: Record<string, string> = {};
 
         vi.stubGlobal('localStorage', {
-            getItem: vi.fn((key: string) => storage[key] || null),
+            getItem: vi.fn((key: string) => storage[key] ?? null),
             setItem: vi.fn((key: string, value: string) => {
                 storage[key] = value;
             }),
@@ -43,7 +47,7 @@ describe('analytics', () => {
         });
 
         vi.stubGlobal('sessionStorage', {
-            getItem: vi.fn((key: string) => sessionStore[key] || null),
+            getItem: vi.fn((key: string) => sessionStore[key] ?? null),
             setItem: vi.fn((key: string, value: string) => {
                 sessionStore[key] = value;
             }),
@@ -69,21 +73,49 @@ describe('analytics', () => {
         vi.unstubAllGlobals();
     });
 
-    it('should track generic events to all platforms', () => {
+    it('should track generic events to all platforms when both consents are granted', () => {
         trackEvent('view_item', { content_name: 'Test Item' });
 
-        // GA4
         expect(window.gtag).toHaveBeenCalledWith('event', 'view_item', {
             content_name: 'Test Item',
         });
-
-        // Facebook
         expect(window.fbq).toHaveBeenCalledWith('track', 'ViewContent', {
             content_name: 'Test Item',
         });
-
-        // TikTok
         expect(window.ttq.track).toHaveBeenCalledWith('ViewContent', { content_name: 'Test Item' });
+    });
+
+    it('should respect granular analytics-only consent', () => {
+        localStorage.setItem(
+            'user-consent',
+            JSON.stringify({ analytics: true, marketing: false, updatedAt: Date.now() }),
+        );
+        trackEvent('view_item', { content_name: 'Portfolio Visit' });
+
+        expect(window.gtag).toHaveBeenCalled();
+        expect(window.fbq).not.toHaveBeenCalled();
+        expect(window.ttq.track).not.toHaveBeenCalled();
+    });
+
+    it('should respect granular marketing-only consent', () => {
+        localStorage.setItem(
+            'user-consent',
+            JSON.stringify({ analytics: false, marketing: true, updatedAt: Date.now() }),
+        );
+        trackEvent('view_item', { content_name: 'Landing Visit' });
+
+        expect(window.gtag).not.toHaveBeenCalled();
+        expect(window.fbq).toHaveBeenCalled();
+        expect(window.ttq.track).toHaveBeenCalled();
+    });
+
+    it('should NOT track to any platform when consent is denied', () => {
+        localStorage.setItem('user-consent', 'denied');
+        trackEvent('view_item', { content_name: 'Test Item' });
+
+        expect(window.gtag).not.toHaveBeenCalled();
+        expect(window.fbq).not.toHaveBeenCalled();
+        expect(window.ttq.track).not.toHaveBeenCalled();
     });
 
     it('should map click_deep_link to correct platform events', () => {
@@ -108,9 +140,7 @@ describe('analytics', () => {
     });
 
     it('should handle missing platforms gracefully', () => {
-        vi.stubGlobal('window', {}); // No analytics functions
-
-        // Should not throw
+        vi.stubGlobal('window', {});
         expect(() => {
             trackEvent('view_item');
         }).not.toThrow();
@@ -121,20 +151,8 @@ describe('analytics', () => {
 
         expect(window.ttq.track).toHaveBeenCalledWith('ViewContent', {
             content_ids: ['123', '456'],
-            content_id: '123', // Extracted first ID
+            content_id: '123',
         });
-    });
-
-    it('should NOT track to Facebook or TikTok if consent is not granted', () => {
-        localStorage.setItem('user-consent', 'denied');
-        trackEvent('view_item', { content_name: 'Test Item' });
-
-        // GA4 should STILL be tracked (it handles consent internally)
-        expect(window.gtag).toHaveBeenCalled();
-
-        // Facebook and TikTok should NOT be tracked
-        expect(window.fbq).not.toHaveBeenCalled();
-        expect(window.ttq.track).not.toHaveBeenCalled();
     });
 
     it('should NOT track TikTok if traffic origin is meta', () => {
@@ -162,11 +180,17 @@ describe('waitForPixelFlush', () => {
 
     beforeEach(() => {
         vi.useFakeTimers();
-        storage = { 'user-consent': 'granted' };
+        storage = {
+            'user-consent': JSON.stringify({
+                analytics: true,
+                marketing: true,
+                updatedAt: Date.now(),
+            }),
+        };
         sessionStore = {};
 
         vi.stubGlobal('localStorage', {
-            getItem: vi.fn((key: string) => storage[key] || null),
+            getItem: vi.fn((key: string) => storage[key] ?? null),
             setItem: vi.fn((key: string, value: string) => {
                 storage[key] = value;
             }),
@@ -180,7 +204,7 @@ describe('waitForPixelFlush', () => {
         });
 
         vi.stubGlobal('sessionStorage', {
-            getItem: vi.fn((key: string) => sessionStore[key] || null),
+            getItem: vi.fn((key: string) => sessionStore[key] ?? null),
             setItem: vi.fn((key: string, value: string) => {
                 sessionStore[key] = value;
             }),
@@ -199,9 +223,17 @@ describe('waitForPixelFlush', () => {
         vi.unstubAllGlobals();
     });
 
-    it('returns immediately without loading pixel when consent is denied or pending', async () => {
+    it('returns immediately without loading pixel when marketing consent is missing', async () => {
         const loadFbPixel = vi.fn(() => Promise.resolve(true));
         vi.stubGlobal('window', { __loadFbPixel: loadFbPixel });
+
+        storage['user-consent'] = JSON.stringify({
+            analytics: true,
+            marketing: false,
+            updatedAt: Date.now(),
+        });
+        await waitForPixelFlush();
+        expect(loadFbPixel).not.toHaveBeenCalled();
 
         storage['user-consent'] = 'denied';
         await waitForPixelFlush();

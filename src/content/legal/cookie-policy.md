@@ -1,39 +1,46 @@
 ---
 title: 'Cookie Policy'
-description: 'Information about the cookies used on tommasoscalici.dev.'
+description: 'Details on technical localStorage/sessionStorage keys, cookieless analytics, and optional opt-in cookies on tommasoscalici.dev.'
 ---
 
-Last updated: January 22, 2026
+Last updated: December 13, 2026
 
-This Cookie Policy explains how tommasoscalici.dev uses cookies and similar technologies.
+This Cookie Policy explains how **tommasoscalici.dev** uses browser storage (`localStorage` / `sessionStorage`), cookieless analytics, and optional cookies.
 
-## 1. What are Cookies?
+## 1. Technical Storage (Essential — No Consent Required)
 
-Cookies are small text files that are stored on your device when you visit a website. They are widely used to make websites work more efficiently and to provide information to the owners of the site.
+These keys are stored locally in your browser strictly to remember UI preferences and your privacy choice:
 
-## 2. How We Use Cookies
+| Key                  | Storage          | Purpose                                                                 | Duration                 |
+| :------------------- | :--------------- | :---------------------------------------------------------------------- | :----------------------- |
+| `theme`              | `localStorage`   | Stores dark/light theme preference                                      | Persistent until cleared |
+| `lang`               | `localStorage`   | Stores preferred language (`en` / `it`)                                 | Persistent until cleared |
+| `user-consent`       | `localStorage`   | Stores granular consent choices (`analytics`, `marketing`, `updatedAt`) | **180 days (6 months)**  |
+| `lang-switch-scroll` | `sessionStorage` | Preserves scroll offset during language switch                          | Current tab session      |
+| `lang-switch-hash`   | `sessionStorage` | Preserves section hash during language switch                           | Current tab session      |
 
-We use cookies for the following purposes:
+## 2. Cookieless Analytics
 
-### Technical Cookies (Essential)
+- **Cloudflare Web Analytics (RUM):** Collects aggregate performance and traffic metrics without storing cookies or personal identifiers in your browser.
 
-These cookies are necessary for the website to function properly. They enable basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies.
+## 3. Optional Analytical Cookies (Opt-In Only)
 
-### Analytical Cookies
+- **Google Analytics 4 (GA4):** Activated **only** if you grant Analytics consent. May set first-party cookies such as `_ga` and `_ga_*` to compute aggregate traffic metrics with ad personalization disabled.
 
-These cookies help us understand how visitors interact with the website by collecting and reporting information anonymously. We use Google Analytics for this purpose. These are only activated with your consent.
+## 4. Optional Marketing & Profiling Cookies (Opt-In, Music Landings Only)
 
-### Marketing & Profiling Cookies
+These technologies are **never** loaded on the main portfolio, `/uses/`, or `/apps/*`. They may be activated **exclusively** on `/prog`, `/lofi`, and `/jrpg` when you explicitly grant Marketing consent:
 
-These cookies are used to track visitors across websites. The intention is to display ads that are relevant and engaging for the individual user. We use Meta (Facebook) and TikTok pixels for this purpose. These are only activated with your consent.
+- **Meta Pixel (`_fbp`, `_fbc`):** Measures reach and effectiveness of music release campaigns.
+- **TikTok Pixel (`_ttp`, `_tt_enable_cookie`):** Measures conversions for TikTok music campaigns.
+- **`traffic_origin` (`sessionStorage`):** Written **only after** Marketing consent is granted to isolate Meta vs. TikTok attribution within the current tab.
 
-## 3. Managing Cookies
+## 5. Managing & Revoking Preferences
 
-You can control and manage cookies in various ways. Please keep in mind that removing or blocking cookies can impact your user experience and parts of our website may no longer be fully accessible.
+- **On-site control:** Click **Cookie Preferences** in the footer (or the cookie icon in the header) at any time to review, accept, or revoke consent.
+- **Automatic cleanup:** Revoking consent immediately clears tracking cookies (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) and `sessionStorage.traffic_origin`.
+- **Browser controls:** You can also manage or erase cookies and site storage directly from your browser settings.
 
-- **Cookie Banner:** You can accept or deny cookies via the banner that appears when you first visit our site.
-- **Browser Settings:** Most browsers allow you to view, manage, delete and block cookies for a website.
+## 6. Contact
 
-## 4. Contact Us
-
-If you have any questions about our use of cookies, please contact us at <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+For questions about cookies or privacy, email <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>. See also the <a href="/privacy-policy/">Privacy Policy</a>.

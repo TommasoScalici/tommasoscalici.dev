@@ -52,6 +52,9 @@
     /* Drop Shadows */
     --drop-shadow-primary-glow: 0 0 10px rgba(56, 189, 248, 0.4);
     --drop-shadow-spotify-glow: 0 0 14px rgba(29, 185, 84, 0.5);
+    --drop-shadow-jrpg-rose: 0 0 12px rgba(251, 113, 133, 0.45);
+    --drop-shadow-jrpg-purple: 0 0 12px rgba(192, 132, 252, 0.45);
+    --drop-shadow-jrpg-amber: 0 0 12px rgba(251, 191, 36, 0.45);
 
     /* Functional Animations */
     --animate-shake: shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;

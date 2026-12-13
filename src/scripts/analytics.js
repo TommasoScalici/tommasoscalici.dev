@@ -2,14 +2,43 @@
 (() => {
     const config = window.ANALYTICS_CONFIG || {};
     const { gaId, fbPixelId, tiktokPixelId } = config;
+    const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
 
-    // Traffic Origin Isolation
+    function readConsentPreferences() {
+        try {
+            const raw = localStorage.getItem('user-consent');
+            if (!raw || raw === 'pending') return { analytics: false, marketing: false };
+            if (raw === 'granted') return { analytics: true, marketing: true };
+            if (raw === 'denied') return { analytics: false, marketing: false };
+            const parsed = JSON.parse(raw);
+            if (
+                parsed &&
+                typeof parsed.analytics === 'boolean' &&
+                typeof parsed.marketing === 'boolean' &&
+                typeof parsed.updatedAt === 'number'
+            ) {
+                if (Date.now() - parsed.updatedAt > CONSENT_TTL_MS) {
+                    localStorage.removeItem('user-consent');
+                    return { analytics: false, marketing: false };
+                }
+                return parsed;
+            }
+        } catch (e) {}
+        return { analytics: false, marketing: false };
+    }
+
+    const initialPrefs = readConsentPreferences();
+
+    // Detect traffic origin in memory (never write sessionStorage before marketing consent)
     const urlParams = new URL(window.location.href).searchParams;
     const utmSource = urlParams.get('utm_source')?.toLowerCase() || '';
     const fbclid = urlParams.get('fbclid');
     const ttclid = urlParams.get('ttclid');
 
-    let trafficOrigin = sessionStorage.getItem('traffic_origin');
+    let trafficOrigin = null;
+    try {
+        trafficOrigin = sessionStorage.getItem('traffic_origin');
+    } catch (e) {}
 
     if (!trafficOrigin) {
         if (
@@ -18,16 +47,47 @@
             /facebook|instagram/i.test(document.referrer)
         ) {
             trafficOrigin = 'meta';
-            sessionStorage.setItem('traffic_origin', 'meta');
         } else if (
             ['tiktok', 'tt'].includes(utmSource) ||
             ttclid ||
             /tiktok/i.test(document.referrer)
         ) {
             trafficOrigin = 'tiktok';
-            sessionStorage.setItem('traffic_origin', 'tiktok');
         }
     }
+
+    if (trafficOrigin) {
+        window.__trafficOrigin = trafficOrigin;
+        if (initialPrefs.marketing) {
+            try {
+                sessionStorage.setItem('traffic_origin', trafficOrigin);
+            } catch (e) {}
+        }
+    }
+
+    // Shared SDK Deferred Loader
+    var sdkLoaded = false;
+    var sdkLoadCallbacks = [];
+    function triggerSDKLoads() {
+        if (sdkLoaded) return;
+        sdkLoaded = true;
+        for (var i = 0; i < sdkLoadCallbacks.length; i++) {
+            try {
+                sdkLoadCallbacks[i]();
+            } catch (e) {}
+        }
+    }
+    function scheduleSDKLoad(fn) {
+        sdkLoadCallbacks.push(fn);
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(triggerSDKLoads, { timeout: 2000 });
+        } else {
+            setTimeout(triggerSDKLoads, 150);
+        }
+    }
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
+        window.addEventListener(evt, triggerSDKLoads, { once: true, passive: true });
+    });
 
     // --- Google Analytics 4 ---
     if (gaId) {
@@ -37,48 +97,19 @@
         }
         window.gtag = gtag;
 
-        let savedConsent = 'denied';
-        try {
-            if (localStorage.getItem('user-consent') === 'granted') {
-                savedConsent = 'granted';
-            }
-        } catch (e) {}
+        var analyticsStatus = initialPrefs.analytics ? 'granted' : 'denied';
+        var marketingStatus = initialPrefs.marketing ? 'granted' : 'denied';
 
         gtag('consent', 'default', {
-            ad_storage: savedConsent,
-            ad_user_data: savedConsent,
-            ad_personalization: savedConsent,
-            analytics_storage: savedConsent,
+            ad_storage: marketingStatus,
+            ad_user_data: marketingStatus,
+            ad_personalization: marketingStatus,
+            analytics_storage: analyticsStatus,
             wait_for_update: 500,
         });
 
         gtag('js', new Date());
 
-        // SDK Deferred Loader
-        var sdkLoaded = false;
-        var sdkLoadCallbacks = [];
-        function triggerSDKLoads() {
-            if (sdkLoaded) return;
-            sdkLoaded = true;
-            for (var i = 0; i < sdkLoadCallbacks.length; i++) {
-                try {
-                    sdkLoadCallbacks[i]();
-                } catch (e) {}
-            }
-        }
-        function scheduleSDKLoad(fn) {
-            sdkLoadCallbacks.push(fn);
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(triggerSDKLoads, { timeout: 2000 });
-            } else {
-                setTimeout(triggerSDKLoads, 150);
-            }
-        }
-        ['pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-            window.addEventListener(evt, triggerSDKLoads, { once: true, passive: true });
-        });
-
-        // Use Cloudflare Gateway for reporting in production, Google directly in local dev
         var isLocalhost = Boolean(
             window.location.hostname === 'localhost' ||
             window.location.hostname === '127.0.0.1' ||
@@ -112,13 +143,12 @@
             }
         };
 
-        // Optimization: Inherit consent -> load script with idle/interaction scheduling
-        if (savedConsent === 'granted') {
+        if (initialPrefs.analytics) {
             scheduleSDKLoad(window.__loadGaScript);
         }
     }
 
-    // --- Meta Pixel ---
+    // --- Meta Pixel (Spotify landings only) ---
     if (fbPixelId && trafficOrigin !== 'tiktok') {
         !(function (f) {
             if (f.fbq) return;
@@ -132,21 +162,12 @@
             n.queue = [];
         })(window);
 
-        let savedConsent = 'revoke';
-        try {
-            if (localStorage.getItem('user-consent') === 'granted') {
-                savedConsent = 'grant';
-            }
-        } catch (e) {}
-
         var fbLoadPromise = null;
         window.__loadFbPixel = function () {
             if (typeof window.fbq === 'function' && typeof window.fbq.callMethod === 'function') {
                 return Promise.resolve(true);
             }
-            if (fbLoadPromise) {
-                return fbLoadPromise;
-            }
+            if (fbLoadPromise) return fbLoadPromise;
 
             fbLoadPromise = new Promise(function (resolve) {
                 var existing = document.querySelector('script[src*="fbevents.js"]');
@@ -188,7 +209,7 @@
             return fbLoadPromise;
         };
 
-        if (savedConsent === 'revoke') {
+        if (!initialPrefs.marketing) {
             fbq('consent', 'revoke');
             fbq('set', 'autoConfig', false, fbPixelId);
             fbq('init', fbPixelId);
@@ -204,7 +225,7 @@
         }
     }
 
-    // --- TikTok Pixel ---
+    // --- TikTok Pixel (Spotify landings only) ---
     if (tiktokPixelId && trafficOrigin !== 'meta') {
         !(function (w, t) {
             w.TiktokAnalyticsObject = t;
@@ -254,15 +275,7 @@
                     });
                 }));
 
-            // Check storage
-            let cookieEnabled = false;
-            try {
-                if (localStorage.getItem('user-consent') === 'granted') {
-                    cookieEnabled = true;
-                }
-            } catch (e) {}
-
-            if (cookieEnabled) {
+            if (initialPrefs.marketing) {
                 ttq.enableCookie();
                 ttq.load(tiktokPixelId, { auto_collect: false });
                 ttq.page();
@@ -273,18 +286,22 @@
     }
 
     // --- Back/Forward Cache Compatibility ---
-    // Re-fire page views when restored from bfcache
     window.addEventListener('pageshow', function (event) {
-        if (event.persisted) {
-            if (gaId && typeof window.gtag === 'function') {
-                window.gtag('event', 'page_view');
-            }
-            if (fbPixelId && trafficOrigin !== 'tiktok' && typeof window.fbq === 'function') {
-                window.fbq('track', 'PageView');
-            }
-            if (tiktokPixelId && trafficOrigin !== 'meta' && window.ttq) {
-                window.ttq.page();
-            }
+        if (!event.persisted) return;
+        var prefs = readConsentPreferences();
+        if (prefs.analytics && gaId && typeof window.gtag === 'function') {
+            window.gtag('event', 'page_view');
+        }
+        if (
+            prefs.marketing &&
+            fbPixelId &&
+            window.__trafficOrigin !== 'tiktok' &&
+            typeof window.fbq === 'function'
+        ) {
+            window.fbq('track', 'PageView');
+        }
+        if (prefs.marketing && tiktokPixelId && window.__trafficOrigin !== 'meta' && window.ttq) {
+            window.ttq.page();
         }
     });
 })();
