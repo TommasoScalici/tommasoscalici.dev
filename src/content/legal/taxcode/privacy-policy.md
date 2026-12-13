@@ -9,7 +9,7 @@ This Privacy Policy describes how personal information and user data are handled
 
 We are deeply committed to user privacy and data security. The App is designed on an **offline-first and privacy-by-design** principle: core features operate locally on your device without requiring an account, and cloud synchronization is strictly optional.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 1. Data Controller & Application Information
 
@@ -19,7 +19,7 @@ We are deeply committed to user privacy and data security. The App is designed o
 - **Developer Website:** <a href="https://tommasoscalici.dev" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev</a>
 - **Support & Inquiries Email:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 2. Google OAuth 2.0 & User Data Policy Compliance
 
@@ -54,7 +54,7 @@ When you explicitly choose to sign in with your Google Account, the App requests
 - We **do not** use Google user data to serve targeted advertisements or build commercial marketing profiles.
 - We **do not** use Google user data or your tax code records to train generalized artificial intelligence or machine learning models.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 3. Other Information Processed by the App
 
@@ -88,7 +88,7 @@ The App supports **Android AppFunctions**, enabling Google Gemini and the system
 - **Privacy Guarantee:** No personal data, voice search queries, or contact/card archives are transmitted to external servers or used to train artificial intelligence models.
 - **Full User Control:** The user retains full control over this feature and can disable it at any time via the dedicated toggle in the App's Settings.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 4. Legal Basis for Processing (GDPR)
 
@@ -97,7 +97,7 @@ The processing of personal data is carried out in compliance with the General Da
 - **Contractual Necessity / Consent:** For providing the requested services (offline calculation, optional cloud sync requested by the user).
 - **Legitimate Interest:** For maintaining app stability, error prevention, and ensuring data security.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 5. Data Retention and Deletion
 
@@ -108,7 +108,7 @@ We believe in complete data ownership and user control:
 - **Web Data Deletion Guide:** For step-by-step instructions or deletion requests, please refer to our dedicated <a href="/apps/taxcode/data-deletion/">Data Deletion Instructions</a> page.
 - **Revoking Google Permissions:** You can revoke the App's access to your Google Account at any time through your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions Settings</a>.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 6. Your Rights (GDPR / Privacy Regulations)
 
@@ -121,13 +121,13 @@ Under applicable data protection laws, you have the right to:
 
 To exercise any of these rights, contact us directly at <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 7. Changes to this Privacy Policy
 
 We may update this Privacy Policy periodically to reflect changes in our practices or regulatory requirements. Any modifications will be posted on this page with an updated revision date.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 8. Disclaimer
 

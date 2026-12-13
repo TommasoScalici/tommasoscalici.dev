@@ -1,5 +1,5 @@
 Contact: mailto:contact@tommasoscalici.dev
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en, it
 Canonical: https://tommasoscalici.dev/.well-known/security.txt
 Policy: https://tommasoscalici.dev/privacy-policy/

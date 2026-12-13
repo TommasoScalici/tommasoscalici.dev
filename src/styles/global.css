@@ -12,7 +12,7 @@
         'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
         'Courier New', monospace;
 
-    /* Cyber-Noir Palette */
+    /* Obsidian Studio Palette */
     --color-background: var(--theme-background);
     --color-primary: var(--theme-primary);
     --color-secondary: var(--theme-secondary);
@@ -21,6 +21,7 @@
     --color-muted: var(--theme-muted);
     --color-inverse: var(--theme-inverse);
     --color-glass-bg: var(--theme-glass-bg);
+    --color-glass-border: var(--theme-glass-border);
 
     /* Brand Colors */
     --color-spotify: #1db954;
@@ -37,25 +38,24 @@
     --color-deezer: #a238ff;
     --color-bandcamp: #629aa9;
 
-    /* Shadows & Glows */
-    --shadow-primary-glow: 0 0 20px rgba(0, 243, 255, 0.3);
-    --shadow-primary-glow-hover: 0 0 50px rgba(0, 243, 255, 0.4);
-    --shadow-primary-glow-subtle: 0 0 10px rgba(0, 243, 255, 0.1);
-    --shadow-secondary-glow: 0 0 20px rgba(255, 0, 85, 0.3);
-    --shadow-secondary-glow-subtle: 0 0 10px rgba(255, 0, 85, 0.1);
-    --shadow-glass-light: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-    --shadow-spotify-glow: 0 0 20px rgba(29, 185, 84, 0.3);
-    --shadow-spotify-glow-hover: 0 0 30px rgba(29, 185, 84, 0.5);
+    /* Shadows & Glows (Refined Optical Accents) */
+    --shadow-primary-glow: 0 0 24px rgba(56, 189, 248, 0.22);
+    --shadow-primary-glow-hover: 0 0 40px rgba(56, 189, 248, 0.32);
+    --shadow-primary-glow-subtle: 0 0 12px rgba(56, 189, 248, 0.12);
+    --shadow-secondary-glow: 0 0 24px rgba(244, 63, 94, 0.22);
+    --shadow-secondary-glow-subtle: 0 0 12px rgba(244, 63, 94, 0.12);
+    --shadow-glass-light:
+        0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --shadow-spotify-glow: 0 0 20px rgba(29, 185, 84, 0.28);
+    --shadow-spotify-glow-hover: 0 0 30px rgba(29, 185, 84, 0.42);
 
     /* Drop Shadows */
-    --drop-shadow-primary-glow: 0 0 8px rgba(0, 243, 255, 0.5);
-    --drop-shadow-spotify-glow: 0 0 15px rgba(29, 185, 84, 0.6);
+    --drop-shadow-primary-glow: 0 0 10px rgba(56, 189, 248, 0.4);
+    --drop-shadow-spotify-glow: 0 0 14px rgba(29, 185, 84, 0.5);
 
-    /* Custom Animations */
+    /* Functional Animations */
     --animate-shake: shake 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
     --animate-spin-slow: spin 8s linear infinite;
-    --animate-text-shimmer: text-shimmer 3s linear infinite;
-    --animate-float: float 6s ease-in-out infinite;
 
     /* Entry animation utility */
     --animate-in: enter 0.3s ease-out;
@@ -93,25 +93,6 @@
         }
     }
 
-    @keyframes text-shimmer {
-        from {
-            background-position: 200% center;
-        }
-        to {
-            background-position: -200% center;
-        }
-    }
-
-    @keyframes float {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-20px);
-        }
-    }
-
     @keyframes shake {
         0%,
         100% {
@@ -144,37 +125,38 @@
 
 @layer base {
     :root {
-        /* Cyber-Noir Palette (Default) */
-        --theme-background: rgb(5 5 5);
-        --theme-primary: rgb(0 243 255);
-        --theme-secondary: rgb(255 0 85);
-        --theme-surface: rgb(255 255 255 / 0.05); /* Using explicit opacity from original theme */
-        --theme-main: rgb(255 255 255);
+        /* Obsidian Studio Dark Palette (Default) */
+        --theme-background: rgb(8 9 12);
+        --theme-primary: rgb(56 189 248);
+        --theme-secondary: rgb(244 63 94);
+        --theme-surface: rgb(24 28 38);
+        --theme-main: rgb(244 244 246);
         --theme-muted: rgb(156 163 175);
-        --theme-inverse: rgb(0 0 0);
-        --theme-glass-border: rgb(255 255 255); /* Assuming previous usages worked with this */
-        --theme-glass-bg: rgb(255 255 255);
+        --theme-inverse: rgb(8 9 12);
+        --theme-glass-border: rgb(255 255 255 / 0.12);
+        --theme-glass-bg: rgb(255 255 255 / 0.04);
     }
 
     html[data-theme='light'] {
+        /* Precision Light Palette (WCAG AA/AAA Contrast) */
         --theme-background: rgb(248 250 252);
-        --theme-primary: rgb(8 145 178);
-        --theme-secondary: rgb(219 39 119);
-        --theme-surface: rgb(255 255 255);
-        --theme-main: rgb(24 24 27);
-        --theme-muted: rgb(100 116 139);
+        --theme-primary: rgb(3 105 161);
+        --theme-secondary: rgb(190 18 60);
+        --theme-surface: rgb(226 232 240);
+        --theme-main: rgb(15 23 42);
+        --theme-muted: rgb(71 85 105);
         --theme-inverse: rgb(255 255 255);
         --theme-glass-border: rgb(203 213 225);
         --theme-glass-bg: rgb(255 255 255);
     }
 
     [data-landing-theme='prog'] {
-        --theme-background: rgb(5 5 5);
+        --theme-background: rgb(8 9 12);
         --landing-bg-filter: blur(30px) brightness(0.3);
-        --landing-card-bg: rgba(10, 10, 10, 0.8);
+        --landing-card-bg: rgba(12, 14, 20, 0.85);
         --landing-card-backdrop: blur(15px);
-        --landing-card-border: rgba(0, 243, 255, 0.2);
-        --landing-card-shadow: 0 0 40px rgba(0, 243, 255, 0.1);
+        --landing-card-border: rgba(56, 189, 248, 0.24);
+        --landing-card-shadow: 0 0 40px rgba(56, 189, 248, 0.12);
         --landing-cover-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
 
@@ -220,6 +202,7 @@
 
     body {
         @apply bg-background text-main font-sans antialiased transition-colors duration-300;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     }
 
     button,
@@ -243,16 +226,6 @@
     }
 }
 
-/* Custom Utilities for complexity not handled by simple @theme */
-@utility animate-text-shimmer {
-    background-size: 200% auto;
-    will-change: background-position;
-}
-
-@utility animate-float {
-    will-change: transform;
-}
-
 /* Slide/Zoom utilities with built-in entry effect, since v4 doesn't auto-stack animations on the same class easily. */
 @utility slide-in-from-top-5 {
     animation: slide-in-top-5 0.3s ease-out forwards;
@@ -264,15 +237,4 @@
 
 @utility zoom-in-95 {
     animation: zoom-in-95 0.3s ease-out forwards;
-}
-
-@utility cta-shimmer {
-    background: linear-gradient(
-        45deg,
-        var(--theme-primary) 0%,
-        var(--theme-secondary) 50%,
-        var(--theme-primary) 100%
-    );
-    background-size: 200% auto;
-    animation: text-shimmer 3s linear infinite;
 }

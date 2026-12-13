@@ -46,7 +46,7 @@ export const TAX_CODE_STRINGS = {
         badges: {
             android: 'Android',
             wearOs: 'Wear OS',
-            flutter: 'Flutter 3.22+',
+            flutter: 'Flutter 3.50+',
             offlineFirst: 'Offline-First',
         },
         appNamePrefix: 'Tax Code',

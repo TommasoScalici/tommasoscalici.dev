@@ -9,7 +9,7 @@ Benvenuti in **Tax Code by Tommaso Scalici** (l'"App"), sviluppata e gestita da 
 
 Scaricando, installando, accedendo o utilizzando l'App su qualsiasi piattaforma supportata (inclusi Android e Wear OS), l'utente accetta di essere vincolato dai presenti Termini di Servizio ("Termini"). Qualora non si intenda accettare tali Termini, si è invitati a non utilizzare l'App.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 1. Avvertenza Fondamentale – Assenza di Affiliazione Governativa
 
@@ -22,7 +22,7 @@ Il Codice Fiscale calcolato dall'App è generato esclusivamente sulla base dell'
 - L'App **non rilascia documenti fiscali ufficiali** e non può verificare eventuali casi di omocodia, la cui risoluzione e certificazione ufficiale spettano in via esclusiva all'Agenzia delle Entrate.
 - L'utente è l'unico responsabile della verifica della correttezza di qualsiasi dato prima dell'utilizzo per scopi legali o amministrativi.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 2. Licenza d'Uso e Proprietà Intellettuale
 
@@ -32,7 +32,7 @@ Nel rispetto dei presenti Termini:
 - I componenti open-source del codice sono distribuiti secondo i termini della licenza indicata nel <a href="https://github.com/TommasoScalici/tax_code_flutter" target="_blank" rel="noopener noreferrer">repository GitHub</a> (Licenza MIT).
 - Tutti i marchi, loghi, asset grafici, identità visiva ("Tax Code by Tommaso Scalici") e le interfacce utente proprietarie rimangono di esclusiva proprietà intellettuale di Tommaso Scalici.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 3. Utilizzo Accettabile e Divieti
 
@@ -43,7 +43,7 @@ Nell'utilizzo dell'App, l'utente si impegna a **non**:
 - Tentare di eludere i meccanismi di autenticazione o accedere ai dati di altri utenti.
 - Sovraccaricare o abusare delle API di backend (inclusi i servizi di scansione documenti AI) mediante bot, script automatizzati o richieste massive non autorizzate.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 4. Account Utente, Modalità Ospite e Sincronizzazione Cloud
 
@@ -52,7 +52,7 @@ Nell'utilizzo dell'App, l'utente si impegna a **non**:
 - **Riconciliazione dei Dati:** In caso di passaggio dalla Modalità Ospite all'accesso con Account Google, i codici fiscali salvati localmente sul dispositivo vengono riconciliati e trasferiti in modo sicuro, automatico e non distruttivo all'interno del database cloud privato dell'utente.
 - **Cancellazione Account e Dati:** È possibile interrompere l'utilizzo della sincronizzazione ed eliminare definitivamente il proprio account e tutti i dati cloud in qualsiasi momento tramite il pulsante in-app (**Impostazioni → Elimina Account**) o consultando le nostre <a href="/it/apps/taxcode/data-deletion/">Istruzioni per la Cancellazione dei Dati</a>.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 5. Disclaimer su Strumenti di Assistenza, Scansione Documenti AI e Comandi Vocali
 
@@ -70,7 +70,7 @@ L'interazione vocale tramite Google Gemini, l'assistente di sistema o le Android
 - L'interpretazione vocale, la sintesi vocale e la sillabazione fonetica possono essere soggette a imprecisioni ambientali, limitazioni di riconoscimento vocale o disturbi audio.
 - **L'utente rimane l'unico responsabile della verifica della corrispondenza del codice fiscale** letto a voce o mostrato a video prima del suo impiego formale, fiscale, tributario o amministrativo.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 6. Esclusione di Garanzie
 
@@ -78,25 +78,25 @@ L'APPLICAZIONE E TUTTI I SERVIZI CONNESSI SONO FORNITI **"COSÌ COME SONO"** ("A
 
 NON SI GARANTISCE CHE L'APPLICAZIONE SIA PRIVA DI INTERRUZIONI O ERRORI, NÉ CHE EVENTUALI ANOMALIE VENGANO RISOLTE TEMPESTIVAMENTE.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 7. Limitazione di Responsabilità
 
 NELLA MISURA MASSIMA CONSENTITA DALLA LEGGE APPLICABILE, IN NESSUN CASO TOMMASO SCALICI POTRÀ ESSERE RITENUTO RESPONSABILE PER DANNI DIRETTI, INDIRETTI, INCIDENTALI, SPECIALI O CONSEQUENZIALI (INCLUSI PERDITA DI DATI, SANZIONI AMMINISTRATIVE, INTERRUZIONI DI ATTIVITÀ O PERDITE ECONOMICHE) DERIVANTI DALL'USO O DALL'IMPOSSIBILITÀ DI UTILIZZO DELL'APP O DEI CODICI DA ESSA ELABORATI.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 8. Informativa sulla Privacy
 
 L'utilizzo dell'App è regolato anche dalla nostra <a href="/it/apps/taxcode/privacy-policy/">Informativa sulla Privacy</a>, che descrive dettagliatamente il trattamento e la protezione dei dati in conformità alla Google API Services User Data Policy e al GDPR.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 9. Legge Applicabile e Foro Competente
 
 I presenti Termini di Servizio sono regolati e interpretati in conformità alla **legislazione italiana e dell'Unione Europea**. Per qualsiasi controversia inerente l'interpretazione o l'esecuzione dei presenti Termini sarà competente il foro stabilito dalla normativa italiana.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 10. Contatti
 

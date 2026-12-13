@@ -16,6 +16,7 @@ interface Props {
 
 const { title, description, heroTitle, heroSubtitle, lang } = Astro.props;
 const t = ui[lang];
+const homeHref = lang === 'it' ? '/it/' : '/';
 
 const getLocalized = (
     content: string | Record<string, string> | undefined,
@@ -29,13 +30,22 @@ const secondaryCategories = usesData.filter((c) => c.tier === 'secondary');
 ---
 
 <Layout title={title} description={description} lang={lang}>
-    <section class="mx-auto min-h-screen max-w-7xl px-6 py-20">
+    <section class="mx-auto min-h-screen max-w-7xl px-6 py-12 md:py-16">
+        {/* Breadcrumb */}
+        <a
+            href={homeHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
+            <span>{t['404.backHome']}</span>
+        </a>
+
         {/* Hero */}
-        <div class="mb-16 text-center md:text-left">
-            <h1 class="text-main mb-4 text-4xl font-bold tracking-tight md:text-6xl">
+        <div class="mb-14 text-center md:text-left">
+            <h1 class="text-main mb-4 font-sans text-4xl font-extrabold tracking-tight md:text-6xl">
                 {heroTitle}
             </h1>
-            <p class="text-muted max-w-2xl text-xl">{heroSubtitle}</p>
+            <p class="text-muted max-w-2xl text-lg leading-relaxed md:text-xl">{heroSubtitle}</p>
         </div>
 
         {/* Primary Categories (2-Column Grid) */}
@@ -44,8 +54,8 @@ const secondaryCategories = usesData.filter((c) => c.tier === 'secondary');
                 const titleColorClass = index === 0 ? 'text-primary' : 'text-secondary';
 
                 return (
-                    <div class="border-glass-border shadow-glass-light group relative overflow-hidden rounded-xl border bg-white/70 p-6 backdrop-blur-xl transition-colors md:p-8 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
-                        <h2 class={`mb-6 font-mono text-xl font-bold ${titleColorClass}`}>
+                    <div class="border-surface bg-surface/40 group relative overflow-hidden rounded-2xl border p-6 backdrop-blur-xl transition-colors md:p-8">
+                        <h2 class={`mb-6 font-mono text-lg font-bold ${titleColorClass}`}>
                             {getLocalized(category.title)}
                         </h2>
                         <ul class="space-y-6">
@@ -97,7 +107,7 @@ const secondaryCategories = usesData.filter((c) => c.tier === 'secondary');
         {secondaryCategories.length > 0 && (
             <div class="mt-12 space-y-8">
                 {secondaryCategories.map((category) => (
-                    <div class="border-surface rounded-xl border bg-black/5 p-6 md:p-8 dark:bg-white/[0.02]">
+                    <div class="border-surface bg-surface/25 rounded-2xl border p-6 md:p-8">
                         <div class="mb-6 max-w-3xl">
                             <h2 class="text-main mb-2 font-mono text-lg font-bold">
                                 {getLocalized(category.title)}
