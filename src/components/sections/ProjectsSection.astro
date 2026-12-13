@@ -5,8 +5,9 @@ import { defaultLang, ui } from '../../i18n/ui';
 import { getLocalizedContent } from '../../lib/i18n-utils';
 import ProjectCard from '../cards/ProjectCard.astro';
 
-const projects = await getCollection('projects');
-// Sort by title or any other criteria if needed. For now default sort.
+const projects = (await getCollection('projects')).sort(
+    (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
 
 const { lang = defaultLang } = Astro.props;
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];

@@ -27,7 +27,9 @@ const projects = defineCollection({
             .min(1, 'At least one technology must be listed')
             .max(20, 'Maximum 20 technologies allowed'),
         featured: z.boolean().default(false),
-        repoUrl: safeUrl(),
+        status: z.enum(['live', 'coming-soon']).default('live'),
+        order: z.number().int().min(0).optional(),
+        repoUrl: safeUrl().optional(),
         playStoreUrl: safeUrl().optional(),
         demoUrl: z
             .union([safeRouteOrUrl(1, 200), z.record(z.enum(['en', 'it']), safeRouteOrUrl(1, 200))])

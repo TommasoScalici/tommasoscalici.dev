@@ -8,6 +8,8 @@ export interface Project {
     demoUrl?: string;
     playStoreUrl?: string;
     featured?: boolean;
+    status?: 'live' | 'coming-soon';
+    order?: number;
 }
 
 export interface PlatformLinks {
