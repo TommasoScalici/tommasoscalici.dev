@@ -38,7 +38,15 @@ if (fs.existsSync(wranglerPath)) {
 
 export default defineConfig({
     site: 'https://tommasoscalici.dev',
-    integrations: [sitemap(), icon()],
+    integrations: [
+        sitemap({
+            filter: (page) => {
+                const pathname = new URL(page).pathname;
+                return !['/prog/', '/lofi/', '/jrpg/', '/it/404/'].includes(pathname);
+            },
+        }),
+        icon(),
+    ],
     vite: {
         plugins: [tailwindcss()],
         build: {
