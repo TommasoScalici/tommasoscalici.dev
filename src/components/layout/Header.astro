@@ -3,77 +3,109 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 
+import type { NavItem, NavKey } from '../../lib/navigation';
 import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
     lang: string;
     t: Record<string, string>;
-    navItems: { label: string; href: string }[];
+    navItems: readonly NavItem[];
+    activeNavKey: NavKey | null;
     logoSrc: ImageMetadata;
     targetLangUrl: string;
+    hasBottomNav: boolean;
 }
 
-const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
+const { lang, t, navItems, activeNavKey, logoSrc, targetLangUrl, hasBottomNav } = Astro.props;
+const homeHref = lang === 'en' ? '/' : `/${lang}/`;
 ---
 
 <site-header>
-    <header class="border-surface bg-background/80 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-xl">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+    <header class="pointer-events-none fixed top-0 right-0 left-0 z-50 px-4 pt-3 lg:pt-4">
+        <div class="border-glass-border bg-background/80 shadow-glass-light pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border px-3.5 backdrop-blur-xl lg:px-4 dark:shadow-2xl">
             <a
-                href={lang === 'en' ? '/' : `/${lang}/`}
-                class="group flex items-center text-lg font-bold tracking-tight transition-colors"
+                href={homeHref}
+                class="group focus-visible:ring-primary flex items-center rounded-full pr-2 text-base font-bold tracking-tight transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
                 <Image
                     src={logoSrc}
                     alt="Tommaso Scalici Logo"
-                    width={40}
-                    height={40}
+                    width={32}
+                    height={32}
                     loading="eager"
-                    class="mr-3 h-10 w-auto object-contain"
+                    class="mr-2.5 h-8 w-auto object-contain"
                 />
-                <div class="flex flex-col leading-none sm:flex-row sm:leading-normal">
+                <span class="flex items-center gap-1 leading-none">
                     <span class="text-main group-hover:text-primary transition-colors">
                         TOMMASO
                     </span>
-                    <span class="text-muted group-hover:text-main transition-colors sm:ml-1.5">
+                    <span class="text-muted group-hover:text-main hidden transition-colors sm:inline">
                         SCALICI
                     </span>
-                </div>
+                </span>
             </a>
 
-            <!-- Desktop Nav -->
-            <nav class="hidden items-center gap-8 lg:flex">
-                {navItems.map((item) => (
-                    <a
-                        href={item.href}
-                        class="text-muted hover:text-main text-sm font-medium transition-colors"
-                    >
-                        {item.label}
-                    </a>
-                ))}
+            <!-- Desktop Pill Nav -->
+            <nav aria-label="Main navigation" class="hidden items-center gap-1 lg:flex">
+                {navItems.map((item) => {
+                    const isActive = item.key === activeNavKey;
+                    const activeClass =
+                        item.accent === 'secondary'
+                            ? 'border-secondary/30 bg-secondary/15 text-secondary'
+                            : 'border-primary/30 bg-primary/15 text-primary';
+
+                    return (
+                        <a
+                            href={item.href}
+                            aria-current={isActive ? 'page' : undefined}
+                            class:list={[
+                                'focus-visible:ring-primary rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                                isActive
+                                    ? activeClass
+                                    : 'text-muted hover:bg-surface/60 hover:text-main border-transparent',
+                            ]}
+                        >
+                            {item.label}
+                        </a>
+                    );
+                })}
             </nav>
 
             <!-- Controls -->
-            <div class="flex items-center gap-3">
-                <!-- Contact CTA (Desktop) -->
-                <button
-                    type="button"
-                    data-contact-trigger
-                    aria-label={t['aria.openContact']}
-                    class="border-primary/40 bg-primary/10 text-main hover:border-primary hover:bg-primary/20 focus-visible:ring-primary hidden min-h-9 items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none md:inline-flex"
-                >
-                    <Icon name="lucide:mail" class="text-primary h-3.5 w-3.5" />
-                    <span>{t['nav.contact']}</span>
-                </button>
+            <div class="flex items-center gap-2">
+                <!-- Desktop Controls -->
+                <div class="hidden items-center gap-2 lg:flex">
+                    <button
+                        type="button"
+                        data-command-trigger
+                        title="Command Palette (⌘K / Ctrl+K)"
+                        class="border-glass-border bg-surface/60 text-muted hover:border-primary/50 hover:text-main focus-visible:ring-primary inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <span class="sr-only">{t['command.trigger']}</span>
+                        <Icon name="lucide:search" class="h-3.5 w-3.5" aria-hidden="true" />
+                        <kbd data-cmd-kbd class="font-mono text-[11px]">
+                            ⌘K
+                        </kbd>
+                    </button>
 
-                <!-- Utility Buttons -->
-                <div class="border-surface hidden items-center gap-3 border-l pl-4 md:flex">
+                    <button
+                        type="button"
+                        data-contact-trigger
+                        aria-label={t['aria.openContact']}
+                        class="border-primary/40 bg-primary/10 text-main hover:border-primary hover:bg-primary/20 focus-visible:ring-primary inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="lucide:mail" class="text-primary h-3.5 w-3.5" />
+                        <span>{t['nav.contact']}</span>
+                    </button>
+
+                    <div class="bg-surface mx-0.5 h-5 w-px"></div>
+
                     <a
                         href={targetLangUrl}
                         data-lang-switch
                         data-astro-scroll="manual"
                         data-astro-history="replace"
-                        class="border-glass-border text-muted hover:border-primary/50 hover:text-primary bg-surface/60 flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors"
+                        class="border-glass-border text-muted hover:border-primary/50 hover:text-primary bg-surface/60 focus-visible:ring-primary flex min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         title={t['aria.switchLanguage'] || 'Switch Language'}
                     >
                         <Icon name="lucide:languages" class="h-3.5 w-3.5" aria-hidden="true" />
@@ -88,7 +120,7 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                     <button
                         type="button"
                         data-cookie-btn
-                        class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-9 min-w-9 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-9 min-w-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         aria-label={t['aria.cookieSettings'] || 'Cookie Settings'}
                     >
                         <Icon name="lucide:cookie" class="h-4.5 w-4.5" />
@@ -96,76 +128,44 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                 </div>
 
                 <!-- Mobile Controls -->
-                <div class="flex items-center gap-2 lg:hidden">
+                <div class="flex items-center gap-1.5 lg:hidden">
+                    <button
+                        type="button"
+                        data-command-trigger
+                        aria-label={t['aria.openCommandPalette']}
+                        class="border-glass-border bg-surface/60 text-muted hover:border-primary/50 hover:text-main focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-full border transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="lucide:search" class="h-4 w-4" aria-hidden="true" />
+                    </button>
+
                     <button
                         type="button"
                         data-contact-trigger
                         aria-label={t['aria.openContact']}
-                        class="border-primary/40 bg-primary/10 text-main hover:border-primary focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none md:hidden"
+                        class="border-primary/40 bg-primary/10 text-main hover:border-primary focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
                         <Icon name="lucide:mail" class="text-primary h-3.5 w-3.5" />
                         <span>{t['nav.contact']}</span>
                     </button>
 
-                    <button
-                        type="button"
-                        data-menu-btn
-                        class="text-muted hover:text-main focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                        aria-label={t['aria.menu'] || 'Menu'}
-                        aria-expanded="false"
-                        aria-controls="mobile-menu"
-                    >
-                        <Icon name="lucide:menu" class="menu-open-hidden block h-6 w-6" />
-                        <Icon name="lucide:x" class="menu-open-block hidden h-6 w-6" />
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Overlay -->
-        <div
-            id="mobile-menu"
-            data-mobile-menu
-            class="border-surface bg-background/95 slide-in-from-top-5 absolute top-16 right-0 left-0 hidden flex-col border-b p-6 backdrop-blur-xl lg:hidden"
-        >
-            <div class="flex flex-col gap-5">
-                {navItems.map((item) => (
-                    <a
-                        href={item.href}
-                        class="mobile-nav-link text-main hover:text-primary focus-visible:ring-primary rounded-lg text-lg font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
-                    >
-                        {item.label}
-                    </a>
-                ))}
-            </div>
-
-            <div class="md:hidden">
-                <div class="bg-surface my-6 h-px w-full"></div>
-
-                <div class="flex items-center justify-between gap-4">
-                    <a
-                        href={targetLangUrl}
-                        data-lang-switch
-                        data-astro-scroll="manual"
-                        data-astro-history="replace"
-                        class="border-surface bg-surface/60 text-main active:border-primary/50 active:text-primary flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 font-mono text-sm transition-colors"
-                    >
-                        <Icon name="lucide:languages" class="h-4 w-4" />
-                        <span>{lang === 'en' ? 'Italiano' : 'English'}</span>
-                    </a>
-
-                    <div class="flex items-center gap-3">
-                        <ThemeToggle ariaLabel={t['aria.toggleTheme']} />
-                        <button
-                            type="button"
-                            data-cookie-btn
-                            data-close-menu
-                            class="border-surface bg-surface/60 text-main active:text-primary flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors"
-                            aria-label={t['aria.cookieSettings'] || 'Cookie Settings'}
-                        >
-                            <Icon name="lucide:cookie" class="h-5 w-5" />
-                        </button>
-                    </div>
+                    {!hasBottomNav && (
+                        <>
+                            <a
+                                href={targetLangUrl}
+                                data-lang-switch
+                                data-astro-scroll="manual"
+                                data-astro-history="replace"
+                                class="border-glass-border text-muted hover:border-primary/50 hover:text-primary bg-surface/60 focus-visible:ring-primary flex min-h-10 items-center gap-1 rounded-full border px-2.5 font-mono text-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                                title={t['aria.switchLanguage'] || 'Switch Language'}
+                            >
+                                <span class="sr-only">
+                                    {t['aria.switchLanguage'] || 'Switch Language'}:{' '}
+                                </span>
+                                <span>{lang === 'en' ? 'IT' : 'EN'}</span>
+                            </a>
+                            <ThemeToggle ariaLabel={t['aria.toggleTheme']} />
+                        </>
+                    )}
                 </div>
             </div>
         </div>
@@ -176,16 +176,15 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
     import { trackEvent } from '../../lib/analytics';
 
     class SiteHeader extends HTMLElement {
-        #menuBtn: HTMLButtonElement | null = null;
-        #mobileMenu: HTMLDivElement | null = null;
-        #isOpen: boolean = false;
-
         connectedCallback() {
-            this.#menuBtn = this.querySelector('[data-menu-btn]');
-            this.#mobileMenu = this.querySelector('[data-mobile-menu]');
+            const cmdTriggers = this.querySelectorAll<HTMLButtonElement>('[data-command-trigger]');
+            for (const btn of cmdTriggers) {
+                btn.addEventListener('click', this.#handleCommandTrigger);
+            }
 
-            if (this.#menuBtn && this.#mobileMenu) {
-                this.#menuBtn.addEventListener('click', this.#toggleMenu);
+            const kbdEl = this.querySelector<HTMLElement>('[data-cmd-kbd]');
+            if (kbdEl && !/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+                kbdEl.textContent = 'Ctrl K';
             }
 
             const langSwitches = this.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]');
@@ -195,126 +194,57 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
 
             const cookieBtns = this.querySelectorAll<HTMLButtonElement>('[data-cookie-btn]');
             for (const btn of cookieBtns) {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    window.dispatchEvent(new Event('show-cookie-banner'));
-                    if (btn.hasAttribute('data-close-menu')) {
-                        this.#closeMenu();
-                    }
-                });
+                btn.addEventListener('click', this.#handleCookieClick);
             }
 
             const contactTriggers =
                 this.querySelectorAll<HTMLButtonElement>('[data-contact-trigger]');
             for (const btn of contactTriggers) {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    this.#closeMenu();
-                    trackEvent('select_content', {
-                        content_type: 'cta_button',
-                        content_name: 'Contact Dialog Header',
-                        item_id: 'contact_dialog',
-                    });
-                    window.dispatchEvent(new Event('open-contact-dialog'));
-                });
-            }
-
-            const mobileNavLinks = this.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link');
-            for (const link of mobileNavLinks) {
-                link.addEventListener('click', () => this.#closeMenu());
+                btn.addEventListener('click', this.#handleContactTrigger);
             }
         }
 
         disconnectedCallback() {
-            document.body.style.overflow = '';
-            document.removeEventListener('keydown', this.#handleKeyDown);
+            const cmdTriggers = this.querySelectorAll<HTMLButtonElement>('[data-command-trigger]');
+            for (const btn of cmdTriggers) {
+                btn.removeEventListener('click', this.#handleCommandTrigger);
+            }
+
+            const langSwitches = this.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]');
+            for (const langSwitch of langSwitches) {
+                langSwitch.removeEventListener('click', this.#handleLangSwitch);
+            }
+
+            const cookieBtns = this.querySelectorAll<HTMLButtonElement>('[data-cookie-btn]');
+            for (const btn of cookieBtns) {
+                btn.removeEventListener('click', this.#handleCookieClick);
+            }
+
+            const contactTriggers =
+                this.querySelectorAll<HTMLButtonElement>('[data-contact-trigger]');
+            for (const btn of contactTriggers) {
+                btn.removeEventListener('click', this.#handleContactTrigger);
+            }
         }
 
-        #handleKeyDown = (e: KeyboardEvent) => {
-            if (!this.#isOpen) return;
-
-            if (e.key === 'Escape') {
-                e.preventDefault();
-                this.#closeMenu(true);
-                return;
-            }
-
-            if (e.key === 'Tab') {
-                const allElements = [
-                    this.#menuBtn,
-                    ...Array.from(
-                        this.#mobileMenu?.querySelectorAll<HTMLElement>(
-                            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-                        ) ?? [],
-                    ),
-                ];
-                const focusableElements = allElements.filter(
-                    (el): el is HTMLElement =>
-                        el !== null &&
-                        el.offsetParent !== null &&
-                        !el.hasAttribute('disabled') &&
-                        el.getAttribute('aria-hidden') !== 'true',
-                );
-
-                if (focusableElements.length === 0) return;
-
-                const firstEl = focusableElements[0];
-                const lastEl = focusableElements[focusableElements.length - 1];
-
-                if (e.shiftKey) {
-                    if (document.activeElement === firstEl) {
-                        e.preventDefault();
-                        lastEl.focus();
-                    }
-                } else {
-                    if (document.activeElement === lastEl) {
-                        e.preventDefault();
-                        firstEl.focus();
-                    }
-                }
-            }
+        #handleCommandTrigger = (e: MouseEvent) => {
+            e.preventDefault();
+            window.dispatchEvent(new Event('open-command-palette'));
         };
 
-        #toggleMenu = () => {
-            if (this.#isOpen) {
-                this.#closeMenu();
-            } else {
-                this.#openMenu();
-            }
+        #handleCookieClick = (e: MouseEvent) => {
+            e.preventDefault();
+            window.dispatchEvent(new Event('show-cookie-banner'));
         };
 
-        #openMenu = () => {
-            this.#isOpen = true;
-            this.#mobileMenu?.classList.remove('hidden');
-            this.#mobileMenu?.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            document.addEventListener('keydown', this.#handleKeyDown);
-            if (this.#menuBtn) {
-                this.#menuBtn.setAttribute('aria-expanded', 'true');
-                this.#menuBtn.querySelector('.menu-open-hidden')?.classList.add('hidden');
-                this.#menuBtn.querySelector('.menu-open-hidden')?.classList.remove('block');
-                this.#menuBtn.querySelector('.menu-open-block')?.classList.remove('hidden');
-                this.#menuBtn.querySelector('.menu-open-block')?.classList.add('block');
-            }
-        };
-
-        #closeMenu = (returnFocus = false) => {
-            if (!this.#isOpen) return;
-            this.#isOpen = false;
-            this.#mobileMenu?.classList.add('hidden');
-            this.#mobileMenu?.classList.remove('flex');
-            document.body.style.overflow = '';
-            document.removeEventListener('keydown', this.#handleKeyDown);
-            if (this.#menuBtn) {
-                this.#menuBtn.setAttribute('aria-expanded', 'false');
-                this.#menuBtn.querySelector('.menu-open-hidden')?.classList.remove('hidden');
-                this.#menuBtn.querySelector('.menu-open-hidden')?.classList.add('block');
-                this.#menuBtn.querySelector('.menu-open-block')?.classList.add('hidden');
-                this.#menuBtn.querySelector('.menu-open-block')?.classList.remove('block');
-                if (returnFocus) {
-                    this.#menuBtn.focus();
-                }
-            }
+        #handleContactTrigger = (e: MouseEvent) => {
+            e.preventDefault();
+            trackEvent('select_content', {
+                content_type: 'cta_button',
+                content_name: 'Contact Dialog Header',
+                item_id: 'contact_dialog',
+            });
+            window.dispatchEvent(new Event('open-contact-dialog'));
         };
 
         #handleLangSwitch = (e: MouseEvent) => {

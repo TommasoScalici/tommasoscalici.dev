@@ -14,7 +14,7 @@ interface Props {
 const { title, description, lang = 'en', backHref, backLabel } = Astro.props;
 ---
 
-<Layout title={title} description={description} lang={lang}>
+<Layout title={title} description={description} lang={lang} hideBottomNav={true}>
     <section class="relative min-h-screen px-6 py-16 md:py-24">
         <div class="mx-auto max-w-3xl">
             {backHref && backLabel && (

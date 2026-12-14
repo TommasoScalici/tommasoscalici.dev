@@ -4,42 +4,43 @@ import '@fontsource-variable/jetbrains-mono';
 import { ClientRouter } from 'astro:transitions';
 
 import logoImage from '../assets/logo.webp';
+import CommandPalette from '../components/dialogs/CommandPalette.astro';
 import ContactDialog from '../components/dialogs/ContactDialog.astro';
 import SEOHead from '../components/head/SEOHead.astro';
 import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
+import MobileBottomNav from '../components/layout/MobileBottomNav.astro';
 import { defaultLang, ui } from '../i18n/ui';
+import { getActiveNavKey, getMobileBottomNavItems, getPrimaryNavItems } from '../lib/navigation';
+import { normalizePath } from '../lib/seo';
 import BaseLayout from './BaseLayout.astro';
 
 interface Props {
     title: string;
     description?: string;
     lang?: string;
+    hideBottomNav?: boolean;
 }
 
 const {
     title,
     description = 'Senior Software Engineer & Prog Metal Musician',
     lang = defaultLang,
+    hideBottomNav = false,
 } = Astro.props;
 
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
 
 const currentPath = Astro.url.pathname;
 const isHome = currentPath === '/' || currentPath === '/it/' || currentPath === '/it'; // Handle trailing slash variations
+const hasBottomNav = !hideBottomNav;
+const activeNavKey = getActiveNavKey(currentPath);
 
-const homeLink = lang === 'en' ? '/' : '/it/';
-
-const navItems = [
-    { label: t['nav.projects'], href: isHome ? '#projects' : `${homeLink}#projects` },
-    { label: t['nav.about'], href: isHome ? '#about' : `${homeLink}#about` },
-    { label: t['nav.music'], href: isHome ? '#music' : `${homeLink}#music` },
-    { label: t['nav.playlists'], href: isHome ? '#playlists' : `${homeLink}#playlists` },
-];
+const desktopNavItems = getPrimaryNavItems(lang, t, isHome);
+const mobileNavItems = getMobileBottomNavItems(lang, t, isHome);
 
 const targetLang = lang === 'en' ? 'it' : 'en';
 // Generate a relative path for the language switcher (not absolute URL)
-import { normalizePath } from '../lib/seo';
 const cleanPath = normalizePath(Astro.url.pathname, true);
 const targetLangUrl = targetLang === 'it' ? `/it${cleanPath}` : cleanPath;
 const currentYear = new Date().getFullYear();
@@ -50,7 +51,7 @@ const copyrightDate =
         : `${startYear.toString()} - ${currentYear.toString()}`;
 ---
 
-<BaseLayout title={title} lang={lang}>
+<BaseLayout title={title} lang={lang} hasBottomNav={hasBottomNav}>
     <Fragment slot="head">
         <script is:inline>
             // Prevent FOUC
@@ -165,9 +166,11 @@ const copyrightDate =
         <Header
             lang={lang}
             t={t}
-            navItems={navItems}
+            navItems={desktopNavItems}
+            activeNavKey={activeNavKey}
             logoSrc={logoImage}
             targetLangUrl={targetLangUrl}
+            hasBottomNav={hasBottomNav}
         />
 
         <main id="main-content" class="relative min-h-screen overflow-hidden pt-20">
@@ -177,7 +180,19 @@ const copyrightDate =
             <slot />
         </main>
 
-        <Footer lang={lang} t={t} copyrightDate={copyrightDate} />
+        <div class:list={[{ 'pb-20 lg:pb-0': hasBottomNav }]}>
+            <Footer lang={lang} t={t} copyrightDate={copyrightDate} />
+        </div>
+        {hasBottomNav && (
+            <MobileBottomNav
+                lang={lang}
+                t={t}
+                navItems={mobileNavItems}
+                activeNavKey={activeNavKey}
+                targetLangUrl={targetLangUrl}
+            />
+        )}
+        <CommandPalette lang={lang} t={t} targetLangUrl={targetLangUrl} isHome={isHome} />
         <ContactDialog t={t} />
     </div>
 

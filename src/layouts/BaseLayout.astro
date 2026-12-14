@@ -19,6 +19,7 @@ interface Props {
     lang?: string;
     gaId?: string;
     hideCookieBanner?: boolean;
+    hasBottomNav?: boolean;
     enableMarketingPixels?: boolean;
 }
 
@@ -27,6 +28,7 @@ const {
     lang = 'en',
     gaId = PUBLIC_GA_ID,
     hideCookieBanner = false,
+    hasBottomNav = false,
     enableMarketingPixels = false,
 } = Astro.props;
 ---
@@ -49,7 +51,7 @@ const {
         <slot name="head" />
     </head>
     <body class="bg-background text-main antialiased">
-        {!hideCookieBanner && <CookieBanner lang={lang} />}
+        {!hideCookieBanner && <CookieBanner lang={lang} hasBottomNav={hasBottomNav} />}
         <ConsentManager />
 
         <slot />

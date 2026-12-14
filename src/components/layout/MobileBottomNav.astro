@@ -1,0 +1,252 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import type { NavItem, NavKey } from '../../lib/navigation';
+
+interface Props {
+    lang: string;
+    t: Record<string, string>;
+    navItems: readonly NavItem[];
+    activeNavKey: NavKey | null;
+    targetLangUrl: string;
+}
+
+const { lang, t, navItems, activeNavKey, targetLangUrl } = Astro.props;
+const usesHref = lang === 'en' ? '/uses/' : `/${lang}/uses/`;
+const isUsesActive = activeNavKey === 'uses';
+---
+
+<mobile-bottom-nav class="lg:hidden">
+    <nav
+        aria-label={t['aria.mobileNav']}
+        class="border-glass-border bg-background/90 fixed right-3 bottom-3 left-3 z-40 mx-auto grid max-w-md grid-cols-5 items-center gap-1 rounded-2xl border px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl"
+    >
+        {navItems.map((item) => {
+            const isActive = item.key === activeNavKey;
+            const activeClass =
+                item.accent === 'secondary'
+                    ? 'bg-secondary/15 text-secondary'
+                    : 'bg-primary/15 text-primary';
+
+            return (
+                <a
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    class:list={[
+                        'focus-visible:ring-primary flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                        isActive ? activeClass : 'text-muted hover:text-main',
+                    ]}
+                >
+                    <Icon name={item.icon} class="h-4.5 w-4.5" aria-hidden="true" />
+                    <span class="truncate">{item.label}</span>
+                </a>
+            );
+        })}
+
+        <button
+            type="button"
+            data-more-trigger
+            aria-haspopup="dialog"
+            aria-controls="mobile-more-dialog"
+            aria-label={t['aria.moreMenu']}
+            class:list={[
+                'focus-visible:ring-primary flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                isUsesActive ? 'bg-primary/15 text-primary' : 'text-muted hover:text-main',
+            ]}
+        >
+            <Icon name="lucide:ellipsis" class="h-4.5 w-4.5" aria-hidden="true" />
+            <span class="truncate">{t['nav.more']}</span>
+        </button>
+    </nav>
+
+    <dialog
+        id="mobile-more-dialog"
+        aria-labelledby="mobile-more-title"
+        class="border-glass-border bg-background text-main open:slide-in-from-bottom fixed inset-x-3 top-auto bottom-3 mx-auto mb-0 w-[calc(100%-1.5rem)] max-w-md rounded-2xl border p-5 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+    >
+        <div class="mb-4 flex items-center justify-between">
+            <h2 id="mobile-more-title" class="text-main text-base font-bold tracking-tight">
+                {t['nav.more']}
+            </h2>
+            <form method="dialog">
+                <button
+                    type="submit"
+                    aria-label={t['aria.close']}
+                    class="text-muted hover:text-main focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <Icon name="lucide:x" class="h-5 w-5" />
+                </button>
+            </form>
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <a
+                href={usesHref}
+                data-more-link
+                aria-current={isUsesActive ? 'page' : undefined}
+                class:list={[
+                    'focus-visible:ring-primary flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                    isUsesActive
+                        ? 'border-primary/30 bg-primary/15 text-primary'
+                        : 'border-surface bg-surface/40 text-main hover:border-primary/40',
+                ]}
+            >
+                <Icon name="lucide:cpu" class="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t['nav.uses']}</span>
+            </a>
+
+            <button
+                type="button"
+                data-more-command
+                class="border-surface bg-surface/40 text-main hover:border-primary/40 focus-visible:ring-primary flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:search" class="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t['command.trigger']}</span>
+            </button>
+
+            <button
+                type="button"
+                data-more-contact
+                class="border-surface bg-surface/40 text-main hover:border-primary/40 focus-visible:ring-primary flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:mail" class="text-primary h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t['nav.contact']}</span>
+            </button>
+
+            <button
+                type="button"
+                data-more-cookies
+                class="border-surface bg-surface/40 text-main hover:border-primary/40 focus-visible:ring-primary flex min-h-11 items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:cookie" class="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t['footer.cookiePreferences']}</span>
+            </button>
+        </div>
+
+        <div class="border-surface mt-4 grid grid-cols-2 gap-2 border-t pt-4">
+            <a
+                href={targetLangUrl}
+                data-lang-switch
+                data-astro-scroll="manual"
+                data-astro-history="replace"
+                class="border-glass-border bg-surface/60 text-main hover:border-primary/50 focus-visible:ring-primary flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:languages" class="h-4 w-4" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Italiano' : 'English'}</span>
+            </a>
+
+            <button
+                type="button"
+                data-more-theme
+                class="border-glass-border bg-surface/60 text-main hover:border-primary/50 focus-visible:ring-primary flex min-h-11 items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                <Icon name="lucide:moon" class="block h-4 w-4 dark:hidden" aria-hidden="true" />
+                <Icon name="lucide:sun" class="hidden h-4 w-4 dark:block" aria-hidden="true" />
+                <span>{t['aria.toggleTheme']}</span>
+            </button>
+        </div>
+    </dialog>
+</mobile-bottom-nav>
+
+<script>
+    import { toggleTheme } from '../../lib/theme';
+
+    class MobileBottomNav extends HTMLElement {
+        #dialog: HTMLDialogElement | null = null;
+        #moreTrigger: HTMLButtonElement | null = null;
+
+        connectedCallback() {
+            this.#dialog = this.querySelector<HTMLDialogElement>('#mobile-more-dialog');
+            this.#moreTrigger = this.querySelector<HTMLButtonElement>('[data-more-trigger]');
+
+            this.#moreTrigger?.addEventListener('click', this.#handleOpen);
+            this.#dialog?.addEventListener('click', this.#handleBackdropClick);
+
+            this.querySelector('[data-more-link]')?.addEventListener('click', this.#handleClose);
+            this.querySelector('[data-more-command]')?.addEventListener(
+                'click',
+                this.#handleCommand,
+            );
+            this.querySelector('[data-more-contact]')?.addEventListener(
+                'click',
+                this.#handleContact,
+            );
+            this.querySelector('[data-more-cookies]')?.addEventListener(
+                'click',
+                this.#handleCookies,
+            );
+            this.querySelector('[data-more-theme]')?.addEventListener('click', this.#handleTheme);
+            this.querySelector<HTMLAnchorElement>('[data-lang-switch]')?.addEventListener(
+                'click',
+                this.#handleLangSwitch,
+            );
+        }
+
+        disconnectedCallback() {
+            this.#moreTrigger?.removeEventListener('click', this.#handleOpen);
+            this.#dialog?.removeEventListener('click', this.#handleBackdropClick);
+        }
+
+        #handleOpen = () => {
+            if (this.#dialog && !this.#dialog.open) {
+                this.#dialog.showModal();
+            }
+        };
+
+        #handleClose = () => {
+            this.#dialog?.close();
+        };
+
+        #handleBackdropClick = (e: MouseEvent) => {
+            if (!this.#dialog) return;
+            const rect = this.#dialog.getBoundingClientRect();
+            const isInDialog =
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width;
+            if (!isInDialog) {
+                this.#dialog.close();
+            }
+        };
+
+        #handleCommand = () => {
+            this.#dialog?.close();
+            window.dispatchEvent(new Event('open-command-palette'));
+        };
+
+        #handleContact = () => {
+            this.#dialog?.close();
+            window.dispatchEvent(new Event('open-contact-dialog'));
+        };
+
+        #handleCookies = () => {
+            this.#dialog?.close();
+            window.dispatchEvent(new Event('show-cookie-banner'));
+        };
+
+        #handleTheme = () => {
+            toggleTheme();
+        };
+
+        #handleLangSwitch = (e: MouseEvent) => {
+            const btn = e.currentTarget as HTMLAnchorElement;
+            const targetUrl = new URL(btn.href);
+            sessionStorage.setItem('lang-switch-scroll', window.scrollY.toString());
+
+            if (window.location.hash) {
+                sessionStorage.setItem('lang-switch-hash', window.location.hash);
+                targetUrl.hash = '';
+                btn.href = targetUrl.toString();
+            }
+
+            const newLang = targetUrl.pathname.startsWith('/it') ? 'it' : 'en';
+            localStorage.setItem('lang', newLang);
+            this.#dialog?.close();
+        };
+    }
+
+    if (!customElements.get('mobile-bottom-nav')) {
+        customElements.define('mobile-bottom-nav', MobileBottomNav);
+    }
+</script>
