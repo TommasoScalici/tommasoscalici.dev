@@ -73,6 +73,9 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
         </div>
 
         {/* Flagship Products (2-Column Showcase) */}
+        <h2 class="text-muted mb-6 font-mono text-xs font-semibold tracking-wider uppercase">
+            {t['section.projects.title']}
+        </h2>
         <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
             {localizedProjects.map((project) => (
                 <ProjectCard

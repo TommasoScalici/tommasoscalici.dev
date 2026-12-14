@@ -55,6 +55,9 @@ if (!playlistEntry) {
         </div>
 
         {/* Discography 2x2 Grid */}
+        <h2 class="text-muted mb-6 font-mono text-xs font-semibold tracking-wider uppercase">
+            {t['section.music.title']}
+        </h2>
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {musicReleases.map((release) => (
                 <MusicReleaseCard release={release.data} t={t} />
