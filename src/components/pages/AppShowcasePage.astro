@@ -80,7 +80,10 @@ const isComingSoon = app.status === 'coming-soon';
             </div>
 
             <!-- Main App Name -->
-            <h1 class="text-main mb-5 font-sans text-4xl font-extrabold tracking-tight md:text-6xl lg:text-7xl">
+            <h1
+                class="text-main mb-5 font-sans text-4xl font-extrabold tracking-tight md:text-6xl lg:text-7xl"
+                transition:name={`project-${app.slug}`}
+            >
                 {app.hero.appNamePrefix}
                 {app.hero.appNameSuffix && (
                     <>

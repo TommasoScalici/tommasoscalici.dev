@@ -12,6 +12,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
 const bioEntry = await getEntry('bio', lang);
 
 if (!bioEntry) {
@@ -44,13 +45,13 @@ const quickLinks = [
 ];
 ---
 
-<section class="relative flex min-h-[calc(100svh-5rem)] flex-col justify-center">
-    <div class="mx-auto w-full max-w-7xl px-6 py-12 md:py-16">
-        <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[3fr_2fr] lg:gap-16">
+<section class="relative">
+    <div class="mx-auto w-full max-w-7xl px-6 pt-8 pb-8 md:pt-10 md:pb-10">
+        <div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[3fr_2fr] lg:gap-12">
             {/* Text Content */}
             <div class="max-w-3xl">
                 {/* Telemetry / Positioning Bar */}
-                <div class="border-surface bg-surface/40 mb-6 inline-flex max-w-full items-center gap-2.5 rounded-full border px-3.5 py-1.5">
+                <div class="border-surface bg-surface/40 mb-4 inline-flex max-w-full items-center gap-2.5 rounded-full border px-3.5 py-1.5">
                     <span
                         class="bg-primary h-2 w-2 shrink-0 rounded-full"
                         aria-hidden="true"
@@ -61,27 +62,27 @@ const quickLinks = [
                 </div>
 
                 {/* Editorial Sans H1 — high contrast in Dark & Light mode */}
-                <h1 class="mb-6 font-sans text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
+                <h1 class="mb-4 font-sans text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
                     <span class="text-main block">{bio.heroTitle}</span>
                     <span class="text-primary block">{bio.heroSubtitle}</span>
                 </h1>
 
-                <p class="text-muted mb-8 max-w-2xl text-lg leading-relaxed md:text-xl">
+                <p class="text-muted mb-6 max-w-2xl text-base leading-relaxed md:text-lg">
                     {bio.description}
                 </p>
 
                 {/* Primary & Secondary CTAs */}
-                <div class="mb-8 flex flex-wrap items-center gap-3">
+                <div class="mb-6 flex flex-wrap items-center gap-3">
                     <a
-                        href="#projects"
-                        class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-12 items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        href={`${prefix}/projects/`}
+                        class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                         <span>{t['hero.viewProjects']}</span>
                         <Icon name="lucide:arrow-right" class="h-4 w-4" />
                     </a>
                     <a
-                        href="#music"
-                        class="border-surface bg-surface/50 text-main hover:border-secondary/60 hover:text-secondary focus-visible:ring-secondary inline-flex min-h-12 items-center gap-2 rounded-xl border px-6 py-3 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                        href={`${prefix}/music/`}
+                        class="border-surface bg-surface/50 text-main hover:border-secondary/60 hover:text-secondary focus-visible:ring-secondary inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                         <Icon name="lucide:disc-3" class="h-4 w-4" />
                         <span>{t['hero.listenMusic']}</span>
@@ -116,7 +117,7 @@ const quickLinks = [
 
             {/* Profile Portrait — Obsidian Monolithic Frame */}
             <div class="relative order-first flex items-center justify-center md:order-last md:justify-end">
-                <div class="relative aspect-square w-52 sm:w-64 lg:w-80 xl:w-96">
+                <div class="relative aspect-square w-44 sm:w-52 lg:w-64 xl:w-72">
                     <div
                         class="from-primary/15 to-secondary/15 pointer-events-none absolute -inset-4 rounded-4xl bg-linear-to-tr blur-3xl"
                         aria-hidden="true"
@@ -125,10 +126,10 @@ const quickLinks = [
                         <Picture
                             src={profileImage}
                             alt="Tommaso Scalici"
-                            width={384}
-                            height={384}
-                            widths={[208, 320, 416, 544, 640, 768]}
-                            sizes="(max-width: 639px) 208px, (max-width: 1023px) 256px, (max-width: 1279px) 320px, 384px"
+                            width={288}
+                            height={288}
+                            widths={[208, 320, 416, 544, 640]}
+                            sizes="(max-width: 639px) 176px, (max-width: 1023px) 208px, (max-width: 1279px) 256px, 288px"
                             formats={['avif', 'webp']}
                             fallbackFormat="webp"
                             quality="mid"
@@ -142,17 +143,6 @@ const quickLinks = [
                 </div>
             </div>
         </div>
-    </div>
-
-    {/* Subtle Static Scroll Indicator */}
-    <div class="hidden justify-center pb-6 md:flex">
-        <a
-            href="#projects"
-            aria-label={t['aria.scrollToProjects'] || 'Scroll to projects'}
-            class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-11 min-w-11 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
-        >
-            <Icon name="lucide:arrow-down" class="h-5 w-5" />
-        </a>
     </div>
 </section>
 
