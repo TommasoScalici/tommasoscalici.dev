@@ -1,31 +1,72 @@
 <script is:inline>
     (function initConsentController() {
+        var CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000;
+
+        function readConsentPreferences() {
+            try {
+                var raw = localStorage.getItem('user-consent');
+                if (!raw || raw === 'pending') return { analytics: false, marketing: false };
+                if (raw === 'granted') return { analytics: true, marketing: true };
+                if (raw === 'denied') return { analytics: false, marketing: false };
+                var parsed = JSON.parse(raw);
+                if (
+                    parsed &&
+                    typeof parsed.analytics === 'boolean' &&
+                    typeof parsed.marketing === 'boolean' &&
+                    typeof parsed.updatedAt === 'number'
+                ) {
+                    if (Date.now() - parsed.updatedAt > CONSENT_TTL_MS) {
+                        localStorage.removeItem('user-consent');
+                        return { analytics: false, marketing: false };
+                    }
+                    return parsed;
+                }
+            } catch (e) {}
+            return { analytics: false, marketing: false };
+        }
+
         function updateConsent(isUpdate) {
-            var consent = localStorage.getItem('user-consent') || 'pending';
-            var grantedStatus = consent === 'granted' ? 'granted' : 'denied';
+            var prefs = readConsentPreferences();
+            var analyticsStatus = prefs.analytics ? 'granted' : 'denied';
+            var marketingStatus = prefs.marketing ? 'granted' : 'denied';
             var gtagPayload = {
-                ad_storage: grantedStatus,
-                ad_user_data: grantedStatus,
-                ad_personalization: grantedStatus,
-                analytics_storage: grantedStatus,
+                ad_storage: marketingStatus,
+                ad_user_data: marketingStatus,
+                ad_personalization: marketingStatus,
+                analytics_storage: analyticsStatus,
             };
 
-            if (consent === 'granted') {
-                if (typeof window.gtag === 'function') {
-                    window.gtag('consent', 'update', gtagPayload);
+            // Persist detected traffic origin ONLY after marketing consent is granted
+            if (prefs.marketing && window.__trafficOrigin) {
+                try {
+                    sessionStorage.setItem('traffic_origin', window.__trafficOrigin);
+                } catch (e) {}
+            }
+
+            if (typeof window.gtag === 'function') {
+                window.gtag('consent', 'update', gtagPayload);
+                if (prefs.analytics) {
                     if (typeof window.__loadGaScript === 'function') {
                         window.__loadGaScript();
                     }
                     if (isUpdate) window.gtag('event', 'page_view');
                 }
-                if (typeof window.fbq === 'function') {
+            }
+
+            if (typeof window.fbq === 'function') {
+                if (prefs.marketing && window.__trafficOrigin !== 'tiktok') {
                     window.fbq('consent', 'grant');
                     if (typeof window.__loadFbPixel === 'function') {
                         window.__loadFbPixel();
                     }
                     if (isUpdate) window.fbq('track', 'PageView');
+                } else {
+                    window.fbq('consent', 'revoke');
                 }
-                if (window.ttq) {
+            }
+
+            if (window.ttq) {
+                if (prefs.marketing && window.__trafficOrigin !== 'meta') {
                     window.ttq.enableCookie();
                     if (
                         isUpdate &&
@@ -34,20 +75,16 @@
                     ) {
                         var pId = window.ANALYTICS_CONFIG.tiktokPixelId;
                         if (!window.ttq._i || !window.ttq._i[pId]) {
-                            window.ttq.load(pId, {
-                                auto_collect: false,
-                            });
+                            window.ttq.load(pId, { auto_collect: false });
                         }
                         window.ttq.page();
                     }
+                } else {
+                    window.ttq.disableCookie();
                 }
-            } else {
-                if (typeof window.gtag === 'function')
-                    window.gtag('consent', 'update', gtagPayload);
-                if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
-                if (window.ttq) window.ttq.disableCookie();
             }
         }
+
         updateConsent(false);
         if (!window.__consentManagerInit) {
             window.__consentManagerInit = true;

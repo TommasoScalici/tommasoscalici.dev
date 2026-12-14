@@ -1,0 +1,12 @@
+---
+import { ALNETTO_APP } from '../../data/alnetto';
+import AppShowcasePage from './AppShowcasePage.astro';
+
+interface Props {
+    lang: 'en' | 'it';
+}
+
+const { lang } = Astro.props;
+---
+
+<AppShowcasePage lang={lang} app={ALNETTO_APP} />

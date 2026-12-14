@@ -1,88 +1,91 @@
 export interface ToolItem {
     name: string;
-    description?: string | Record<string, string>; // Optional description, supports localization
-    url?: string; // Optional link
+    description?: string | Record<string, string>;
+    url?: string;
     isSponsored?: boolean;
 }
 
 export interface UsesCategory {
+    tier: 'primary' | 'secondary';
     title: string | Record<string, string>;
     items: ToolItem[];
 }
 
 export const usesData: UsesCategory[] = [
     {
+        tier: 'primary',
         title: {
-            en: 'Development Stack',
-            it: 'Stack di Sviluppo',
+            en: 'Development & AI Stack',
+            it: 'Stack di Sviluppo & AI',
         },
         items: [
             {
                 name: 'Google Antigravity',
                 description: {
                     en: 'Agent-first IDE powered by Gemini.',
-                    it: 'IDE Agent-first potenziato da Gemini.',
+                    it: 'IDE agent-first basato su Gemini.',
                 },
                 url: 'https://antigravity.google/',
             },
             {
-                name: 'Gemini 3',
+                name: 'Gemini',
                 description: {
-                    en: 'My daily driver LLM for reasoning and coding.',
-                    it: 'Il mio LLM quotidiano per ragionamento e coding.',
+                    en: 'Daily driver LLM for reasoning, architecture, and coding.',
+                    it: 'Modello quotidiano per ragionamento, architettura e sviluppo.',
                 },
                 url: 'https://gemini.google.com/',
             },
             {
                 name: 'Core Stack',
                 description: {
-                    en: 'C#, .NET, JS/TS, React, Flutter, Astro, TailwindCSS.',
-                    it: 'C#, .NET, JS/TS, React, Flutter, Astro, TailwindCSS.',
+                    en: '.NET, C#, Azure, Flutter, Dart, TypeScript, Astro, Tailwind CSS.',
+                    it: '.NET, C#, Azure, Flutter, Dart, TypeScript, Astro, Tailwind CSS.',
                 },
             },
             {
                 name: 'Git & GitHub',
                 description: {
-                    en: 'Version control and open source profile.',
-                    it: 'Controllo versione e condivisione open source.',
+                    en: 'Version control, CI/CD, and open-source hosting.',
+                    it: 'Controllo versione, CI/CD e repository open source.',
                 },
                 url: 'https://github.com/',
             },
             {
-                name: 'Cloudflare',
+                name: 'Cloudflare & Firebase',
                 description: {
-                    en: 'Edge hosting and serverless functions.',
-                    it: 'Hosting Edge e funzioni serverless.',
+                    en: 'Edge hosting, Firestore, Auth, and serverless infrastructure.',
+                    it: 'Edge hosting, Firestore, Auth e infrastruttura serverless.',
                 },
                 url: 'https://www.cloudflare.com/products/registrar/',
             },
         ],
     },
     {
+        tier: 'primary',
         title: {
             en: 'Music Production & Gear',
             it: 'Produzione Musicale & Gear',
         },
         items: [
             {
-                name: 'Ibanez GRG170DX',
+                name: 'Schecter Diamond Omen 7 Extreme',
                 description: {
-                    en: 'Reliable 6-string workhorse.',
-                    it: 'Affidabile 6 corde da battaglia.',
+                    en: '7-string for heavy riffing and extended-range prog arrangements.',
+                    it: '7 corde per riff pesanti e arrangiamenti prog a estensione ampliata.',
                 },
             },
             {
-                name: 'Schecter Diamond Omen 7 Extreme',
+                name: 'Ibanez GRG170DX',
                 description: {
-                    en: '7-string for heavy riffing and low tunings.',
-                    it: '7 corde per riff pesanti e accordature basse.',
+                    en: 'Reliable 6-string workhorse.',
+                    it: '6 corde affidabile da studio e composizione.',
                 },
             },
             {
                 name: 'Guitar Pro 8',
                 description: {
-                    en: 'For composition and transcription.',
-                    it: 'Per composizione e trascrizione.',
+                    en: 'Score writing, polyrhythms, and transcription.',
+                    it: 'Notazione, poliritmie e trascrizione.',
                 },
                 url: 'https://www.guitar-pro.com/?ae=1200',
                 isSponsored: true,
@@ -90,16 +93,16 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Fender Studio',
                 description: {
-                    en: 'A great professional DAW with AI features for musicians.',
-                    it: "Un'ottima DAW professionale con funzionalità AI per musicisti.",
+                    en: 'DAW for multitrack recording, mixing, and arrangement.',
+                    it: 'DAW per registrazione multitraccia, mix e arrangiamento.',
                 },
                 url: 'https://it.fender.com/pages/fender-studio',
             },
             {
                 name: 'Google Flow Music',
                 description: {
-                    en: 'The future of collaborative music creation.',
-                    it: 'Il futuro della creazione musicale collaborativa.',
+                    en: 'Collaborative music creation and arrangement workspace.',
+                    it: 'Ambiente collaborativo per creazione e arrangiamento musicale.',
                 },
                 url: 'https://www.flowmusic.app/invite/GRDKS4',
                 isSponsored: true,
@@ -107,16 +110,17 @@ export const usesData: UsesCategory[] = [
         ],
     },
     {
+        tier: 'secondary',
         title: {
-            en: 'Artist Growth Tools (Recommended)',
-            it: 'Strumenti Crescita Artista (Consigliati)',
+            en: 'Curator & Indie Artist Toolkit',
+            it: 'Toolkit Artisti Indipendenti & Curatori',
         },
         items: [
             {
                 name: 'Ditto Music',
                 description: {
-                    en: 'Best music distributor with unlimited releases.',
-                    it: 'Miglior distributore musicale con release illimitate.',
+                    en: 'Independent music distributor with unlimited releases.',
+                    it: 'Distributore musicale indipendente con release illimitate.',
                 },
                 url: 'https://vrlps.co/iyizd55/cp',
                 isSponsored: true,
@@ -124,8 +128,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'artist.tools',
                 description: {
-                    en: 'Protect your music from bot playlists and fake streams.',
-                    it: 'Proteggi la tua musica da playlist bot e stream falsi.',
+                    en: 'Playlist vetting to avoid bot playlists and fake streams.',
+                    it: 'Verifica playlist per evitare bot e stream artificiali.',
                 },
                 url: 'https://artist.tools/?via=tommaso',
                 isSponsored: true,
@@ -133,8 +137,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Songstats',
                 description: {
-                    en: 'Music analytics platform for artists and record labels.',
-                    it: 'Piattaforma di analytics musicale per artisti ed etichette discografiche.',
+                    en: 'Music analytics platform for independent artists and labels.',
+                    it: 'Piattaforma di analytics musicale per artisti indipendenti ed etichette.',
                 },
                 url: 'https://songstats.com/app?ref=TOMMASOSCALICI',
                 isSponsored: true,
@@ -142,8 +146,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'PlaylistPanda',
                 description: {
-                    en: 'Submit your music to independent Spotify playlist curators.',
-                    it: 'Invia la tua musica a curatori indipendenti di playlist Spotify.',
+                    en: 'Submission platform for independent Spotify playlist curators.',
+                    it: 'Piattaforma di submission verso curatori indipendenti di playlist Spotify.',
                 },
                 url: 'https://playlistpanda.com/c/tommaso-scalici?ref=cmpv54w9b000704jnxq0d5ljw',
                 isSponsored: true,
@@ -151,8 +155,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'SubmitLink',
                 description: {
-                    en: 'Smart links and submission platform. Submit your music here!',
-                    it: 'Smart link e piattaforma di submission. Inviami la tua musica qui!',
+                    en: 'Smart links and playlist submission platform.',
+                    it: 'Smart link e piattaforma per submission a playlist.',
                 },
                 url: 'https://www.submitlink.io/c/tommasoscalici?via=tommasoscalici&s=tommasoscalici.dev',
                 isSponsored: true,
@@ -160,8 +164,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Groover',
                 description: {
-                    en: 'Get your music heard by professional curators and labels.',
-                    it: 'Fai ascoltare la tua musica a curatori e label professionisti.',
+                    en: 'Pitching platform for curators, blogs, and independent labels.',
+                    it: 'Piattaforma di invio brani verso curatori, blog ed etichette indipendenti.',
                 },
                 url: 'https://groover.co/band/referral/2-TOMMASO-64CA8/',
                 isSponsored: true,

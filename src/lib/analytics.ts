@@ -1,9 +1,6 @@
-import { getConsent } from './consent';
+import { hasAnalyticsConsent, hasMarketingConsent } from './consent';
 
-export type EventName =
-    | 'view_item' // User lands on the page (viewing the "Product")
-    | 'select_content' // User clicks a specific platform (e.g. Apple Music) or "Listen"
-    | 'click_deep_link'; // User clicks the main Call-to-Action "Open in Spotify"
+export type EventName = 'view_item' | 'select_content' | 'click_deep_link';
 
 interface EventData {
     [key: string]: string | number | boolean | undefined | string[];
@@ -12,50 +9,48 @@ interface EventData {
     content_type?: string;
 }
 
-/**
- * Maps unified event names to platform-specific standard events.
- */
 const EVENT_MAP: Record<EventName, { fb: string; tt: string }> = {
     view_item: { fb: 'ViewContent', tt: 'ViewContent' },
-    select_content: { fb: 'ViewContent', tt: 'ViewContent' }, // Secondary engagement
-    click_deep_link: { fb: 'ClickButton', tt: 'ClickButton' }, // PRIMARY CONVERSION: Intent to open App
+    select_content: { fb: 'ViewContent', tt: 'ViewContent' },
+    click_deep_link: { fb: 'ClickButton', tt: 'ClickButton' },
 };
 
+function getTrafficOrigin(): string | null {
+    try {
+        const stored = sessionStorage.getItem('traffic_origin');
+        if (stored) return stored;
+    } catch {
+        // Ignore sessionStorage errors
+    }
+    return window.__trafficOrigin ?? null;
+}
+
 /**
- * Unified tracking function.
- * Dispatches events to GA4, Facebook Pixel, and TikTok Pixel if they are available.
+ * Unified tracking function respecting granular GDPR consent preferences.
  */
 export const trackEvent = (eventName: EventName, data?: EventData) => {
     if (typeof window === 'undefined') return;
 
-    const consent = getConsent();
-
-    // 1. Google Analytics 4 (Always try to fire if loaded)
-    // GA4 handles its own consent internally via gtag('consent', ...)
-    if (typeof window.gtag === 'function') {
+    // 1. Google Analytics 4 (only with analytics consent)
+    if (hasAnalyticsConsent() && typeof window.gtag === 'function') {
         window.gtag('event', eventName, data);
     }
 
-    // Strict check for Facebook and TikTok pixels
-    if (consent !== 'granted') return;
+    // 2. Marketing Pixels (only with explicit marketing consent)
+    if (!hasMarketingConsent()) return;
 
-    // Determine traffic origin from isolated session
-    const trafficOrigin = sessionStorage.getItem('traffic_origin');
+    const trafficOrigin = getTrafficOrigin();
 
-    // 2. Meta Pixel (Facebook)
     if (trafficOrigin !== 'tiktok' && typeof window.fbq === 'function') {
         const fbName = EVENT_MAP[eventName].fb;
         window.fbq('track', fbName, data);
     }
 
-    // 3. TikTok Pixel
     if (trafficOrigin !== 'meta' && window.ttq && typeof window.ttq.track === 'function') {
         const ttName = EVENT_MAP[eventName].tt;
         const ttData = { ...data };
 
-        // Map content_ids (standard) to content_id (TikTok expectation)
         if (Array.isArray(ttData.content_ids) && ttData.content_ids.length > 0) {
-            // TikTok prefers a single ID or an array, but keys it as 'content_id'
             ttData.content_id = ttData.content_ids[0];
         }
 
@@ -74,9 +69,9 @@ export interface PixelFlushOptions {
  */
 export const waitForPixelFlush = async (options?: PixelFlushOptions): Promise<void> => {
     if (typeof window === 'undefined') return;
-    if (getConsent() !== 'granted') return;
+    if (!hasMarketingConsent()) return;
 
-    const trafficOrigin = sessionStorage.getItem('traffic_origin');
+    const trafficOrigin = getTrafficOrigin();
     if (trafficOrigin === 'tiktok') return;
 
     const sdkTimeoutMs = options?.sdkTimeoutMs ?? 1500;

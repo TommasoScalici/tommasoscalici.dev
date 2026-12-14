@@ -17,8 +17,8 @@ export const secondarySocials = [
         label: 'X / Twitter',
         url: 'https://x.com/Tommaso_Scalici',
         icon: 'x',
-        color: 'group-hover:text-white',
-        hoverBorder: 'hover:border-white/50',
+        color: 'group-hover:text-main',
+        hoverBorder: 'hover:border-main/40',
     },
     {
         label: 'TikTok',
@@ -31,8 +31,8 @@ export const secondarySocials = [
         label: 'Threads',
         url: 'https://www.threads.net/@tommasoscalici91',
         icon: 'threads',
-        color: 'group-hover:text-white',
-        hoverBorder: 'hover:border-white/50',
+        color: 'group-hover:text-main',
+        hoverBorder: 'hover:border-main/40',
     },
     {
         label: 'Telegram',

@@ -8,6 +8,8 @@ export interface Project {
     demoUrl?: string;
     playStoreUrl?: string;
     featured?: boolean;
+    status?: 'live' | 'coming-soon';
+    order?: number;
 }
 
 export interface PlatformLinks {
@@ -28,6 +30,12 @@ export interface SmartLink {
     hoverBorder: string;
 }
 
+export interface TrackItem {
+    name: string;
+    duration?: string;
+    isrcCode?: string;
+}
+
 export interface MusicRelease {
     title: string;
     year: string;
@@ -36,6 +44,7 @@ export interface MusicRelease {
     coverImage: ImageMetadata;
     type: 'Album' | 'EP' | 'Single';
     links?: PlatformLinks;
-    isUpcoming?: boolean; // New flag for 2026 release
-    presaveLink?: string; // Optional pre-save link
+    tracks?: TrackItem[];
+    isUpcoming?: boolean;
+    presaveLink?: string;
 }

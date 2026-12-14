@@ -82,6 +82,11 @@ components:
                                 type: string
                         featured:
                             type: boolean
+                        status:
+                            type: string
+                            enum: [live, coming-soon]
+                        order:
+                            type: integer
                         repoUrl:
                             type: string
                             format: uri

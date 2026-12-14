@@ -3,24 +3,36 @@ import { describe, expect, it } from 'vitest';
 import { usesData } from './uses';
 
 describe('usesData', () => {
-    it('contains non-empty categories with valid items', () => {
-        expect(usesData.length).toBeGreaterThan(0);
+    it('contains non-empty primary and secondary categories with valid items', () => {
+        const primary = usesData.filter((c) => c.tier === 'primary');
+        const secondary = usesData.filter((c) => c.tier === 'secondary');
+
+        expect(primary.length).toBe(2);
+        expect(secondary.length).toBeGreaterThan(0);
+
         for (const category of usesData) {
             expect(category.title).toBeDefined();
             expect(category.items.length).toBeGreaterThan(0);
         }
     });
 
-    it('identifies affiliate and growth tools as sponsored', () => {
-        const growthCategory = usesData.find(
-            (c) => typeof c.title === 'object' && c.title.en.includes('Growth Tools'),
+    it('identifies curator toolkit affiliate tools as sponsored', () => {
+        const toolkitCategory = usesData.find(
+            (c) =>
+                c.tier === 'secondary' &&
+                typeof c.title === 'object' &&
+                c.title.en.includes('Toolkit'),
         );
-        expect(growthCategory).toBeDefined();
+        expect(toolkitCategory).toBeDefined();
 
-        const ditto = growthCategory?.items.find((i) => i.name === 'Ditto Music');
+        for (const item of toolkitCategory?.items ?? []) {
+            expect(item.isSponsored).toBe(true);
+        }
+
+        const ditto = toolkitCategory?.items.find((i) => i.name === 'Ditto Music');
         expect(ditto?.isSponsored).toBe(true);
 
-        const groover = growthCategory?.items.find((i) => i.name === 'Groover');
+        const groover = toolkitCategory?.items.find((i) => i.name === 'Groover');
         expect(groover?.isSponsored).toBe(true);
     });
 

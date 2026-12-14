@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 
 import { platformOrder, platforms } from '../../data/platforms';
 import type { MusicRelease, PlatformLinks, SmartLink } from '../../data/types';
+import { getTotalAlbumDuration } from '../../lib/duration';
 import SmartDialog from '../dialogs/SmartDialog.astro';
 
 interface Props {
@@ -14,6 +15,8 @@ interface Props {
 const { release, t } = Astro.props;
 
 const isUpcoming = release.isUpcoming;
+const trackCount = release.tracks?.length ?? 0;
+const totalDuration = getTotalAlbumDuration(release.tracks);
 
 const albumLinks: SmartLink[] = platformOrder
     .map((platformKey) => {
@@ -29,42 +32,55 @@ const albumLinks: SmartLink[] = platformOrder
 
 const dialogId = `dialog-${release.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
 const trackingId = release.title.toLowerCase().replace(/[^a-z0-9]/g, '-');
+
+const dialogSubtitle = [
+    release.type,
+    release.year,
+    trackCount > 0 ? `${trackCount.toString()} ${t['card.tracks']}` : '',
+    totalDuration,
+]
+    .filter(Boolean)
+    .join(' · ');
+
+const ctaLabel =
+    trackCount > 0 ? t['card.listenAndTracklist'] || t['card.listenNow'] : t['card.listenNow'];
 ---
 
-<div class="border-glass-border group shadow-glass-light hover:border-secondary/50 hover:shadow-secondary-glow relative aspect-square overflow-hidden rounded-2xl border bg-white/70 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
+<article class="border-surface bg-surface/40 group hover:border-secondary/50 relative flex h-full flex-col overflow-hidden rounded-2xl border backdrop-blur-xl transition-colors duration-300 sm:flex-row">
     {isUpcoming && (
-        <div class="border-primary text-primary shadow-primary-glow absolute top-0 right-0 z-10 m-4 rounded-md border bg-black/50 px-3 py-1 text-xs font-bold uppercase backdrop-blur-sm">
+        <div class="border-primary/40 bg-background/85 text-primary absolute top-3 left-3 z-10 rounded-md border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase backdrop-blur-sm">
             {t['card.comingSoon']}
         </div>
     )}
 
-    <Picture
-        src={release.coverImage}
-        alt={release.title}
-        width={300}
-        height={300}
-        formats={['avif', 'webp']}
-        loading="lazy"
-        class={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 ${
-            isUpcoming
-                ? 'scale-100 opacity-40 grayscale'
-                : 'opacity-80 group-hover:scale-110 group-hover:opacity-100'
-        }`}
-    />
+    {/* Clean Artwork (never obscured by text) */}
+    <div class="relative aspect-square w-full shrink-0 overflow-hidden sm:w-44 md:w-48">
+        <Picture
+            src={release.coverImage}
+            alt={release.title}
+            width={300}
+            height={300}
+            formats={['avif', 'webp']}
+            loading="lazy"
+            class={`h-full w-full object-cover transition-transform duration-500 ${
+                isUpcoming ? 'opacity-60 grayscale' : 'group-hover:scale-105'
+            }`}
+        />
+    </div>
 
-    <div
-        class={`absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity duration-500 ${!isUpcoming ? 'group-hover:opacity-30' : ''}`}
-    ></div>
-
-    <div class="absolute inset-0 flex flex-col justify-end p-6 drop-shadow-md transition-all duration-300 group-hover:drop-shadow-xl">
-        <div class="translate-y-4 transform transition-transform duration-500 group-hover:translate-y-0">
-            <span class="text-secondary group-hover:text-primary mb-1 block font-mono text-xs tracking-wider uppercase transition-all duration-300 group-hover:font-bold">
+    {/* Editorial Info & Always-Visible Touch-Friendly CTA */}
+    <div class="flex grow flex-col justify-between gap-4 p-5 md:p-6">
+        <div>
+            <p class="text-secondary mb-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase">
                 {release.genre}
-                {release.year ? ` • ${release.year}` : ''}
-            </span>
-            <h3 class="mb-1 text-2xl leading-tight font-bold text-white">{release.title}</h3>
-            <p class="mb-4 text-sm text-gray-400">{release.type}</p>
+            </p>
+            <h3 class="text-main mb-2 font-sans text-xl leading-tight font-bold tracking-tight">
+                {release.title}
+            </h3>
+            <p class="text-muted font-mono text-xs">{dialogSubtitle}</p>
+        </div>
 
+        <div class="mt-auto">
             <button
                 type="button"
                 data-release-btn
@@ -73,19 +89,16 @@ const trackingId = release.title.toLowerCase().replace(/[^a-z0-9]/g, '-');
                 data-track-name={release.title}
                 data-track-id={trackingId}
                 disabled={isUpcoming && !release.presaveLink}
-                class={`inline-flex transform items-center gap-2 rounded-full bg-secondary/90 px-4 py-2 text-sm font-semibold text-white transition-all duration-300 border-none outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-black ${
+                class={`focus-visible:ring-secondary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none ${
                     isUpcoming && !release.presaveLink
-                        ? 'translate-y-0 cursor-not-allowed bg-gray-700 text-gray-400 opacity-100 hover:bg-gray-700'
-                        : 'hover:bg-secondary hover:shadow-secondary-glow translate-y-4 opacity-0 transition-all hover:scale-105 hover:brightness-110 group-hover:translate-y-0 group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100'
+                        ? 'border-surface bg-surface/50 text-muted cursor-not-allowed border'
+                        : 'border-secondary/40 bg-secondary/10 text-main hover:border-secondary hover:bg-secondary/20 border'
                 }`}
             >
                 {isUpcoming ? (
                     release.presaveLink ? (
                         <>
-                            <Icon
-                                name="lucide:play"
-                                class="h-4 w-4 fill-current transition-transform group-hover:scale-110"
-                            />
+                            <Icon name="lucide:play" class="text-secondary h-4 w-4 fill-current" />
                             <span>{t['card.presave']}</span>
                         </>
                     ) : (
@@ -95,26 +108,27 @@ const trackingId = release.title.toLowerCase().replace(/[^a-z0-9]/g, '-');
                     )
                 ) : (
                     <>
-                        <Icon
-                            name="lucide:play"
-                            class="h-4 w-4 fill-current transition-transform group-hover:scale-110"
-                        />
-                        <span>{t['card.listenNow']}</span>
+                        <Icon name="lucide:play" class="text-secondary h-4 w-4 fill-current" />
+                        <span>{ctaLabel}</span>
                     </>
                 )}
             </button>
         </div>
     </div>
-</div>
+</article>
 
 {!isUpcoming && (
     <SmartDialog
         id={dialogId}
-        title={t['dialog.choosePlatform'] || 'Choose Platform'}
+        title={release.title}
+        subtitle={dialogSubtitle}
         links={albumLinks}
+        tracks={release.tracks}
+        tracklistLabel={t['dialog.tracklist']}
         trackingType="music_release"
         trackingName={release.title}
         trackingId={trackingId}
+        closeLabel={t['aria.close'] || 'Close'}
     />
 )}
 

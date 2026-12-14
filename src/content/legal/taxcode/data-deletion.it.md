@@ -15,7 +15,7 @@ Se desideri cancellare il tuo account e tutti i dati cloud associati all'app **T
 A seguito della conferma:
 
 - La sessione di autenticazione Google verrà terminata.
-- Il tuo identificativo utente e **tutte le tessere del Codice Fiscale sincronizzate verranno immediatamente ed eliminati in modo permanente** da Google Cloud Firestore.
+- Il tuo identificativo utente e **tutte le tessere del Codice Fiscale sincronizzate verranno immediatamente eliminati in modo permanente** da Google Cloud Firestore.
 - L'operazione è istantanea e irreversibile.
 
 ### Opzione 2: Revoca delle Autorizzazioni dall'Account Google
@@ -30,6 +30,6 @@ Puoi revocare l'autorizzazione concessa all'app direttamente dalla gestione del 
 
 Se non hai più accesso all'app o al dispositivo e desideri richiedere la verifica della rimozione di qualsiasi dato cloud associato al tuo profilo, puoi inviare una richiesta via e-mail all'indirizzo <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> dall'indirizzo Google associato all'account.
 
-<div class="not-prose mt-8 rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4 text-sm text-yellow-200">
+<div class="not-prose border-primary/30 bg-primary/10 text-main mt-8 rounded-xl border p-4 text-sm leading-relaxed">
     <strong>Nota per la Modalità Ospite / Dati Locali:</strong> Se utilizzi l'app in Modalità Ospite senza accesso Google, tutti i dati sono conservati unicamente nella memoria del dispositivo. Per cancellare i dati locali è sufficiente eliminare le singole tessere dall'app oppure disinstallare l'applicazione dal dispositivo.
 </div>

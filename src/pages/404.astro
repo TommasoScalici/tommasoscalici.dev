@@ -15,32 +15,49 @@ const description = 'The page you are looking for does not exist.';
         <h1 class="from-primary to-secondary mb-4 bg-linear-to-r bg-clip-text font-mono text-9xl font-bold text-transparent">
             404
         </h1>
-        <p id="error-message" class="text-muted mb-8 text-xl md:text-2xl">
+        <p id="error-message" class="text-muted mb-8 max-w-xl text-xl md:text-2xl">
             {t['404.message']}
         </p>
-        <a
-            id="back-home"
-            href="/"
-            class="border-primary text-primary hover:bg-primary/10 hover:shadow-primary-glow rounded-full border px-8 py-3 font-bold transition-all duration-300"
-        >
-            {t['404.backHome']}
-        </a>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <a
+                id="back-home"
+                href="/"
+                class="border-primary text-primary hover:bg-primary/10 hover:shadow-primary-glow rounded-full border px-8 py-3 font-bold transition-all duration-300"
+            >
+                {t['404.backHome']}
+            </a>
+            <a
+                id="listen-track"
+                href="https://open.spotify.com/album/28mIion9ys60E5GbX5CpLS"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border-surface text-muted hover:border-secondary/50 hover:text-main rounded-full border px-6 py-3 font-mono text-sm font-medium transition-colors"
+            >
+                {t['404.listenTrack']}
+            </a>
+        </div>
     </div>
 
     <script
         is:inline
-        define:vars={{ itMessage: itT['404.message'], itBackHome: itT['404.backHome'] }}
+        define:vars={{
+            itMessage: itT['404.message'],
+            itBackHome: itT['404.backHome'],
+            itListenTrack: itT['404.listenTrack'],
+        }}
     >
         // Client-side localization for 404 page
         const path = window.location.pathname;
         if (path.startsWith('/it/')) {
             const messageEl = document.getElementById('error-message');
             const linkEl = document.getElementById('back-home');
+            const listenEl = document.getElementById('listen-track');
             if (messageEl) messageEl.textContent = itMessage;
             if (linkEl) {
                 linkEl.textContent = itBackHome;
                 linkEl.href = '/it/';
             }
+            if (listenEl) listenEl.textContent = itListenTrack;
             document.title = '404 | Pagina Non Trovata';
         }
     </script>

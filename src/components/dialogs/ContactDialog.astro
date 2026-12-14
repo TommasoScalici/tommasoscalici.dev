@@ -1,0 +1,236 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+    t: Record<string, string>;
+}
+
+const { t } = Astro.props;
+
+const directChannels = [
+    {
+        label: 'LinkedIn',
+        url: 'https://www.linkedin.com/in/tommasoscalici',
+        icon: 'simple-icons:linkedin',
+        id: 'linkedin',
+    },
+    {
+        label: 'GitHub',
+        url: 'https://github.com/TommasoScalici',
+        icon: 'simple-icons:github',
+        id: 'github',
+    },
+    {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/developer?id=Tommaso%C2%A0Scalici',
+        icon: 'simple-icons:googleplay',
+        id: 'googleplay',
+    },
+    {
+        label: 'Spotify Artist',
+        url: 'https://open.spotify.com/artist/6KswMpmmtp3tUbWF3TjBgD',
+        icon: 'simple-icons:spotify',
+        id: 'spotify',
+    },
+];
+---
+
+<contact-dialog data-label-copy={t['contact.copyEmail']} data-label-copied={t['contact.copied']}>
+    <dialog
+        id="contact-dialog"
+        aria-labelledby="contact-dialog-title"
+        aria-describedby="contact-dialog-desc"
+        class="border-glass-border bg-background text-main open:zoom-in-95 fixed inset-0 m-auto w-[92%] max-w-md rounded-2xl border p-6 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm md:p-7"
+    >
+        <form method="dialog">
+            <button
+                type="submit"
+                class="text-muted hover:text-main focus-visible:ring-primary absolute top-4 right-4 flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                aria-label={t['aria.close']}
+            >
+                <Icon name="lucide:x" class="h-5 w-5" />
+            </button>
+        </form>
+
+        <div class="mb-6 pr-8">
+            <h2 id="contact-dialog-title" class="text-main text-xl font-bold tracking-tight">
+                {t['contact.title']}
+            </h2>
+            <p id="contact-dialog-desc" class="text-muted mt-1 text-sm leading-relaxed">
+                {t['contact.subtitle']}
+            </p>
+        </div>
+
+        {/* Direct Email Box */}
+        <div class="border-surface bg-surface/50 mb-6 rounded-xl border p-4">
+            <span class="text-muted mb-2 block font-mono text-[11px] font-medium tracking-wider uppercase">
+                {t['contact.emailLabel']}
+            </span>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <a
+                    data-contact-mailto
+                    href="mailto:contact@tommasoscalici.dev"
+                    class="text-main hover:text-primary font-mono text-sm font-medium break-all transition-colors"
+                >
+                    contact@tommasoscalici.dev
+                </a>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        data-copy-email
+                        aria-label={t['aria.copyEmail']}
+                        class="border-surface bg-background text-main hover:border-primary/60 hover:text-primary focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 py-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="lucide:copy" class="h-3.5 w-3.5" data-copy-icon />
+                        <Icon name="lucide:check" class="hidden h-3.5 w-3.5" data-copied-icon />
+                        <span data-copy-label>{t['contact.copyEmail']}</span>
+                    </button>
+                    <a
+                        data-contact-send
+                        href="mailto:contact@tommasoscalici.dev"
+                        class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name="lucide:mail" class="h-3.5 w-3.5" />
+                        <span>{t['contact.sendEmail']}</span>
+                    </a>
+                </div>
+            </div>
+            <span class="sr-only" aria-live="polite" data-copy-status></span>
+        </div>
+
+        {/* Profiles & Platforms */}
+        <div>
+            <span class="text-muted mb-3 block font-mono text-[11px] font-medium tracking-wider uppercase">
+                {t['contact.channelsTitle']}
+            </span>
+            <div class="grid grid-cols-2 gap-3">
+                {directChannels.map((channel) => (
+                    <a
+                        href={channel.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-contact-channel={channel.id}
+                        class="border-surface bg-surface/40 text-main hover:border-primary/50 hover:text-primary focus-visible:ring-primary flex min-h-11 items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <Icon name={channel.icon} class="h-4 w-4 shrink-0" />
+                        <span class="truncate">{channel.label}</span>
+                    </a>
+                ))}
+            </div>
+        </div>
+    </dialog>
+</contact-dialog>
+
+<script>
+    import { trackEvent } from '../../lib/analytics';
+
+    class ContactDialog extends HTMLElement {
+        #dialog: HTMLDialogElement | null = null;
+        #resetTimer: ReturnType<typeof setTimeout> | null = null;
+        #email: string = ['contact', 'tommasoscalici.dev'].join('@');
+
+        connectedCallback() {
+            this.#dialog = this.querySelector<HTMLDialogElement>('#contact-dialog');
+            if (!this.#dialog) return;
+
+            const mailtoLink = this.querySelector<HTMLAnchorElement>('[data-contact-mailto]');
+            if (mailtoLink) {
+                mailtoLink.href = `mailto:${this.#email}`;
+                mailtoLink.textContent = this.#email;
+            }
+
+            const sendLink = this.querySelector<HTMLAnchorElement>('[data-contact-send]');
+            if (sendLink) {
+                sendLink.href = `mailto:${this.#email}`;
+            }
+
+            const copyBtn = this.querySelector<HTMLButtonElement>('[data-copy-email]');
+            copyBtn?.addEventListener('click', this.#handleCopyEmail);
+
+            const channels = this.querySelectorAll<HTMLAnchorElement>('[data-contact-channel]');
+            for (const link of channels) {
+                link.addEventListener('click', this.#handleChannelClick);
+            }
+
+            this.#dialog.addEventListener('click', this.#handleBackdropClick);
+            window.addEventListener('open-contact-dialog', this.#handleOpen);
+        }
+
+        disconnectedCallback() {
+            window.removeEventListener('open-contact-dialog', this.#handleOpen);
+            if (this.#resetTimer !== null) {
+                clearTimeout(this.#resetTimer);
+                this.#resetTimer = null;
+            }
+        }
+
+        #handleOpen = () => {
+            if (this.#dialog && !this.#dialog.open) {
+                this.#dialog.showModal();
+            }
+        };
+
+        #handleBackdropClick = (e: MouseEvent) => {
+            if (!this.#dialog) return;
+            const rect = this.#dialog.getBoundingClientRect();
+            const isInDialog =
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width;
+            if (!isInDialog) {
+                this.#dialog.close();
+            }
+        };
+
+        #handleCopyEmail = async () => {
+            const labelEl = this.querySelector<HTMLElement>('[data-copy-label]');
+            const copyIcon = this.querySelector<SVGElement>('[data-copy-icon]');
+            const copiedIcon = this.querySelector<SVGElement>('[data-copied-icon]');
+            const statusEl = this.querySelector<HTMLElement>('[data-copy-status]');
+
+            const copyText = this.getAttribute('data-label-copy') || 'Copy';
+            const copiedText = this.getAttribute('data-label-copied') || 'Copied';
+
+            try {
+                await navigator.clipboard.writeText(this.#email);
+                if (labelEl) labelEl.textContent = copiedText;
+                copyIcon?.classList.add('hidden');
+                copiedIcon?.classList.remove('hidden');
+                if (statusEl) statusEl.textContent = `${this.#email} ${copiedText}`;
+
+                trackEvent('select_content', {
+                    content_type: 'contact_email_copy',
+                    content_name: 'Copy Email',
+                    item_id: 'email_copy',
+                });
+
+                if (this.#resetTimer !== null) {
+                    clearTimeout(this.#resetTimer);
+                }
+                this.#resetTimer = setTimeout(() => {
+                    if (labelEl) labelEl.textContent = copyText;
+                    copyIcon?.classList.remove('hidden');
+                    copiedIcon?.classList.add('hidden');
+                    if (statusEl) statusEl.textContent = '';
+                }, 2000);
+            } catch {
+                // Clipboard API unavailable; mailto link remains available
+            }
+        };
+
+        #handleChannelClick = (e: MouseEvent) => {
+            const el = e.currentTarget as HTMLAnchorElement;
+            const channelId = el.getAttribute('data-contact-channel') || '';
+            trackEvent('select_content', {
+                content_type: 'contact_channel',
+                content_name: channelId,
+                item_id: channelId,
+            });
+        };
+    }
+
+    if (!customElements.get('contact-dialog')) {
+        customElements.define('contact-dialog', ContactDialog);
+    }
+</script>

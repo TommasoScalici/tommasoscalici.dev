@@ -1,11 +1,13 @@
 {
     "title": "Tax Code by Tommaso Scalici",
     "description": {
-        "en": "Android / Wear OS app to calculate and manage Italian tax codes with AI document scanning and cross-device cloud sync",
-        "it": "App Android / Wear OS per calcolare e gestire codici fiscali con scansione documenti IA e sincronizzazione cloud"
+        "en": "Android and Wear OS app for calculating, verifying, and managing Italian tax codes. Offline-first with Gemini AI document scanning and optional cross-device cloud sync.",
+        "it": "App Android e Wear OS per calcolare, verificare e gestire codici fiscali italiani. Offline-first con scansione documenti tramite Gemini AI e sincronizzazione cloud facoltativa."
     },
-    "techStack": ["Dart", "Flutter", "Android", "Gemini AI", "Wear OS", "Firebase"],
+    "techStack": ["Flutter", "Dart", "Android", "Wear OS", "Gemini AI", "Firebase"],
     "featured": true,
+    "status": "live",
+    "order": 1,
     "repoUrl": "https://github.com/TommasoScalici/tax_code_flutter",
     "playStoreUrl": "https://play.google.com/store/apps/details?id=tommasoscalici.taxcode",
     "demoUrl": "/apps/taxcode/"

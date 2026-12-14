@@ -1,7 +1,14 @@
 ---
+import { getImage } from 'astro:assets';
 import { SEO } from 'astro-seo';
 
+import innerThoughtsCover from '../../assets/album_covers/inner-thoughts.webp';
+import randomAccessThoughtsCover from '../../assets/album_covers/random-access-thoughts.webp';
+import sinestesieCover from '../../assets/album_covers/sinestesie.webp';
+import theMilkyWayCover from '../../assets/album_covers/the-milky-way-trajectory.webp';
+import profileImage from '../../assets/profile.webp';
 import { getCombinedSchema } from '../../data/json-ld';
+import { getLocalizedUrl, normalizePath } from '../../lib/seo';
 
 interface Props {
     title: string;
@@ -11,32 +18,41 @@ interface Props {
 
 const { title, description, image = '/og-image.webp' } = Astro.props;
 
-import { getLocalizedUrl, normalizePath } from '../../lib/seo';
-
 // 1. Canonical & Hreflang Logic
 const canonicalURL = new URL(normalizePath(Astro.url.pathname), Astro.site);
 const path = Astro.url.pathname;
-const isHome = path === '/' || path === '/it/' || path === '/it';
 
 const site = Astro.site ?? Astro.url.origin;
 const enUrl = getLocalizedUrl(path, site, 'en');
 const itUrl = getLocalizedUrl(path, site, 'it');
 
-import { getImage } from 'astro:assets';
+const [
+    optimizedProfile,
+    optimizedMilkyWay,
+    optimizedSinestesie,
+    optimizedRandomAccess,
+    optimizedInnerThoughts,
+] = await Promise.all([
+    getImage({ src: profileImage, format: 'webp', width: 800 }),
+    getImage({ src: theMilkyWayCover, format: 'webp', width: 640 }),
+    getImage({ src: sinestesieCover, format: 'webp', width: 640 }),
+    getImage({ src: randomAccessThoughtsCover, format: 'webp', width: 640 }),
+    getImage({ src: innerThoughtsCover, format: 'webp', width: 640 }),
+]);
 
-import profileImage from '../../assets/profile.webp';
-
-const optimizedProfile = await getImage({
-    src: profileImage,
-    format: 'webp',
-    width: 800,
-});
 const siteUrl = site.toString();
 const profileUrl = new URL(optimizedProfile.src, siteUrl).toString();
 const ogImageUrl = new URL(image, siteUrl).toString();
 
+const albumImages: Record<string, string> = {
+    'the-milky-way-trajectory': new URL(optimizedMilkyWay.src, siteUrl).toString(),
+    sinestesie: new URL(optimizedSinestesie.src, siteUrl).toString(),
+    'random-access-thoughts': new URL(optimizedRandomAccess.src, siteUrl).toString(),
+    'inner-thoughts': new URL(optimizedInnerThoughts.src, siteUrl).toString(),
+};
+
 // 2. The Identity Graph Data
-const combinedSchema = getCombinedSchema(canonicalURL, profileUrl);
+const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages);
 ---
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(combinedSchema)}></script>
@@ -71,17 +87,6 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl);
             { rel: 'alternate', hreflang: 'en', href: enUrl },
             { rel: 'alternate', hreflang: 'it', href: itUrl },
             { rel: 'alternate', hreflang: 'x-default', href: enUrl },
-            ...(isHome
-                ? [
-                      {
-                          rel: 'preload',
-                          as: 'image',
-                          href: optimizedProfile.src,
-                          type: 'image/webp',
-                          fetchPriority: 'high' as const,
-                      },
-                  ]
-                : []),
         ],
         meta: [
             {

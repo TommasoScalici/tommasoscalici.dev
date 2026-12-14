@@ -9,7 +9,7 @@ La presente Informativa sulla Privacy descrive le modalità di gestione dei dati
 
 La tutela della privacy e la sicurezza delle informazioni costituiscono un principio fondamentale dell'App. L'applicazione è strutturata secondo il paradigma **offline-first e privacy-by-design**: le funzionalità primarie operano integralmente in locale sul dispositivo senza richiedere alcuna registrazione, mentre la sincronizzazione cloud è una scelta opzionale dell'utente.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 1. Dati del Titolare e Informazioni sull'Applicazione
 
@@ -19,7 +19,7 @@ La tutela della privacy e la sicurezza delle informazioni costituiscono un princ
 - **Sito Web dello Sviluppatore:** <a href="https://tommasoscalici.dev/it/" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev/it/</a>
 - **E-mail di Assistenza e Contatto:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 2. Google OAuth 2.0 e Conformità alla User Data Policy
 
@@ -54,7 +54,7 @@ Quando l'utente sceglie esplicitamente di accedere con il proprio account Google
 - **Non utilizziamo** i dati utente Google per visualizzare annunci pubblicitari mirati o creare profili commerciali.
 - **Non utilizziamo** i dati utente Google o i record dei codici fiscali per addestrare modelli di intelligenza artificiale o machine learning generalisti.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 3. Altri Dati Trattati dall'Applicazione
 
@@ -88,7 +88,7 @@ L'App supporta le **Android AppFunctions**, consentendo a Google Gemini e all'as
 - **Garanzia di Riservatezza:** Nessun dato personale, query vocale o archivio contatti viene trasmesso a server esterni né utilizzato per addestrare modelli di intelligenza artificiale.
 - **Pieno Controllo dell'Utente:** L'utente ha il pieno controllo della funzionalità e può disattivarla in qualsiasi momento tramite il toggle dedicato nelle Impostazioni dell'app.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 4. Base Giuridica del Trattamento (GDPR)
 
@@ -97,7 +97,7 @@ Il trattamento dei dati personali avviene in conformità al Regolamento Generale
 - **Esecuzione del Servizio / Consenso:** Per erogare le funzionalità richieste (calcolo offline, sincronizzazione cloud opzionale attivata dall'utente).
 - **Legittimo Interesse:** Per garantire l'integrità, la prevenzione di errori e la sicurezza tecnica dell'infrastruttura.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 5. Conservazione ed Eliminazione dei Dati
 
@@ -108,7 +108,7 @@ Garantiamo all'utente il pieno controllo sui propri dati:
 - **Guida Web alla Cancellazione Dati:** Per maggiori dettagli o richieste di assistenza, è possibile consultare la pagina dedicata <a href="/it/apps/taxcode/data-deletion/">Istruzioni per la Cancellazione dei Dati</a>.
 - **Revoca delle Autorizzazioni Google:** È possibile revocare l'accesso dell'App al proprio account Google in qualunque momento tramite la pagina <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Autorizzazioni Account Google</a>.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 6. Diritti dell'Interessato (GDPR)
 
@@ -121,13 +121,13 @@ In conformità alla normativa applicabile sulla protezione dei dati, l'utente ha
 
 Per esercitare i propri diritti, è possibile contattare il Titolare all'indirizzo e-mail: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 7. Modifiche alla presente Informativa
 
 La presente Informativa sulla Privacy può essere aggiornata periodicamente per rispecchiare modifiche nei servizi o adeguamenti normativi. Eventuali variazioni saranno pubblicate su questa pagina con indicazione della data di revisione.
 
-<hr class="my-8 border-white/10" />
+<hr class="my-8 border-surface" />
 
 ## 8. Disclaimer e Assenza di Affiliazione Governativa
 

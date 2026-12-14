@@ -1,24 +1,39 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
     title: string;
     description?: string;
     lang?: string;
+    backHref?: string;
+    backLabel?: string;
 }
 
-const { title, description, lang = 'en' } = Astro.props;
+const { title, description, lang = 'en', backHref, backLabel } = Astro.props;
 ---
 
 <Layout title={title} description={description} lang={lang}>
-    <section class="relative min-h-screen px-6 py-24 md:py-32">
-        <div class="border-glass-border shadow-glass-light mx-auto max-w-3xl rounded-2xl border bg-white/70 p-8 backdrop-blur-xl md:p-12 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
-            <article class="prose prose-lg text-muted dark:prose-invert prose-headings:font-mono prose-headings:text-main prose-a:text-primary hover:prose-a:text-secondary prose-strong:text-main max-w-none">
-                <h1 class="text-main mb-8 text-3xl font-bold tracking-tight md:text-4xl">
-                    {title}
-                </h1>
-                <slot />
-            </article>
+    <section class="relative min-h-screen px-6 py-16 md:py-24">
+        <div class="mx-auto max-w-3xl">
+            {backHref && backLabel && (
+                <a
+                    href={backHref}
+                    class="text-muted hover:text-primary focus-visible:ring-primary mb-6 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
+                    <span>{backLabel}</span>
+                </a>
+            )}
+            <div class="border-surface bg-surface/40 rounded-2xl border p-8 backdrop-blur-xl md:p-12">
+                <article class="prose prose-lg text-muted dark:prose-invert prose-headings:font-sans prose-headings:text-main prose-a:text-primary hover:prose-a:text-secondary prose-strong:text-main max-w-none">
+                    <h1 class="text-main mb-8 text-3xl font-bold tracking-tight md:text-4xl">
+                        {title}
+                    </h1>
+                    <slot />
+                </article>
+            </div>
         </div>
     </section>
 </Layout>

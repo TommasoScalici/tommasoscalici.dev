@@ -1,51 +1,64 @@
 ---
 title: 'Informativa sulla Privacy'
-description: 'Informazioni su come gestiamo i tuoi dati su tommasoscalici.dev.'
+description: 'Informativa sulla Privacy ai sensi dell’Art. 13 GDPR per tommasoscalici.dev: finalità, basi giuridiche, conservazione e diritti.'
 ---
 
-Ultimo aggiornamento: 22 Gennaio 2026
+Ultimo aggiornamento: 13 Dicembre 2026
 
-Su tommasoscalici.dev, rispetto la tua privacy e mi impegno a proteggerla. Questa Informativa sulla Privacy spiega come raccolgo e utilizzo i dati quando visiti il mio sito web.
+La presente informativa descrive come vengono trattati i dati personali su **tommasoscalici.dev** ai sensi del Regolamento (UE) 2016/679 (**GDPR**).
 
 ## 1. Titolare del Trattamento
 
-Tommaso Scalici  
+**Tommaso Scalici**  
+Palermo, Italia  
 Email: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
 
-## 2. Informazioni Raccolte
+## 2. Hosting, Sicurezza e Analytics Cookieless
 
-Utilizzo servizi di analisi di terze parti per capire come i visitatori interagiscono con il sito. Questi servizi possono raccogliere informazioni come il tuo indirizzo IP, il tipo di browser, le informazioni sul dispositivo e le pagine visitate.
+- **Cloudflare Pages e Sicurezza Edge:** Il sito è ospitato su Cloudflare Pages. I metadati tecnici di connessione (es. indirizzo IP, parametri TLS, user agent) vengono trattati per erogare le pagine in sicurezza, mitigare attacchi DDoS e applicare regole firewall.
+- **Cloudflare Web Analytics (RUM):** Attivo come strumento di misurazione aggregata e privacy-first. **Non** installa cookie di profilazione, non utilizza fingerprinting e non traccia gli utenti tra siti terzi.
+- **Proxy First-Party (`/metrics`):** Quando il consenso analitico è concesso, le richieste GA4 possono transitare dal proxy first-party su Cloudflare.
 
-### Analisi e Tracciamento
+## 3. Strumenti Analitici e Marketing Facoltativi (Solo Opt-In)
 
-- **Google Analytics 4 (GA4):** Utilizzato per analizzare il traffico del sito e il comportamento degli utenti.
-- **Meta Pixel (Facebook):** Utilizzato per misurare l'efficacia della pubblicità e comprendere le azioni degli utenti sul sito.
-- **TikTok Pixel:** Utilizzato per il monitoraggio delle conversioni e l'ottimizzazione della pubblicità sulla piattaforma TikTok.
+Tutti gli strumenti non essenziali sono **disattivati di default** e non effettuano connessioni preventive pre-consenso (`preconnect` e `dns-prefetch` rimossi):
 
-## 3. Gestione del Consenso
+- **Google Analytics 4 (GA4):** Caricato **solo** previo consenso esplicito agli **Analitici**. Configurato con Google Signals disattivati, personalizzazione annunci disattivata e _restricted data processing_ attivo.
+- **Meta Pixel (Facebook) e TikTok Pixel:** Attivi **esclusivamente** sulle landing musicali Spotify (`/prog`, `/lofi`, `/jrpg`) e **solo** previo consenso esplicito **Marketing**. Sono completamente disabilitati sul portfolio principale, `/uses/` e `/apps/*`.
 
-I cookie di tracciamento e marketing sono **disattivati per impostazione predefinita**. Vengono attivati solo se fornisci esplicitamente il consenso tramite il banner dei cookie presente sul sito. Puoi cambiare le tue preferenze o revocare il consenso in qualsiasi momento cancellando la memoria locale (local storage) del tuo browser.
+## 4. Basi Giuridiche del Trattamento (Art. 6 GDPR)
 
-## 4. Come Utilizzo le Tue Informazioni
+- **Legittimo Interesse (Art. 6(1)(f)):** Erogazione sicura del sito, protezione da attacchi/abusi tramite Cloudflare Pages e misurazione aggregata cookieless tramite Cloudflare Web Analytics.
+- **Consenso Esplicito (Art. 6(1)(a)):** Misurazione opzionale con Google Analytics 4 e, sulle sole landing musicali, pixel marketing Meta e TikTok.
 
-Le informazioni raccolte vengono utilizzate esclusivamente per:
+## 5. Trasferimenti Extra-SEE (Art. 13(1)(f))
 
-- Migliorare l'esperienza sul sito web.
-- Misurare le prestazioni delle uscite musicali e dei progetti.
-- Abilitare l'integrazione con i social media e la pubblicità pertinente.
+Alcuni fornitori (Cloudflare Inc., Google LLC, Meta Platforms Inc., TikTok) possono trattare dati tecnici al di fuori dello Spazio Economico Europeo (SEE). I trasferimenti avvengono sulla base dell’**EU–U.S. Data Privacy Framework (DPF)** ove certificati e/o di **Clausole Contrattuali Tipo (SCC)** approvate dalla Commissione Europea, integrate da misure di sicurezza tecniche.
 
-## 5. Servizi di Terze Parti
+## 6. Tempi di Conservazione (Art. 13(2)(a))
 
-Potrei inserire link ad altri siti (Spotify, Apple Music, GitHub, LinkedIn). Questi siti hanno le proprie informative sulla privacy che ti invito a leggere.
+- **Preferenze consenso (`localStorage`):** Conservate localmente per **180 giorni (6 mesi)**, trascorsi i quali viene richiesto nuovamente il consenso.
+- **Dati analitici e marketing:** Conservati esclusivamente secondo le impostazioni minime dei rispettivi fornitori a seguito di consenso esplicito.
+- **Log tecnici edge:** Conservati temporaneamente da Cloudflare per finalità di sicurezza e affidabilità operativa.
 
-## 6. I Tuoi Diritti (GDPR)
+## 7. Revoca del Consenso e Gestione Cookie (Art. 7(3))
 
-Se ti trovi nell'Area Economica Europea (AEE), hai determinati diritti ai sensi del Regolamento Generale sulla Protezione dei Dati (GDPR), tra cui:
+Puoi modificare o revocare il consenso in qualsiasi momento tramite il pulsante **Preferenze Cookie** nel footer o l’icona cookie nell’header. Alla revoca, gli script opzionali vengono arrestati e i cookie di tracciamento eventualmente impostati (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) insieme a `sessionStorage.traffic_origin` vengono rimossi automaticamente.
 
-- Il diritto di accedere ai tuoi dati.
-- Il diritto di correggere o cancellare i tuoi dati.
-- Il diritto di revocare il consenso in qualsiasi momento.
+Per l’elenco completo delle chiavi tecniche e dei cookie consulta la <a href="/it/cookie-policy/">Cookie Policy</a>.
 
-## 7. Contatti
+## 8. Link Esterni di Terze Parti
 
-In caso di domande su questa informativa, contattami all'indirizzo <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+Il sito include link a servizi esterni (Spotify, Apple Music, GitHub, LinkedIn, Google Play, SubmitLink), che operano come autonomi Titolari del Trattamento secondo le rispettive informative.
+
+## 9. I Tuoi Diritti (Art. 15–22 e Art. 77 GDPR)
+
+In qualità di interessato hai il diritto di:
+
+- Accedere ai dati, richiederne la rettifica o la cancellazione.
+- Limitare il trattamento o opporti allo stesso.
+- Richiedere la portabilità dei dati.
+- Revocare il consenso in qualsiasi momento senza pregiudicare la liceità del trattamento precedente.
+- Proporre reclamo all’Autorità di controllo competente (_Garante per la protezione dei dati personali_, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
+
+Per esercitare i tuoi diritti scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.

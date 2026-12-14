@@ -9,87 +9,111 @@ interface Props {
         viewSource?: string;
         viewPlayStore?: string;
         viewProject?: string;
+        viewDetails?: string;
+        statusLive?: string;
+        statusComingSoon?: string;
     };
 }
 
 const { project, labels } = Astro.props;
 const isExternalDemo = project.demoUrl?.startsWith('http');
+const isComingSoon = project.status === 'coming-soon';
 const viewSourceLabel = labels?.viewSource || 'View Source Code';
 const viewPlayStoreLabel = labels?.viewPlayStore || 'View on Google Play';
-const viewProjectLabel = labels?.viewProject || 'View Project Page';
+const viewDetailsLabel = labels?.viewDetails || 'View details';
+const statusLabel = isComingSoon
+    ? labels?.statusComingSoon || 'Coming Soon'
+    : labels?.statusLive || 'Live';
 ---
 
-<div class="border-glass-border group shadow-glass-light hover:border-primary/50 hover:shadow-primary-glow relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white/70 backdrop-blur-xl transition-all duration-300 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
-    <div class="relative flex h-full flex-col p-6">
-        <!-- Hover Gradient Effect -->
-        <div class="from-primary/5 pointer-events-none absolute inset-0 bg-linear-to-br to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+<article class="border-surface bg-surface/40 group hover:border-primary/50 relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 backdrop-blur-xl transition-colors duration-300 md:p-8">
+    <div class="relative z-10 flex h-full flex-col">
+        <div class="mb-6 flex items-center justify-between gap-4">
+            <span
+                class={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide uppercase ${
+                    isComingSoon
+                        ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                        : 'border-primary/30 bg-primary/10 text-primary'
+                }`}
+            >
+                <span
+                    class={`h-1.5 w-1.5 rounded-full ${isComingSoon ? 'bg-secondary' : 'bg-primary'}`}
+                    aria-hidden="true"
+                ></span>
+                {statusLabel}
+            </span>
 
-        <div class="relative z-10 flex h-full flex-col">
-            <div class="mb-4 flex items-start justify-between">
-                <div class="border-surface bg-background/50 group-hover:border-primary/30 rounded-lg border p-3 transition-colors">
-                    <Icon name="lucide:code" class="text-primary h-6 w-6" />
-                </div>
-                <div class="flex gap-2">
-                    {project.repoUrl && (
-                        <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-muted hover:bg-glass-bg/5 rounded-full p-2 transition-colors hover:text-white"
-                            aria-label={viewSourceLabel}
-                        >
-                            <Icon name="simple-icons:github" class="h-5 w-5" />
-                        </a>
-                    )}
-                    {project.playStoreUrl && (
-                        <a
-                            href={project.playStoreUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="text-muted hover:bg-glass-bg/5 rounded-full p-2 transition-colors hover:text-white"
-                            aria-label={viewPlayStoreLabel}
-                        >
-                            <Icon name="simple-icons:googleplay" class="h-5 w-5" />
-                        </a>
-                    )}
-                    {project.demoUrl && (
-                        <a
-                            href={project.demoUrl}
-                            target={isExternalDemo ? '_blank' : undefined}
-                            rel={isExternalDemo ? 'noopener noreferrer' : undefined}
-                            class="text-muted hover:bg-glass-bg/5 rounded-full p-2 transition-colors hover:text-white"
-                            aria-label={viewProjectLabel}
-                        >
-                            <Icon name="lucide:external-link" class="h-5 w-5" />
-                        </a>
-                    )}
-                </div>
+            <div class="flex items-center gap-1">
+                {project.repoUrl && (
+                    <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        aria-label={viewSourceLabel}
+                        title={viewSourceLabel}
+                    >
+                        <Icon name="simple-icons:github" class="h-4.5 w-4.5" />
+                    </a>
+                )}
+                {project.playStoreUrl && (
+                    <a
+                        href={project.playStoreUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        aria-label={viewPlayStoreLabel}
+                        title={viewPlayStoreLabel}
+                    >
+                        <Icon name="simple-icons:googleplay" class="h-4.5 w-4.5" />
+                    </a>
+                )}
             </div>
+        </div>
 
-            {project.demoUrl ? (
+        {project.demoUrl ? (
+            <h3 class="mb-3 font-sans text-2xl font-bold tracking-tight">
                 <a
                     href={project.demoUrl}
                     target={isExternalDemo ? '_blank' : undefined}
                     rel={isExternalDemo ? 'noopener noreferrer' : undefined}
-                    class="text-main group-hover:text-primary mb-2 block font-mono text-xl font-bold transition-colors hover:underline"
+                    class="text-main group-hover:text-primary transition-colors hover:underline"
                 >
                     {project.title}
                 </a>
-            ) : (
-                <h3 class="text-main group-hover:text-primary mb-2 font-mono text-xl font-bold transition-colors">
-                    {project.title}
-                </h3>
-            )}
+            </h3>
+        ) : (
+            <h3 class="text-main group-hover:text-primary mb-3 font-sans text-2xl font-bold tracking-tight transition-colors">
+                {project.title}
+            </h3>
+        )}
 
-            <p class="text-muted mb-6 grow text-sm leading-relaxed">{project.description}</p>
+        <p class="text-muted mb-6 grow text-sm leading-relaxed md:text-base">
+            {project.description}
+        </p>
 
-            <div class="mt-auto flex flex-wrap gap-2">
+        <div class="mt-auto space-y-5">
+            <div class="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
-                    <span class="border-surface text-muted group-hover:border-primary/20 group-hover:text-primary/90 rounded-full border bg-black/5 px-3 py-1 font-mono text-xs font-semibold transition-colors dark:bg-white/5">
+                    <span class="border-surface bg-background/60 text-muted rounded-md border px-2.5 py-1 font-mono text-xs font-medium">
                         {tech}
                     </span>
                 ))}
             </div>
+
+            {project.demoUrl && (
+                <div class="border-surface border-t pt-4">
+                    <a
+                        href={project.demoUrl}
+                        target={isExternalDemo ? '_blank' : undefined}
+                        rel={isExternalDemo ? 'noopener noreferrer' : undefined}
+                        class="text-primary focus-visible:ring-primary inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-semibold transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                    >
+                        <span>{viewDetailsLabel}</span>
+                        <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" />
+                    </a>
+                </div>
+            )}
         </div>
     </div>
-</div>
+</article>

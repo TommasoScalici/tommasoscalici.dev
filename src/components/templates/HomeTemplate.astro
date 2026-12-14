@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 
 import Layout from '../../layouts/Layout.astro';
+import { splitHighlightedText } from '../../lib/text-highlight';
 import HeroSection from '../sections/HeroSection.astro';
 import MusicSection from '../sections/MusicSection.astro';
 import PlaylistsSection from '../sections/PlaylistsSection.astro';
@@ -19,6 +20,8 @@ if (!bioEntry) {
 }
 
 const bio = bioEntry.data;
+const paragraph1Segments = splitHighlightedText(bio.paragraph1, ['RPG Maker XP', 'Nobuo Uematsu']);
+const paragraph2Segments = splitHighlightedText(bio.paragraph2, ['.NET', 'Dream Theater']);
 
 const pageTitle =
     lang === 'it'
@@ -31,41 +34,43 @@ const pageTitle =
     <ProjectsSection lang={lang} />
 
     <!-- Narrative Bio Section -->
-    <section class="relative overflow-hidden border-t border-black/5 bg-black/5 dark:border-white/10 dark:bg-white/5">
-        <div class="mx-auto max-w-7xl px-6 py-24">
-            <div class="grid items-center gap-12 md:grid-cols-2">
-                {/* Left Column: The Hook */}
-                <div class="border-l-4 border-cyan-500 pl-6">
-                    <h2 class="bg-linear-to-r from-cyan-600 to-purple-600 bg-clip-text font-mono text-3xl leading-tight font-bold text-transparent md:text-5xl dark:from-cyan-400 dark:to-purple-600">
+    <section
+        id="about"
+        class="border-surface bg-surface/25 relative scroll-mt-20 overflow-hidden border-y"
+    >
+        <div class="mx-auto max-w-7xl px-6 py-24 md:py-28">
+            <div class="grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
+                {/* Left Column: Section Heading */}
+                <div class="border-primary border-l-2 pl-6">
+                    <h2 class="text-main font-sans text-3xl leading-tight font-bold tracking-tight md:text-5xl">
+                        <span class="text-primary mr-2 font-mono text-2xl md:text-3xl">02.</span>
                         {bio.title}
                     </h2>
                 </div>
 
-                {/* Right Column: The Narrative */}
-                <div class="space-y-6 font-sans text-lg leading-relaxed text-gray-600 dark:text-gray-300">
-                    <p
-                        set:html={bio.paragraph1.replace(
-                            /(RPG Maker XP|Nobuo Uematsu)/g,
-                            '<span class="text-main font-semibold">$1</span>',
+                {/* Right Column: Safe Tokenized Narrative */}
+                <div class="text-muted space-y-6 font-sans text-base leading-relaxed md:text-lg">
+                    <p>
+                        {paragraph1Segments.map((segment) =>
+                            segment.highlight ? (
+                                <strong class="text-main font-semibold">{segment.text}</strong>
+                            ) : (
+                                segment.text
+                            ),
                         )}
-                    />
-                    <p
-                        set:html={bio.paragraph2
-                            .replace(
-                                /(.NET|Dream Theater)/g,
-                                '<span class="text-main font-semibold">$1</span>',
-                            )
-                            .replace(
-                                /\*\*([^*]+)\*\*/g,
-                                '<span class="text-main font-semibold">$1</span>',
-                            )}
-                    />
+                    </p>
+                    <p>
+                        {paragraph2Segments.map((segment) =>
+                            segment.highlight ? (
+                                <strong class="text-main font-semibold">{segment.text}</strong>
+                            ) : (
+                                segment.text
+                            ),
+                        )}
+                    </p>
                 </div>
             </div>
         </div>
-
-        {/* Subtle Background Radial */}
-        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,var(--tw-gradient-stops))] from-cyan-900/10 to-transparent opacity-50"></div>
     </section>
 
     <MusicSection lang={lang} />

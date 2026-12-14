@@ -30,6 +30,6 @@ You can also revoke the app's authorization to access your Google identity direc
 
 If you no longer have access to the app or device and would like us to verify the removal of your cloud data, you can email us directly at <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> from the Google Account email associated with the app.
 
-<div class="not-prose mt-8 rounded-lg border border-yellow-500/20 bg-yellow-500/10 p-4 text-sm text-yellow-200">
+<div class="not-prose border-primary/30 bg-primary/10 text-main mt-8 rounded-xl border p-4 text-sm leading-relaxed">
     <strong>Note on Guest Mode / Local Data:</strong> If you use the app in Guest Mode without Google Sign-In, all your tax codes are stored solely on your local device. To remove local data, you can delete cards individually within the app or uninstall the application.
 </div>

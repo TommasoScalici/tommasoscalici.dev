@@ -35,13 +35,19 @@ const getIdentitySchema = (url: URL, image: string, worksForName = 'BC Soft S.r.
     name: 'Tommaso Scalici',
     url: url.origin,
     image,
-    jobTitle: ['Senior Software Engineer', 'Music Producer'],
+    jobTitle: ['Senior Software Engineer', 'Progressive Metal Composer'],
     mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': url.toString(),
     },
     knowsAbout: [
         'Software Architecture',
+        '.NET',
+        'C#',
+        'Azure',
+        'Flutter',
+        'Dart',
+        'Cloud AI',
         'TypeScript',
         'React',
         'Astro Framework',
@@ -78,9 +84,42 @@ const getIdentitySchema = (url: URL, image: string, worksForName = 'BC Soft S.r.
     ],
 });
 
-const getMusicReleasesSchema = (origin: string) =>
+const getSoftwareApplicationsSchema = (origin: string) => [
+    {
+        '@type': 'SoftwareApplication' as const,
+        '@id': `${origin}/apps/taxcode/#app`,
+        name: 'Tax Code by Tommaso Scalici',
+        url: `${origin}/apps/taxcode/`,
+        downloadUrl: 'https://play.google.com/store/apps/details?id=tommasoscalici.taxcode',
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Android, Wear OS',
+        author: { '@id': `${origin}/#person` },
+        offers: {
+            '@type': 'Offer' as const,
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    },
+    {
+        '@type': 'SoftwareApplication' as const,
+        '@id': `${origin}/apps/alnetto/#app`,
+        name: 'AlNetto',
+        url: `${origin}/apps/alnetto/`,
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Android',
+        author: { '@id': `${origin}/#person` },
+        offers: {
+            '@type': 'Offer' as const,
+            price: '0',
+            priceCurrency: 'EUR',
+        },
+    },
+];
+
+const getMusicReleasesSchema = (origin: string, albumImages?: Record<string, string>) =>
     rawReleases.map(({ slug, data }) => {
         const spotifyUrl = data.links?.spotify;
+        const resolvedImage = albumImages?.[slug];
         const genres = data.genre
             .split('/')
             .map((g) => g.trim())
@@ -96,7 +135,7 @@ const getMusicReleasesSchema = (origin: string) =>
                 data.type === 'EP'
                     ? 'https://schema.org/EPRelease'
                     : 'https://schema.org/AlbumRelease',
-            image: `${origin}/assets/album_covers/${slug}.webp`,
+            ...(resolvedImage ? { image: resolvedImage } : {}),
             numTracks: data.tracks?.length ?? 0,
             genre: genres,
             track: (data.tracks ?? []).map((t) => ({
@@ -108,7 +147,15 @@ const getMusicReleasesSchema = (origin: string) =>
         };
     });
 
-export const getCombinedSchema = (url: URL, image: string) => ({
+export const getCombinedSchema = (
+    url: URL,
+    image: string,
+    albumImages?: Record<string, string>,
+) => ({
     '@context': 'https://schema.org',
-    '@graph': [getIdentitySchema(url, image), ...getMusicReleasesSchema(url.origin)],
+    '@graph': [
+        getIdentitySchema(url, image),
+        ...getSoftwareApplicationsSchema(url.origin),
+        ...getMusicReleasesSchema(url.origin, albumImages),
+    ],
 });

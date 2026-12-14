@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 
 import { usesData } from '../../data/uses';
+import { ui } from '../../i18n/ui';
 import Layout from '../../layouts/Layout.astro';
 import { getLocalizedContent } from '../../lib/i18n-utils';
 
@@ -14,57 +15,65 @@ interface Props {
 }
 
 const { title, description, heroTitle, heroSubtitle, lang } = Astro.props;
+const t = ui[lang];
+const homeHref = lang === 'it' ? '/it/' : '/';
 
-// Helper to get localized string (adapter to match component expectations)
 const getLocalized = (
     content: string | Record<string, string> | undefined,
     fallbackKey: 'en' | 'it' = 'en',
 ) => {
     return getLocalizedContent(content, lang, fallbackKey);
 };
+
+const primaryCategories = usesData.filter((c) => c.tier === 'primary');
+const secondaryCategories = usesData.filter((c) => c.tier === 'secondary');
 ---
 
 <Layout title={title} description={description} lang={lang}>
-    <section class="mx-auto min-h-screen max-w-7xl px-6 py-20">
+    <section class="mx-auto min-h-screen max-w-7xl px-6 py-12 md:py-16">
+        {/* Breadcrumb */}
+        <a
+            href={homeHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" />
+            <span>{t['404.backHome']}</span>
+        </a>
+
         {/* Hero */}
-        <div class="mb-16 text-center md:text-left">
-            <h1 class="mb-4 text-4xl font-bold tracking-tight md:text-6xl">{heroTitle}</h1>
-            <p class="text-muted max-w-2xl text-xl">{heroSubtitle}</p>
+        <div class="mb-14 text-center md:text-left">
+            <h1 class="text-main mb-4 font-sans text-4xl font-extrabold tracking-tight md:text-6xl">
+                {heroTitle}
+            </h1>
+            <p class="text-muted max-w-2xl text-lg leading-relaxed md:text-xl">{heroSubtitle}</p>
         </div>
 
-        {/* Grid Layout */}
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {usesData.map((category, index) => {
-                // Determine header color based on index or title (Adaptive palette)
-                // Cyan for Dev (0), Purple for Music (1), Green/Gold for Growth (2)
-                let titleColorClass = 'text-cyan-600 dark:text-cyan-400';
-                if (index === 1) titleColorClass = 'text-purple-600 dark:text-purple-400';
-                if (index === 2) titleColorClass = 'text-emerald-600 dark:text-emerald-400';
-
-                let containerClass =
-                    'rounded-xl p-6 transition-colors group relative overflow-hidden bg-white/70 border border-glass-border shadow-glass-light backdrop-blur-xl dark:bg-white/5 dark:border-white/5 dark:shadow-none';
+        {/* Primary Categories (2-Column Grid) */}
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {primaryCategories.map((category, index) => {
+                const titleColorClass = index === 0 ? 'text-primary' : 'text-secondary';
 
                 return (
-                    <div class={containerClass}>
-                        <h2 class={`mb-6 font-mono text-xl font-bold ${titleColorClass}`}>
+                    <div class="border-surface bg-surface/40 group relative overflow-hidden rounded-2xl border p-6 backdrop-blur-xl transition-colors md:p-8">
+                        <h2 class={`mb-6 font-mono text-lg font-bold ${titleColorClass}`}>
                             {getLocalized(category.title)}
                         </h2>
                         <ul class="space-y-6">
                             {category.items.map((item) => (
                                 <li class="flex flex-col gap-1">
-                                    <div class="flex items-center gap-2">
+                                    <div class="flex flex-wrap items-center gap-2">
                                         {item.url ? (
                                             <a
                                                 href={item.url}
                                                 target="_blank"
                                                 rel={
                                                     item.isSponsored
-                                                        ? 'noopener noreferrer sponsored'
+                                                        ? 'sponsored noopener noreferrer'
                                                         : 'noopener noreferrer'
                                                 }
                                                 data-track-name={item.name}
                                                 data-track-category={getLocalized(category.title)}
-                                                class="track-uses-link text-main group-hover/link:text-primary flex items-center gap-1 font-bold transition-colors hover:underline dark:text-white"
+                                                class="track-uses-link text-main hover:text-primary flex items-center gap-1 font-bold transition-colors hover:underline"
                                             >
                                                 {item.name}
                                                 <Icon
@@ -73,8 +82,11 @@ const getLocalized = (
                                                 />
                                             </a>
                                         ) : (
-                                            <span class="text-main font-bold dark:text-white">
-                                                {item.name}
+                                            <span class="text-main font-bold">{item.name}</span>
+                                        )}
+                                        {item.isSponsored && (
+                                            <span class="border-surface text-muted rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
+                                                {t['uses.referralBadge']}
                                             </span>
                                         )}
                                     </div>
@@ -90,6 +102,67 @@ const getLocalized = (
                 );
             })}
         </div>
+
+        {/* Secondary Categories (Transparent Toolkit Box) */}
+        {secondaryCategories.length > 0 && (
+            <div class="mt-12 space-y-8">
+                {secondaryCategories.map((category) => (
+                    <div class="border-surface bg-surface/25 rounded-2xl border p-6 md:p-8">
+                        <div class="mb-6 max-w-3xl">
+                            <h2 class="text-main mb-2 font-mono text-lg font-bold">
+                                {getLocalized(category.title)}
+                            </h2>
+                            <p class="text-muted text-xs leading-relaxed">
+                                {t['uses.sponsoredDisclosure']}
+                            </p>
+                        </div>
+
+                        <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                            {category.items.map((item) => (
+                                <li class="flex flex-col gap-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        {item.url ? (
+                                            <a
+                                                href={item.url}
+                                                target="_blank"
+                                                rel={
+                                                    item.isSponsored
+                                                        ? 'sponsored noopener noreferrer'
+                                                        : 'noopener noreferrer'
+                                                }
+                                                data-track-name={item.name}
+                                                data-track-category={getLocalized(category.title)}
+                                                class="track-uses-link text-main hover:text-primary flex items-center gap-1 text-sm font-bold transition-colors hover:underline"
+                                            >
+                                                {item.name}
+                                                <Icon
+                                                    name="lucide:external-link"
+                                                    class="text-muted h-3 w-3"
+                                                />
+                                            </a>
+                                        ) : (
+                                            <span class="text-main text-sm font-bold">
+                                                {item.name}
+                                            </span>
+                                        )}
+                                        {item.isSponsored && (
+                                            <span class="border-surface text-muted rounded-full border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
+                                                {t['uses.referralBadge']}
+                                            </span>
+                                        )}
+                                    </div>
+                                    {item.description && (
+                                        <p class="text-muted text-xs leading-relaxed">
+                                            {getLocalized(item.description)}
+                                        </p>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        )}
     </section>
 
     <script>

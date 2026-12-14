@@ -1,39 +1,46 @@
 ---
 title: 'Politica sui Cookie'
-description: 'Informazioni sui cookie utilizzati su tommasoscalici.dev.'
+description: 'Dettagli su chiavi tecniche localStorage/sessionStorage, analytics cookieless e cookie facoltativi opt-in su tommasoscalici.dev.'
 ---
 
-Ultimo aggiornamento: 22 Gennaio 2026
+Ultimo aggiornamento: 13 Dicembre 2026
 
-Questa Politica sui Cookie spiega come tommasoscalici.dev utilizza i cookie e tecnologie simili.
+La presente Cookie Policy spiega come **tommasoscalici.dev** utilizza l’archiviazione locale del browser (`localStorage` / `sessionStorage`), gli analytics cookieless e i cookie facoltativi.
 
-## 1. Cosa sono i Cookie?
+## 1. Archiviazione Tecnica (Essenziale — Nessun Consenso Richiesto)
 
-I cookie sono piccoli file di testo che vengono memorizzati sul tuo dispositivo quando visiti un sito web. Sono ampiamente utilizzati per far funzionare i siti web in modo più efficiente e per fornire informazioni ai proprietari del sito.
+Queste chiavi vengono salvate localmente nel browser esclusivamente per ricordare preferenze dell’interfaccia e la tua scelta privacy:
 
-## 2. Come Utilizziamo i Cookie
+| Chiave               | Storage          | Finalità                                                              | Durata                         |
+| :------------------- | :--------------- | :-------------------------------------------------------------------- | :----------------------------- |
+| `theme`              | `localStorage`   | Memorizza il tema chiaro/scuro                                        | Persistente finché non rimossa |
+| `lang`               | `localStorage`   | Memorizza la lingua preferita (`en` / `it`)                           | Persistente finché non rimossa |
+| `user-consent`       | `localStorage`   | Memorizza le scelte granulari (`analytics`, `marketing`, `updatedAt`) | **180 giorni (6 mesi)**        |
+| `lang-switch-scroll` | `sessionStorage` | Mantiene la posizione di scroll al cambio lingua                      | Sessione scheda corrente       |
+| `lang-switch-hash`   | `sessionStorage` | Mantiene l’ancora di sezione al cambio lingua                         | Sessione scheda corrente       |
 
-Utilizziamo i cookie per i seguenti scopi:
+## 2. Analytics Cookieless
 
-### Cookie Tecnici (Essenziali)
+- **Cloudflare Web Analytics (RUM):** Rileva metriche aggregate di traffico e prestazioni senza installare cookie né identificativi personali nel browser.
 
-Questi cookie sono necessari per il corretto funzionamento del sito web. Consentono funzioni di base come la navigazione della pagina e l'accesso alle aree protette del sito. Il sito non può funzionare correttamente senza questi cookie.
+## 3. Cookie Analitici Facoltativi (Solo Opt-In)
 
-### Cookie Analitici
+- **Google Analytics 4 (GA4):** Attivato **solo** previo consenso esplicito agli Analitici. Può impostare cookie di prima parte come `_ga` e `_ga_*` per statistiche aggregate con personalizzazione annunci disattivata.
 
-Questi cookie ci aiutano a capire come i visitatori interagiscono con il sito web raccogliendo e segnalando informazioni in modo anonimo. Utilizziamo Google Analytics per questo scopo. Questi vengono attivati solo con il tuo consenso.
+## 4. Cookie di Marketing e Profilazione (Solo Opt-In e Landing Musicali)
 
-### Cookie di Marketing e Profilazione
+Queste tecnologie **non** vengono mai caricate sul portfolio principale, su `/uses/` o su `/apps/*`. Possono essere attivate **esclusivamente** su `/prog`, `/lofi` e `/jrpg` previo consenso esplicito Marketing:
 
-Questi cookie vengono utilizzati per tracciare i visitatori sui siti web. L'intento è quello di visualizzare annunci pertinenti e coinvolgenti per il singolo utente. Utilizziamo i pixel di Meta (Facebook) e TikTok per questo scopo. Questi vengono attivati solo con il tuo consenso.
+- **Meta Pixel (`_fbp`, `_fbc`):** Misura portata ed efficacia delle campagne musicali.
+- **TikTok Pixel (`_ttp`, `_tt_enable_cookie`):** Misura le conversioni per campagne TikTok.
+- **`traffic_origin` (`sessionStorage`):** Scritto **solo dopo** il consenso Marketing per isolare l’attribuzione Meta vs TikTok nella scheda corrente.
 
-## 3. Gestione dei Cookie
+## 5. Gestione e Revoca delle Preferenze
 
-Puoi controllare e gestire i cookie in vari modi. Tieni presente che la rimozione o il blocco dei cookie può influire sulla tua esperienza utente e parti del nostro sito web potrebbero non essere più completamente accessibili.
+- **Controllo sul sito:** Clicca su **Preferenze Cookie** nel footer (o sull’icona cookie nell’header) in qualsiasi momento per verificare, accettare o revocare il consenso.
+- **Pulizia automatica:** La revoca rimuove immediatamente i cookie di tracciamento (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) e `sessionStorage.traffic_origin`.
+- **Impostazioni del browser:** Puoi sempre gestire o cancellare cookie e storage direttamente dalle impostazioni del browser.
 
-- **Banner dei Cookie:** Puoi accettare o rifiutare i cookie tramite il banner che appare la prima volta che visiti il nostro sito.
-- **Impostazioni del Browser:** La maggior parte dei browser consente di visualizzare, gestire, eliminare e bloccare i cookie per un sito web.
+## 6. Contatti
 
-## 4. Contattaci
-
-In caso di domande sull'uso dei cookie, contattaci all'indirizzo <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+Per domande su cookie o privacy scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>. Consulta anche la <a href="/it/privacy-policy/">Informativa sulla Privacy</a>.

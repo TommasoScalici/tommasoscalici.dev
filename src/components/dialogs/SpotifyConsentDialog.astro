@@ -9,44 +9,46 @@ interface Props {
 
 const { lang = defaultLang } = Astro.props;
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
+const privacyHref = lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-policy/`;
+const cookieHref = lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`;
 ---
 
 <dialog
     id="spotify-consent-dialog"
     aria-labelledby="spotify-consent-title"
     aria-describedby="spotify-consent-desc"
-    class="border-glass-border fixed inset-0 m-auto w-[90%] max-w-sm rounded-3xl border bg-black/95 p-6 text-white shadow-2xl backdrop-blur-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm open:animate-in open:fade-in open:zoom-in-95 duration-200"
+    class="border-glass-border bg-background/95 text-main open:zoom-in-95 fixed inset-0 m-auto w-[92%] max-w-sm rounded-3xl border p-6 shadow-2xl backdrop-blur-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
 >
-    <!-- Close Button -->
+    <!-- Close Button (closes without granting consent) -->
     <form method="dialog">
         <button
             type="submit"
-            class="text-zinc-400 hover:text-white absolute top-4 right-4 rounded-lg p-1 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            class="text-muted hover:text-main focus-visible:ring-primary absolute top-4 right-4 flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
             aria-label={t['aria.close']}
         >
             <Icon name="lucide:x" class="h-5 w-5" />
         </button>
     </form>
 
-    <!-- Header Icon -->
-    <div class="mb-4 flex flex-col items-center text-center">
-        <div class="shadow-spotify-glow mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-spotify/15 text-spotify">
+    <!-- Header -->
+    <div class="mb-5 flex flex-col items-center text-center">
+        <div class="bg-spotify/15 text-spotify shadow-spotify-glow mb-3 flex h-12 w-12 items-center justify-center rounded-2xl">
             <Icon name="simple-icons:spotify" class="h-6 w-6" />
         </div>
-        <h3 id="spotify-consent-title" class="text-base font-bold text-white">
+        <h3 id="spotify-consent-title" class="text-main text-base font-bold tracking-tight">
             {t['spotifyConsent.title']}
         </h3>
-        <p id="spotify-consent-desc" class="mt-2 text-xs leading-relaxed text-zinc-300">
+        <p id="spotify-consent-desc" class="text-muted mt-2 text-xs leading-relaxed">
             {t['spotifyConsent.text']}
         </p>
     </div>
 
-    <!-- Actions -->
+    <!-- Primary Equal-Prominence Actions -->
     <div class="flex flex-col gap-2.5">
         <button
             type="button"
             data-spotify-consent-accept
-            class="bg-spotify shadow-spotify-glow hover:bg-spotify-hover hover:shadow-spotify-glow-hover flex w-full cursor-pointer select-none items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-black transition-all hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            class="bg-spotify hover:bg-spotify-hover focus-visible:ring-primary flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-black transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
             <Icon name="simple-icons:spotify" class="h-4 w-4" />
             <span>{t['spotifyConsent.accept']}</span>
@@ -54,26 +56,67 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
         <button
             type="button"
             data-spotify-consent-deny
-            class="flex w-full cursor-pointer select-none items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            class="border-surface bg-surface/60 text-main hover:border-main/40 focus-visible:ring-primary flex min-h-11 w-full items-center justify-center rounded-xl border px-4 py-3 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
             <span>{t['spotifyConsent.deny']}</span>
         </button>
     </div>
 
-    <div class="mt-4 text-center">
+    <!-- Granular Preferences -->
+    <details class="border-surface mt-4 rounded-xl border p-3 text-xs">
+        <summary class="text-muted hover:text-main cursor-pointer font-medium transition-colors select-none">
+            {t['spotifyConsent.customize']}
+        </summary>
+        <div class="mt-3 space-y-2.5">
+            <label class="text-main flex cursor-pointer items-center justify-between gap-2">
+                <span>{t['spotifyConsent.analyticsLabel']}</span>
+                <input
+                    type="checkbox"
+                    data-consent-analytics
+                    class="accent-primary h-4 w-4 rounded"
+                />
+            </label>
+            <label class="text-main flex cursor-pointer items-center justify-between gap-2">
+                <span>{t['spotifyConsent.marketingLabel']}</span>
+                <input
+                    type="checkbox"
+                    data-consent-marketing
+                    class="accent-primary h-4 w-4 rounded"
+                />
+            </label>
+            <button
+                type="button"
+                data-spotify-consent-save
+                class="border-primary/50 bg-primary/15 text-main hover:bg-primary/25 focus-visible:ring-primary mt-2 flex min-h-10 w-full items-center justify-center rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            >
+                {t['spotifyConsent.savePreferences']}
+            </button>
+        </div>
+    </details>
+
+    <div class="text-muted mt-4 text-center text-[11px]">
         <a
-            href={lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-policy/`}
+            href={privacyHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-[10px] text-zinc-500 underline transition-colors hover:text-zinc-300"
+            class="hover:text-main underline transition-colors"
         >
             {t['footer.privacy']}
+        </a>
+        {' · '}
+        <a
+            href={cookieHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-main underline transition-colors"
+        >
+            {t['cookie.policyLink']}
         </a>
     </div>
 </dialog>
 
 <script>
-    import { setConsent } from '../../lib/consent';
+    import { getConsentPreferences, setConsentPreferences } from '../../lib/consent';
 
     let activeDialog: HTMLDialogElement | null = null;
     let pendingLink: HTMLAnchorElement | null = null;
@@ -87,9 +130,23 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
         }
     };
 
+    const syncCheckboxes = () => {
+        if (!activeDialog) return;
+        const prefs = getConsentPreferences();
+        const analyticsInput = activeDialog.querySelector<HTMLInputElement>(
+            '[data-consent-analytics]',
+        );
+        const marketingInput = activeDialog.querySelector<HTMLInputElement>(
+            '[data-consent-marketing]',
+        );
+        if (analyticsInput) analyticsInput.checked = prefs?.analytics ?? false;
+        if (marketingInput) marketingInput.checked = prefs?.marketing ?? false;
+    };
+
     const handleOpen = (e: Event) => {
         const customEvent = e as CustomEvent<{ link?: HTMLAnchorElement }>;
         pendingLink = customEvent.detail?.link ?? null;
+        syncCheckboxes();
         if (activeDialog && !activeDialog.open) {
             activeDialog.showModal();
         }
@@ -103,7 +160,6 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
         dialog.setAttribute('data-initialized', 'true');
         activeDialog = dialog;
 
-        // Close when backdrop is clicked
         dialog.addEventListener('click', (e) => {
             if (e.target === dialog) {
                 dialog.close();
@@ -112,15 +168,31 @@ const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
 
         const acceptBtn = dialog.querySelector('[data-spotify-consent-accept]');
         const denyBtn = dialog.querySelector('[data-spotify-consent-deny]');
+        const saveBtn = dialog.querySelector('[data-spotify-consent-save]');
 
         acceptBtn?.addEventListener('click', () => {
-            setConsent('granted');
+            setConsentPreferences({ analytics: true, marketing: true });
             dialog.close();
             resumeNavigation();
         });
 
         denyBtn?.addEventListener('click', () => {
-            setConsent('denied');
+            setConsentPreferences({ analytics: false, marketing: false });
+            dialog.close();
+            resumeNavigation();
+        });
+
+        saveBtn?.addEventListener('click', () => {
+            const analyticsChecked =
+                dialog.querySelector<HTMLInputElement>('[data-consent-analytics]')?.checked ??
+                false;
+            const marketingChecked =
+                dialog.querySelector<HTMLInputElement>('[data-consent-marketing]')?.checked ??
+                false;
+            setConsentPreferences({
+                analytics: analyticsChecked,
+                marketing: marketingChecked,
+            });
             dialog.close();
             resumeNavigation();
         });

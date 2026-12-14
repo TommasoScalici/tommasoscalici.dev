@@ -17,25 +17,25 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
 ---
 
 <site-header>
-    <header class="border-surface bg-background/70 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-xl">
+    <header class="border-surface bg-background/80 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-xl">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
             <a
                 href={lang === 'en' ? '/' : `/${lang}/`}
-                class="group flex items-center font-mono text-xl font-bold tracking-tighter transition-colors"
+                class="group flex items-center text-lg font-bold tracking-tight transition-colors"
             >
                 <Image
                     src={logoSrc}
                     alt="Tommaso Scalici Logo"
-                    width={48}
-                    height={48}
+                    width={40}
+                    height={40}
                     loading="eager"
-                    class="mr-3 h-12 w-auto object-contain"
+                    class="mr-3 h-10 w-auto object-contain"
                 />
                 <div class="flex flex-col leading-none sm:flex-row sm:leading-normal">
                     <span class="text-main group-hover:text-primary transition-colors">
                         TOMMASO
                     </span>
-                    <span class="text-main group-hover:text-secondary transition-colors sm:ml-2">
+                    <span class="text-muted group-hover:text-main transition-colors sm:ml-1.5">
                         SCALICI
                     </span>
                 </div>
@@ -46,42 +46,40 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                 {navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="text-muted hover:text-main text-sm font-semibold transition-colors hover:drop-shadow-primary-glow"
+                        class="text-muted hover:text-main text-sm font-medium transition-colors"
                     >
                         {item.label}
                     </a>
                 ))}
             </nav>
 
-            <!-- Mobile/Tablet Controls -->
-            <div class="flex items-center gap-4">
-                <!-- Submit Your Music CTA (Desktop) -->
-                <a
-                    href="https://submitl.ink/c/tommasoscalici"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-track-cta="Submit Music Header"
-                    class="cta-shimmer group hover:shadow-primary-glow relative hidden items-center justify-center overflow-hidden rounded-full p-px transition-all hover:scale-105 md:flex"
+            <!-- Controls -->
+            <div class="flex items-center gap-3">
+                <!-- Contact CTA (Desktop) -->
+                <button
+                    type="button"
+                    data-contact-trigger
+                    aria-label={t['aria.openContact']}
+                    class="border-primary/40 bg-primary/10 text-main hover:border-primary hover:bg-primary/20 focus-visible:ring-primary hidden min-h-9 items-center gap-2 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none md:inline-flex"
                 >
-                    <span class="flex items-center gap-2 rounded-full bg-black px-4 py-1.5 transition-colors group-hover:bg-transparent">
-                        <Icon name="lucide:music" class="text-primary h-3.5 w-3.5" />
-                        <span class="font-mono text-[10px] font-bold tracking-tight whitespace-nowrap">
-                            {t['nav.submitMusic']}
-                        </span>
-                    </span>
-                </a>
+                    <Icon name="lucide:mail" class="text-primary h-3.5 w-3.5" />
+                    <span>{t['nav.contact']}</span>
+                </button>
 
                 <!-- Utility Buttons -->
-                <div class="hidden items-center gap-4 border-l border-white/10 pl-6 md:flex">
+                <div class="border-surface hidden items-center gap-3 border-l pl-4 md:flex">
                     <a
                         href={targetLangUrl}
                         data-lang-switch
                         data-astro-scroll="manual"
                         data-astro-history="replace"
-                        class="border-glass-border text-muted hover:border-primary/50 hover:text-primary flex items-center gap-2 rounded-full border bg-white/70 px-3 py-1.5 font-mono text-xs transition-all dark:border-white/10 dark:bg-white/5"
-                        aria-label={t['aria.switchLanguage'] || 'Switch Language'}
+                        class="border-glass-border text-muted hover:border-primary/50 hover:text-primary bg-surface/60 flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs transition-colors"
+                        title={t['aria.switchLanguage'] || 'Switch Language'}
                     >
-                        <Icon name="lucide:languages" class="h-3.5 w-3.5" />
+                        <Icon name="lucide:languages" class="h-3.5 w-3.5" aria-hidden="true" />
+                        <span class="sr-only">
+                            {t['aria.switchLanguage'] || 'Switch Language'}:{' '}
+                        </span>
                         <span>{lang === 'en' ? 'IT' : 'EN'}</span>
                     </a>
 
@@ -90,35 +88,29 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                     <button
                         type="button"
                         data-cookie-btn
-                        class="text-muted hover:text-primary transition-colors"
+                        class="text-muted hover:text-primary focus-visible:ring-primary flex min-h-9 min-w-9 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         aria-label={t['aria.cookieSettings'] || 'Cookie Settings'}
                     >
-                        <Icon name="lucide:cookie" class="h-5 w-5" />
+                        <Icon name="lucide:cookie" class="h-4.5 w-4.5" />
                     </button>
                 </div>
 
-                <!-- Hamburger/Mobile CTA -->
-                <div class="flex items-center gap-4 lg:hidden">
-                    <!-- Submit Your Music CTA (Mobile) -->
-                    <a
-                        href="https://submitl.ink/c/tommasoscalici"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        data-track-cta="Submit Music Header Mobile"
-                        class="cta-shimmer group relative flex items-center justify-center overflow-hidden rounded-full p-px transition-all hover:scale-105 active:scale-95 md:hidden"
+                <!-- Mobile Controls -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button
+                        type="button"
+                        data-contact-trigger
+                        aria-label={t['aria.openContact']}
+                        class="border-primary/40 bg-primary/10 text-main hover:border-primary focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none md:hidden"
                     >
-                        <span class="flex items-center gap-1.5 rounded-full bg-black px-2.5 py-2 transition-colors sm:gap-2 sm:px-3 sm:py-1.5">
-                            <Icon name="lucide:music" class="text-primary h-3.5 w-3.5" />
-                            <span class="max-w-20 text-center font-mono text-[9px] leading-[1.1] font-bold tracking-tighter sm:max-w-none sm:text-left sm:text-[10px] sm:leading-tight sm:tracking-tight sm:whitespace-nowrap">
-                                {t['nav.submitMusic']}
-                            </span>
-                        </span>
-                    </a>
+                        <Icon name="lucide:mail" class="text-primary h-3.5 w-3.5" />
+                        <span>{t['nav.contact']}</span>
+                    </button>
 
                     <button
                         type="button"
                         data-menu-btn
-                        class="text-muted hover:text-main focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg p-1 transition-colors"
+                        class="text-muted hover:text-main focus-visible:ring-primary flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         aria-label={t['aria.menu'] || 'Menu'}
                         aria-expanded="false"
                         aria-controls="mobile-menu"
@@ -134,13 +126,13 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
         <div
             id="mobile-menu"
             data-mobile-menu
-            class="border-surface slide-in-from-top-5 absolute top-16 right-0 left-0 hidden flex-col border-b bg-black/95 p-6 backdrop-blur-xl lg:hidden"
+            class="border-surface bg-background/95 slide-in-from-top-5 absolute top-16 right-0 left-0 hidden flex-col border-b p-6 backdrop-blur-xl lg:hidden"
         >
-            <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-5">
                 {navItems.map((item) => (
                     <a
                         href={item.href}
-                        class="mobile-nav-link hover:text-primary focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none rounded-lg text-lg font-semibold text-gray-300 transition-colors"
+                        class="mobile-nav-link text-main hover:text-primary focus-visible:ring-primary rounded-lg text-lg font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
                         {item.label}
                     </a>
@@ -148,7 +140,7 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
             </div>
 
             <div class="md:hidden">
-                <div class="my-6 h-px w-full bg-white/10"></div>
+                <div class="bg-surface my-6 h-px w-full"></div>
 
                 <div class="flex items-center justify-between gap-4">
                     <a
@@ -156,19 +148,19 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                         data-lang-switch
                         data-astro-scroll="manual"
                         data-astro-history="replace"
-                        class="border-glass-border text-muted active:border-primary/50 active:text-primary flex items-center gap-2 rounded-full border bg-white/5 px-4 py-2 font-mono text-sm transition-all dark:border-white/10"
+                        class="border-surface bg-surface/60 text-main active:border-primary/50 active:text-primary flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 font-mono text-sm transition-colors"
                     >
                         <Icon name="lucide:languages" class="h-4 w-4" />
                         <span>{lang === 'en' ? 'Italiano' : 'English'}</span>
                     </a>
 
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3">
                         <ThemeToggle ariaLabel={t['aria.toggleTheme']} />
                         <button
                             type="button"
                             data-cookie-btn
                             data-close-menu
-                            class="text-muted active:text-primary rounded-full bg-white/5 p-2 transition-colors"
+                            class="border-surface bg-surface/60 text-main active:text-primary flex min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors"
                             aria-label={t['aria.cookieSettings'] || 'Cookie Settings'}
                         >
                             <Icon name="lucide:cookie" class="h-5 w-5" />
@@ -212,14 +204,24 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
                 });
             }
 
+            const contactTriggers =
+                this.querySelectorAll<HTMLButtonElement>('[data-contact-trigger]');
+            for (const btn of contactTriggers) {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.#closeMenu();
+                    trackEvent('select_content', {
+                        content_type: 'cta_button',
+                        content_name: 'Contact Dialog Header',
+                        item_id: 'contact_dialog',
+                    });
+                    window.dispatchEvent(new Event('open-contact-dialog'));
+                });
+            }
+
             const mobileNavLinks = this.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link');
             for (const link of mobileNavLinks) {
                 link.addEventListener('click', () => this.#closeMenu());
-            }
-
-            const ctaLinks = this.querySelectorAll<HTMLAnchorElement>('[data-track-cta]');
-            for (const link of ctaLinks) {
-                link.addEventListener('click', this.#handleTrackClick);
             }
         }
 
@@ -333,17 +335,9 @@ const { lang, t, navItems, logoSrc, targetLangUrl } = Astro.props;
             const newLang = isItalian ? 'it' : 'en';
             localStorage.setItem('lang', newLang);
         };
-
-        #handleTrackClick = (e: MouseEvent) => {
-            const el = e.currentTarget as HTMLAnchorElement;
-            const item = el.getAttribute('data-track-cta') || '';
-            trackEvent('select_content', {
-                content_type: 'cta_button',
-                content_name: item,
-                item_id: item,
-            });
-        };
     }
 
-    customElements.define('site-header', SiteHeader);
+    if (!customElements.get('site-header')) {
+        customElements.define('site-header', SiteHeader);
+    }
 </script>
