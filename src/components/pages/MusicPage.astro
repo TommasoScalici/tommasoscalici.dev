@@ -1,0 +1,163 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import { type Locale, musicConceptNotes } from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+import MusicReleaseCard from '../cards/MusicReleaseCard.astro';
+import PlaylistCard from '../cards/PlaylistCard.astro';
+
+interface Props {
+    lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const homeHref = lang === 'it' ? '/it/' : '/';
+
+const musicReleases = (await getCollection('music')).sort((a, b) => {
+    const dateA = a.data.releaseDate ?? a.data.year;
+    const dateB = b.data.releaseDate ?? b.data.year;
+    return dateB.localeCompare(dateA);
+});
+
+const playlistEntry = await getEntry('playlists', lang);
+
+if (!playlistEntry) {
+    throw new Error(`Playlist entry for locale ${lang} not found.`);
+}
+---
+
+<Layout title={t['music.seoTitle']} description={t['music.seoDesc']} lang={lang}>
+    <section class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        {/* Breadcrumb */}
+        <a
+            href={homeHref}
+            class="text-muted hover:text-secondary focus-visible:ring-secondary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t['404.backHome']}</span>
+        </a>
+
+        {/* Spoke Hero */}
+        <div class="mb-14 max-w-3xl">
+            <span class="text-secondary mb-3 block font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['music.eyebrow']}
+            </span>
+            <h1
+                class="text-main mb-4 font-sans text-4xl font-extrabold tracking-tight md:text-6xl"
+                transition:name="music-header"
+            >
+                {t['music.heroTitle']}
+            </h1>
+            <p class="text-muted text-lg leading-relaxed md:text-xl">{t['music.heroSubtitle']}</p>
+        </div>
+
+        {/* Discography 2x2 Grid */}
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {musicReleases.map((release) => (
+                <MusicReleaseCard release={release.data} t={t} />
+            ))}
+        </div>
+
+        {/* Concept & Composition Notes Callout */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <div class="mb-8 max-w-2xl">
+                <h2 class="text-main mb-2 font-sans text-2xl font-bold tracking-tight">
+                    {t['music.conceptTitle']}
+                </h2>
+                <p class="text-muted text-sm leading-relaxed">{t['music.conceptSubtitle']}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {musicConceptNotes.map((note) => (
+                    <article class="border-secondary/20 bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-main font-sans text-base font-bold">
+                                {note.releaseTitle}
+                            </h3>
+                            <span class="border-secondary/30 bg-secondary/10 text-secondary rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium">
+                                {note.tag} · {note.year}
+                            </span>
+                        </div>
+                        <p class="text-muted text-sm leading-relaxed">{note.summary[lang]}</p>
+                    </article>
+                ))}
+            </div>
+        </div>
+
+        {/* Curated Playlists & Contextual Submit Box */}
+        <div id="playlists" class="border-surface mt-16 scroll-mt-24 border-t pt-14">
+            <div class="mb-10 max-w-2xl">
+                <h2
+                    class="text-main mb-3 font-sans text-3xl font-bold tracking-tight md:text-4xl"
+                    transition:name="playlists-header"
+                >
+                    {t['section.playlists.title']}
+                </h2>
+                <p class="text-muted text-base leading-relaxed">{t['section.playlists']}</p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {playlistEntry.data.playlists.map((playlist) => (
+                    <PlaylistCard playlist={playlist} t={t} />
+                ))}
+            </div>
+
+            <div class="border-surface bg-surface/40 mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border p-6 md:flex-row md:items-center md:p-8">
+                <div class="flex items-start gap-4">
+                    <div class="border-secondary/30 bg-secondary/10 text-secondary flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border">
+                        <Icon name="lucide:music-2" class="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                        <h3 class="text-main text-base font-bold md:text-lg">
+                            {t['playlists.submitTitle']}
+                        </h3>
+                        <p class="text-muted mt-1 max-w-2xl text-sm leading-relaxed">
+                            {t['playlists.submitText']}
+                        </p>
+                    </div>
+                </div>
+
+                <a
+                    href="https://submitl.ink/c/tommasoscalici"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-playlist-submit
+                    class="border-secondary/40 bg-secondary/10 text-main hover:border-secondary hover:bg-secondary/20 focus-visible:ring-secondary inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['playlists.submitCta']}</span>
+                    <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        import { trackEvent } from '../../lib/analytics';
+
+        const initMusicSpokeTracking = () => {
+            const links = document.querySelectorAll<HTMLAnchorElement>(
+                '[data-track-playlist-submit]:not([data-initialized])',
+            );
+            for (const link of links) {
+                link.setAttribute('data-initialized', 'true');
+                link.addEventListener('click', () => {
+                    trackEvent('select_content', {
+                        content_type: 'cta_button',
+                        content_name: 'Submit Music Playlists',
+                        item_id: 'submitlink',
+                    });
+                });
+            }
+        };
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initMusicSpokeTracking);
+        } else {
+            initMusicSpokeTracking();
+        }
+        document.addEventListener('astro:page-load', initMusicSpokeTracking);
+    </script>
+</Layout>

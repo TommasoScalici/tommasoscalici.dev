@@ -6,13 +6,11 @@ interface Props {
     lang: string;
     t: Record<string, string>;
     targetLangUrl: string;
-    isHome: boolean;
 }
 
-const { lang, t, targetLangUrl, isHome } = Astro.props;
+const { lang, t, targetLangUrl } = Astro.props;
 const prefix = lang === 'en' ? '' : `/${lang}`;
 const homeHref = prefix === '' ? '/' : `${prefix}/`;
-const anchorPrefix = isHome ? '' : homeHref;
 
 const musicReleases = (await getCollection('music')).sort((a, b) => {
     const dateA = a.data.releaseDate ?? a.data.year;
@@ -45,26 +43,26 @@ const pageEntries: readonly PaletteEntry[] = [
     {
         id: 'page-projects',
         title: t['nav.projects'],
-        subtitle: `${anchorPrefix}#projects`,
+        subtitle: `${prefix}/projects/`,
         keywords: 'projects apps software engineering net azure gcp flutter',
         icon: 'lucide:layers',
-        href: `${anchorPrefix}#projects`,
+        href: `${prefix}/projects/`,
     },
     {
         id: 'page-music',
         title: t['nav.music'],
-        subtitle: `${anchorPrefix}#music`,
+        subtitle: `${prefix}/music/`,
         keywords: 'music discography prog metal albums ep',
         icon: 'lucide:disc-3',
-        href: `${anchorPrefix}#music`,
+        href: `${prefix}/music/`,
     },
     {
         id: 'page-about',
         title: t['nav.about'],
-        subtitle: `${anchorPrefix}#about`,
-        keywords: 'about bio career 8-bit 7-strings',
+        subtitle: `${prefix}/about/`,
+        keywords: 'about bio career 8-bit 7-strings certifications microsoft',
         icon: 'lucide:user',
-        href: `${anchorPrefix}#about`,
+        href: `${prefix}/about/`,
     },
     {
         id: 'page-uses',
@@ -109,7 +107,7 @@ const musicEntries: PaletteEntry[] = musicReleases.map((release) => ({
     subtitle: `${release.data.type} · ${release.data.genre}`,
     keywords: `${release.data.title} ${release.data.genre} ${release.data.type} album ep`,
     icon: 'lucide:disc-3',
-    href: `${anchorPrefix}#music`,
+    href: `${prefix}/music/`,
     modalId: `dialog-${release.data.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}`,
 }));
 
@@ -199,10 +197,7 @@ const groups = [
 ] as const;
 ---
 
-<command-palette
-    data-copied-msg={t['command.action.emailCopied']}
-    data-is-home={isHome ? 'true' : 'false'}
->
+<command-palette data-copied-msg={t['command.action.emailCopied']}>
     <dialog
         id="command-palette-dialog"
         aria-label={t['aria.openCommandPalette']}
@@ -215,6 +210,8 @@ const groups = [
                 aria-hidden="true"
             />
             <input
+                id="command-palette-input"
+                name="command-search"
                 type="search"
                 data-command-input
                 role="combobox"

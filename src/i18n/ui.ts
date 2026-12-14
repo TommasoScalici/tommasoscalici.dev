@@ -40,8 +40,7 @@ export const ui = {
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Instrumentals, prog, and soundtrack selections curated for deep focus and coding sessions.',
-        'hero.telemetry':
-            'Senior Software Engineer (.NET · Azure · Flutter · AI) // Prog Metal Composer',
+        'hero.telemetry': 'Senior Software Engineer & Architect // Prog Metal Composer',
         'hero.viewProjects': 'View Projects',
         'hero.listenMusic': 'Listen to Music',
         'hero.enterFlow': 'Playlists',
@@ -63,13 +62,45 @@ export const ui = {
         'domains.title': 'Core Engineering Domains',
         'domains.enterprise.title': 'Enterprise & Cloud Architecture',
         'domains.enterprise.desc':
-            'Mission-critical .NET, C#, Azure, and SharePoint systems designed for long-term maintainability and scale.',
-        'domains.mobile.title': 'Mobile & Product Engineering',
+            'Distributed .NET and C# systems, technical and project analysis, and cloud architectures across GCP and Azure designed for long-term maintainability.',
+        'domains.mobile.title': 'Cross-Platform & Web Products',
         'domains.mobile.desc':
-            'Offline-first Android and Wear OS apps in Flutter and Dart, with local SQLite/Hive persistence and clean UX.',
-        'domains.ai.title': 'Cloud AI & Agentic Workflows',
+            'Offline-first Android and Wear OS apps in Flutter and Dart alongside strongly typed, high-performance web apps in TypeScript.',
+        'domains.ai.title': 'Applied Cloud AI',
         'domains.ai.desc':
-            'Pragmatic Gemini and LLM integration, ephemeral OCR document extraction, and structured agent-ready APIs.',
+            'Pragmatic LLM and Gemini API integrations, ephemeral multimodal OCR extraction, and serverless Firebase and Cloud AI backends.',
+        'projects.seoTitle': 'Projects & Engineering | Tommaso Scalici',
+        'projects.seoDesc':
+            'Published Android and Wear OS products alongside Enterprise .NET, Cloud (GCP & Azure), Web, and Applied AI engineering pillars.',
+        'projects.eyebrow': 'Engineering & Products',
+        'projects.heroTitle': 'Projects & Architecture.',
+        'projects.heroSubtitle':
+            'Privacy-first mobile applications and enterprise cloud systems engineered for clarity, determinism, and long-term maintainability.',
+        'music.seoTitle': 'Music & Playlists | Tommaso Scalici',
+        'music.seoDesc':
+            'Progressive metal albums, EPs, concept notes, and curated coding playlists written and produced independently by Tommaso Scalici.',
+        'music.eyebrow': 'Discography & Soundscapes',
+        'music.heroTitle': 'Progressive Metal & Flows.',
+        'music.heroSubtitle':
+            'Independent progressive metal albums and EPs written, arranged, and produced in-house, paired with curated focus playlists.',
+        'music.conceptTitle': 'Concept & Composition Notes',
+        'music.conceptSubtitle':
+            'Structural motifs, odd time signatures, and subtle engineering references embedded across releases.',
+        'about.seoTitle': 'About & Credentials | Tommaso Scalici',
+        'about.seoDesc':
+            'Senior Software Engineer & Architect and Progressive Metal Composer. Career snapshot, active Microsoft Azure certifications, principles, and direct contact.',
+        'about.eyebrow': 'About & Method',
+        'about.careerTitle': 'Career Snapshot',
+        'about.certsTitle': 'Microsoft Certifications',
+        'about.certsSubtitle':
+            'Active proctored Associate credentials verified on Microsoft Learn.',
+        'about.certsActive': 'Active',
+        'about.certsExpires': 'Expires',
+        'about.certsLinkedIn': 'View full history & earlier credentials on LinkedIn',
+        'about.principlesTitle': 'Engineering & Composition Principles',
+        'about.contactTitle': 'Direct Contact',
+        'about.contactSubtitle':
+            'Open to senior engineering discussions, architectural advisory, and progressive metal collaborations.',
         'section.music.title': 'Discography',
         'section.music.subtitle':
             'Progressive metal albums and EPs written, arranged, and produced independently.',
@@ -166,8 +197,7 @@ export const ui = {
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Selezioni strumentali, prog e colonne sonore curate per deep work e sessioni di coding.',
-        'hero.telemetry':
-            'Senior Software Engineer (.NET · Azure · Flutter · AI) // Compositore Prog Metal',
+        'hero.telemetry': 'Senior Software Engineer & Architect // Compositore Prog Metal',
         'hero.viewProjects': 'Vedi Progetti',
         'hero.listenMusic': 'Ascolta Musica',
         'hero.enterFlow': 'Playlist',
@@ -189,13 +219,45 @@ export const ui = {
         'domains.title': 'Ambiti di Ingegneria',
         'domains.enterprise.title': 'Architetture Enterprise & Cloud',
         'domains.enterprise.desc':
-            'Sistemi mission-critical .NET, C#, Azure e SharePoint progettati per manutenibilità e scalabilità nel lungo periodo.',
-        'domains.mobile.title': 'Ingegneria Mobile & Prodotto',
+            'Sistemi distribuiti .NET e C#, analisi progettuale e architetture cloud su GCP e Azure progettate per scalabilità e manutenibilità nel lungo periodo.',
+        'domains.mobile.title': 'Prodotti Cross-Platform & Web',
         'domains.mobile.desc':
-            'App Android e Wear OS offline-first in Flutter e Dart, con persistenza locale SQLite/Hive e UX curata.',
-        'domains.ai.title': 'Cloud AI & Workflow Agentici',
+            'App Android e Wear OS offline-first in Flutter e Dart e applicazioni web ad alte prestazioni con TypeScript rigoroso.',
+        'domains.ai.title': 'Cloud AI Applicata',
         'domains.ai.desc':
-            'Integrazione pragmatica di Gemini e LLM, estrazione OCR effimera di documenti e API strutturate pronte per agenti AI.',
+            'Integrazione pragmatica di LLM e Gemini API, estrazione OCR multimodale effimera e backend serverless su Firebase e Cloud AI.',
+        'projects.seoTitle': 'Progetti & Architettura | Tommaso Scalici',
+        'projects.seoDesc':
+            'App Android e Wear OS pubblicate e ambiti di ingegneria Enterprise .NET, Cloud (GCP & Azure), Web e Cloud AI Applicata.',
+        'projects.eyebrow': 'Ingegneria & Prodotti',
+        'projects.heroTitle': 'Progetti & Architettura.',
+        'projects.heroSubtitle':
+            'Applicazioni mobile privacy-first e sistemi cloud enterprise progettati per chiarezza, determinismo e manutenibilità nel lungo periodo.',
+        'music.seoTitle': 'Musica & Playlist | Tommaso Scalici',
+        'music.seoDesc':
+            'Album ed EP progressive metal, note sui concept e playlist curate per il deep focus scritti e prodotti da Tommaso Scalici.',
+        'music.eyebrow': 'Discografia & Soundscapes',
+        'music.heroTitle': 'Progressive Metal & Flows.',
+        'music.heroSubtitle':
+            'Album ed EP progressive metal scritti, arrangiati e prodotti in autonomia, affiancati da playlist curate per sessioni di deep work.',
+        'music.conceptTitle': 'Concept & Note Compositive',
+        'music.conceptSubtitle':
+            'Motivi strutturali, tempi dispari e riferimenti ingegneristici disseminati nelle release.',
+        'about.seoTitle': 'Chi Sono & Credenziali | Tommaso Scalici',
+        'about.seoDesc':
+            'Senior Software Engineer & Architect e Compositore Prog Metal. Percorso sintetico, certificazioni Microsoft Azure attive, principi e contatti diretti.',
+        'about.eyebrow': 'Profilo & Metodo',
+        'about.careerTitle': 'Career Snapshot',
+        'about.certsTitle': 'Certificazioni Microsoft',
+        'about.certsSubtitle':
+            'Credenziali Associate ufficiali attive e verificate su Microsoft Learn.',
+        'about.certsActive': 'Attiva',
+        'about.certsExpires': 'Scadenza',
+        'about.certsLinkedIn': 'Vedi storico completo e credenziali precedenti su LinkedIn',
+        'about.principlesTitle': 'Principi di Ingegneria & Composizione',
+        'about.contactTitle': 'Contatto Diretto',
+        'about.contactSubtitle':
+            'Disponibile per confronti su architettura software, consulenza senior e collaborazioni musicali.',
         'section.music.title': 'Discografia',
         'section.music.subtitle':
             'Album ed EP progressive metal scritti, arrangiati e prodotti in modo indipendente.',

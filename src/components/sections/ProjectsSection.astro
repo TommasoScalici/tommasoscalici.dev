@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 
+import { engineeringPillars, type Locale } from '../../data/profile';
 import { defaultLang, ui } from '../../i18n/ui';
 import { getLocalizedContent } from '../../lib/i18n-utils';
 import ProjectCard from '../cards/ProjectCard.astro';
@@ -11,7 +12,8 @@ const projects = (await getCollection('projects')).sort(
 );
 
 const { lang = defaultLang } = Astro.props;
-const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
+const locale: Locale = lang === 'it' ? 'it' : 'en';
+const t = ui[locale];
 
 type ProjectEntry = CollectionEntry<'projects'>;
 
@@ -37,26 +39,12 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
     };
 });
 
-const engineeringDomains = [
-    {
-        icon: 'lucide:server',
-        title: t['domains.enterprise.title'],
-        description: t['domains.enterprise.desc'],
-        stack: '.NET · C# · Azure · SharePoint',
-    },
-    {
-        icon: 'lucide:smartphone',
-        title: t['domains.mobile.title'],
-        description: t['domains.mobile.desc'],
-        stack: 'Flutter · Dart · Android · Wear OS',
-    },
-    {
-        icon: 'lucide:sparkles',
-        title: t['domains.ai.title'],
-        description: t['domains.ai.desc'],
-        stack: 'Gemini · Document AI · OpenAPI',
-    },
-];
+const engineeringDomains = engineeringPillars.map((pillar) => ({
+    icon: pillar.icon,
+    title: pillar.title[locale],
+    description: pillar.description[locale],
+    stack: pillar.tags.join(' · '),
+}));
 ---
 
 <section id="projects" class="scroll-mt-20 px-6 py-28 md:py-32">

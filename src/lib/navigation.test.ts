@@ -34,20 +34,25 @@ describe('getActiveNavKey', () => {
 });
 
 describe('getPrimaryNavItems', () => {
-    it('builds EN desktop nav items with semantic accents', () => {
-        const items = getPrimaryNavItems('en', ui.en, true);
+    it('builds EN desktop nav items pointing to Spoke routes with semantic accents', () => {
+        const items = getPrimaryNavItems('en', ui.en);
         expect(items.map((item) => item.key)).toEqual(['projects', 'music', 'about', 'uses']);
-        expect(items.map((item) => item.href)).toEqual(['#projects', '#music', '#about', '/uses/']);
+        expect(items.map((item) => item.href)).toEqual([
+            '/projects/',
+            '/music/',
+            '/about/',
+            '/uses/',
+        ]);
         expect(items.find((item) => item.key === 'music')?.accent).toBe('secondary');
         expect(items.find((item) => item.key === 'projects')?.accent).toBe('primary');
     });
 
-    it('builds IT desktop nav items with /it/ prefix when off-home', () => {
-        const items = getPrimaryNavItems('it', ui.it, false);
+    it('builds IT desktop nav items with /it/ prefix', () => {
+        const items = getPrimaryNavItems('it', ui.it);
         expect(items.map((item) => item.href)).toEqual([
-            '/it/#projects',
-            '/it/#music',
-            '/it/#about',
+            '/it/projects/',
+            '/it/music/',
+            '/it/about/',
             '/it/uses/',
         ]);
     });
@@ -55,13 +60,17 @@ describe('getPrimaryNavItems', () => {
 
 describe('getMobileBottomNavItems', () => {
     it('builds 4 mobile link slots with Home first', () => {
-        const enItems = getMobileBottomNavItems('en', ui.en, false);
+        const enItems = getMobileBottomNavItems('en', ui.en);
         expect(enItems.map((item) => item.key)).toEqual(['home', 'projects', 'music', 'about']);
-        expect(enItems[0]?.href).toBe('/');
+        expect(enItems.map((item) => item.href)).toEqual(['/', '/projects/', '/music/', '/about/']);
         expect(enItems[2]?.accent).toBe('secondary');
 
-        const itItems = getMobileBottomNavItems('it', ui.it, true);
-        expect(itItems[0]?.href).toBe('/it/');
-        expect(itItems[1]?.href).toBe('#projects');
+        const itItems = getMobileBottomNavItems('it', ui.it);
+        expect(itItems.map((item) => item.href)).toEqual([
+            '/it/',
+            '/it/projects/',
+            '/it/music/',
+            '/it/about/',
+        ]);
     });
 });

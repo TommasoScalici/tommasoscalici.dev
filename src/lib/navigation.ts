@@ -42,34 +42,28 @@ export function getActiveNavKey(pathname: string): NavKey | null {
 /**
  * Builds the 4 primary desktop pill navigation items for the active locale.
  */
-export function getPrimaryNavItems(
-    lang: string,
-    t: Record<string, string>,
-    isHome: boolean,
-): readonly NavItem[] {
+export function getPrimaryNavItems(lang: string, t: Record<string, string>): readonly NavItem[] {
     const prefix = lang === defaultLang ? '' : `/${lang}`;
-    const homeLink = prefix === '' ? '/' : `${prefix}/`;
-    const anchorPrefix = isHome ? '' : homeLink;
 
     return [
         {
             key: 'projects',
             label: t['nav.projects'] ?? 'Projects',
-            href: `${anchorPrefix}#projects`,
+            href: `${prefix}/projects/`,
             icon: 'lucide:layers',
             accent: 'primary',
         },
         {
             key: 'music',
             label: t['nav.music'] ?? 'Music',
-            href: `${anchorPrefix}#music`,
+            href: `${prefix}/music/`,
             icon: 'lucide:disc-3',
             accent: 'secondary',
         },
         {
             key: 'about',
             label: t['nav.about'] ?? 'About',
-            href: `${anchorPrefix}#about`,
+            href: `${prefix}/about/`,
             icon: 'lucide:user',
             accent: 'primary',
         },
@@ -89,11 +83,9 @@ export function getPrimaryNavItems(
 export function getMobileBottomNavItems(
     lang: string,
     t: Record<string, string>,
-    isHome: boolean,
 ): readonly NavItem[] {
     const prefix = lang === defaultLang ? '' : `/${lang}`;
     const homeLink = prefix === '' ? '/' : `${prefix}/`;
-    const anchorPrefix = isHome ? '' : homeLink;
 
     return [
         {
@@ -106,21 +98,21 @@ export function getMobileBottomNavItems(
         {
             key: 'projects',
             label: t['nav.projects'] ?? 'Projects',
-            href: `${anchorPrefix}#projects`,
+            href: `${prefix}/projects/`,
             icon: 'lucide:layers',
             accent: 'primary',
         },
         {
             key: 'music',
             label: t['nav.music'] ?? 'Music',
-            href: `${anchorPrefix}#music`,
+            href: `${prefix}/music/`,
             icon: 'lucide:disc-3',
             accent: 'secondary',
         },
         {
             key: 'about',
             label: t['nav.about'] ?? 'About',
-            href: `${anchorPrefix}#about`,
+            href: `${prefix}/about/`,
             icon: 'lucide:user',
             accent: 'primary',
         },

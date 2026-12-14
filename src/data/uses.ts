@@ -1,3 +1,5 @@
+import { profileIdentity } from './profile';
+
 export interface ToolItem {
     name: string;
     description?: string | Record<string, string>;
@@ -38,8 +40,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Core Stack',
                 description: {
-                    en: '.NET, C#, Azure, Flutter, Dart, TypeScript, Astro, Tailwind CSS.',
-                    it: '.NET, C#, Azure, Flutter, Dart, TypeScript, Astro, Tailwind CSS.',
+                    en: profileIdentity.coreStackList,
+                    it: profileIdentity.coreStackList,
                 },
             },
             {
@@ -51,10 +53,10 @@ export const usesData: UsesCategory[] = [
                 url: 'https://github.com/',
             },
             {
-                name: 'Cloudflare & Firebase',
+                name: 'Cloudflare, GCP & Firebase',
                 description: {
-                    en: 'Edge hosting, Firestore, Auth, and serverless infrastructure.',
-                    it: 'Edge hosting, Firestore, Auth e infrastruttura serverless.',
+                    en: 'Edge hosting, Google Cloud, Firestore, Auth, and serverless infrastructure.',
+                    it: 'Edge hosting, Google Cloud, Firestore, Auth e infrastruttura serverless.',
                 },
                 url: 'https://www.cloudflare.com/products/registrar/',
             },

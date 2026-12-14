@@ -22,7 +22,7 @@ const getLocalized = (content: string | LocalizedText | undefined): string => {
 const title = getLocalized(app.seo.title);
 const description = getLocalized(app.seo.description);
 const basePath = lang === 'it' ? `/it/apps/${app.slug}` : `/apps/${app.slug}`;
-const backHref = lang === 'it' ? '/it/#projects' : '/#projects';
+const backHref = lang === 'it' ? '/it/projects/' : '/projects/';
 const isComingSoon = app.status === 'coming-soon';
 ---
 

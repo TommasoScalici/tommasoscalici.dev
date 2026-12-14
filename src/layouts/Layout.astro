@@ -24,7 +24,7 @@ interface Props {
 
 const {
     title,
-    description = 'Senior Software Engineer & Prog Metal Musician',
+    description = 'Senior Software Engineer & Architect · Prog Metal Composer',
     lang = defaultLang,
     hideBottomNav = false,
 } = Astro.props;
@@ -32,12 +32,11 @@ const {
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
 
 const currentPath = Astro.url.pathname;
-const isHome = currentPath === '/' || currentPath === '/it/' || currentPath === '/it'; // Handle trailing slash variations
 const hasBottomNav = !hideBottomNav;
 const activeNavKey = getActiveNavKey(currentPath);
 
-const desktopNavItems = getPrimaryNavItems(lang, t, isHome);
-const mobileNavItems = getMobileBottomNavItems(lang, t, isHome);
+const desktopNavItems = getPrimaryNavItems(lang, t);
+const mobileNavItems = getMobileBottomNavItems(lang, t);
 
 const targetLang = lang === 'en' ? 'it' : 'en';
 // Generate a relative path for the language switcher (not absolute URL)
@@ -192,7 +191,7 @@ const copyrightDate =
                 targetLangUrl={targetLangUrl}
             />
         )}
-        <CommandPalette lang={lang} t={t} targetLangUrl={targetLangUrl} isHome={isHome} />
+        <CommandPalette lang={lang} t={t} targetLangUrl={targetLangUrl} />
         <ContactDialog t={t} />
     </div>
 
