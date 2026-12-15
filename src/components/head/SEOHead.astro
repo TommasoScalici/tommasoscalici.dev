@@ -52,7 +52,10 @@ const albumImages: Record<string, string> = {
 };
 
 // 2. The Identity Graph Data
-const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages);
+const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, {
+    title,
+    description,
+});
 ---
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(combinedSchema)}></script>
