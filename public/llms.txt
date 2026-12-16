@@ -1,31 +1,42 @@
 # Tommaso Scalici
 
-> Senior Software Engineer & Prog Metal Composer based in Palermo, Italy.
+> Senior Software Engineer & Architect · Prog Metal Producer based in Palermo, Italy.
 
 ## Overview
-Senior Software Engineer specialized in Flutter, React, Astro, and Cloud AI, with an enterprise background in .NET, Azure, and SharePoint. Combines engineering rigor with artistic creativity from progressive metal composition.
+Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Firebase, and Cloud AI. Combines enterprise software architecture and project analysis with independent progressive metal production.
+
+## Site Structure (Hub & Spoke)
+- [Home Hub](https://tommasoscalici.dev/) (`/it/`): Compact Studio Bento Hub linking to all engineering and music spokes.
+- [Projects & Architecture](https://tommasoscalici.dev/projects/) (`/it/projects/`): Flagship mobile products and 3 core engineering pillars.
+- [Music & Playlists](https://tommasoscalici.dev/music/) (`/it/music/`): Independent progressive metal discography, concept notes, and curated focus playlists.
+- [About & Credentials](https://tommasoscalici.dev/about/) (`/it/about/`): Career snapshot, active Microsoft Azure certifications, principles, and direct contact.
+- [Uses & Gear](https://tommasoscalici.dev/uses/) (`/it/uses/`): Development/AI stack, music production gear, and independent artist toolkit.
 
 ## Core Capabilities & Technical Skills
-- **Frontend**: [Flutter](https://flutter.dev), [React](https://react.dev), [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com)
-- **Backend & Cloud**: .NET, C#, Azure, SharePoint, Cloud Architectures
-- **Artificial Intelligence**: Cloud AI integration, LLM-based tools, agentic workflows
-- **Music & Production**: Prog Metal composition, Soundtrack design, 7-string guitar
+- **Enterprise & Cloud Architecture**: .NET, C#, GCP, Azure, Project Analysis, distributed systems design
+- **Cross-Platform & Web Products**: [Flutter](https://flutter.dev), Dart, TypeScript, [React](https://react.dev), [Angular](https://angular.dev), [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com)
+- **Applied Cloud AI**: LLM Integration, Gemini API, Cloud AI, Firebase serverless backends
+- **Music & Production**: Progressive Metal production (hybrid guitar, Guitar Pro, and AI-assisted workflow), soundtrack curation
+
+## Active Certifications (Microsoft Learn)
+- **Microsoft Certified: Azure AI Engineer Associate** — Active `2025–2027` (Credential ID: `FCF30E9F2685F1A5`)
+- **Microsoft Certified: Azure Developer Associate** — Active `2025–2027` (Credential ID: `5E031DD68FBBEB72`)
 
 ## Featured Projects
 - [Tax Code by Tommaso Scalici](https://tommasoscalici.dev/apps/taxcode/): Published Android and Wear OS application built with Flutter for calculating, verifying, and managing Italian tax codes with offline-first architecture, Gemini AI document scanning, and optional cloud sync.
 - [AlNetto](https://tommasoscalici.dev/apps/alnetto/): Coming soon (internal testing). Privacy-first, local-first Android app built with Flutter, Riverpod, and Drift SQLite for tracking recurring fixed expenses against a monthly budget, with integer minor-unit financial math and optional EU cloud sync.
 
 ## Social & Professional Links
-- [LinkedIn Profile](https://www.linkedin.com/in/tommasoscalici): Professional background and enterprise engineering experience.
+- [LinkedIn Profile](https://www.linkedin.com/in/tommasoscalici): Professional background, earlier credentials, and enterprise engineering experience.
 - [GitHub Profile](https://github.com/TommasoScalici): Open-source repositories and code projects.
 - [Instagram Profile](https://www.instagram.com/tommasoscalici91): Personal and music updates.
 - [Email Contact](mailto:contact@tommasoscalici.dev): Direct contact for engineering and music collaborations.
 
 ## Discography & Music Projects
-- [The Milky Way: Trajectory](https://tommasoscalici.dev/prog): Space Rock / Prog Metal concept album (Released October 2026).
-- [Sinestesie](https://tommasoscalici.dev/prog): Experimental / Progressive Rock / Progressive Metal EP (Released February 2026).
-- [Random Access Thoughts](https://tommasoscalici.dev/prog): Prog Metal / Djent / Lofi album (Released January 2025).
-- [Inner Thoughts](https://tommasoscalici.dev/prog): Prog Rock / Metal EP (Released January 2024).
+- [The Milky Way: Trajectory](https://tommasoscalici.dev/music/): 10-track Space Rock / Prog Metal concept album culminating in the 17:10 closing suite "Apex: Proxima Centauri" (Released October 2026).
+- [Sinestesie](https://tommasoscalici.dev/music/): Experimental / Progressive Rock / Progressive Metal EP (Released February 2026).
+- [Random Access Thoughts](https://tommasoscalici.dev/music/): Prog Metal / Djent / Lofi album featuring the !RANDOM ASCII hex track sequence (#100021–#70004D) and "Segmentation Fault" (Released January 2025).
+- [Inner Thoughts](https://tommasoscalici.dev/music/): Prog Rock / Metal EP (Released January 2024).
 
 ## Machine Readable Endpoints & Specifications
 - [Projects Data API](https://tommasoscalici.dev/api/projects.json): JSON endpoint exposing structured project metadata.

@@ -65,7 +65,7 @@ Quando scegli esplicitamente di accedere con Google, l’App richiede gli ambiti
 - **Firebase App Check (attivo di default):** Utilizzato esclusivamente per verificare l’integrità dell’app e proteggere i servizi backend da abusi. Non elabora dati finanziari né identificativi pubblicitari.
 - **Firebase Crashlytics (solo opt-in):** I report di stabilità e crash restano **disattivati per impostazione predefinita** e sono attivati solo previo tuo consenso esplicito GDPR nell’App.
 - **Firebase Analytics (solo opt-in, senza `AD_ID`):** Le statistiche anonime di utilizzo restano **disattivate per impostazione predefinita** e strettamente opt-in. Il permesso Advertising ID Android (`AD_ID`) è rimosso in modo permanente.
-- **Funzioni AI assistive (se attivate):** Eventuali funzioni opzionali basate su Firebase AI / Gemini Enterprise Agent Platform elaborano le richieste in modo effimero su TLS, senza conservazione persistente e senza addestramento di modelli.
+- **Funzioni AI assistive (se attivate):** Eventuali funzioni opzionali basate su Firebase AI / Gemini API elaborano le richieste in modo effimero su TLS, senza conservazione persistente e senza addestramento di modelli.
 
 <hr class="my-8 border-surface" />
 

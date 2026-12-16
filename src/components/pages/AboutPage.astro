@@ -1,0 +1,359 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import profileImage from '../../assets/profile.webp';
+import {
+    activeCertifications,
+    careerSnapshot,
+    engineeringPrinciples,
+    type Locale,
+    profileIdentity,
+} from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+import { splitHighlightedText } from '../../lib/text-highlight';
+
+interface Props {
+    lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const homeHref = lang === 'it' ? '/it/' : '/';
+
+const bioEntry = await getEntry('bio', lang);
+if (!bioEntry) {
+    throw new Error(`Bio entry for locale ${lang} not found.`);
+}
+
+const bio = bioEntry.data;
+const paragraph1Segments = splitHighlightedText(bio.paragraph1, ['RPG Maker XP', 'Nobuo Uematsu']);
+const paragraph2Segments = splitHighlightedText(bio.paragraph2, ['.NET', 'Dream Theater']);
+
+const directChannels = [
+    {
+        label: 'LinkedIn',
+        url: profileIdentity.linkedinUrl,
+        icon: 'simple-icons:linkedin',
+    },
+    {
+        label: 'GitHub',
+        url: 'https://github.com/TommasoScalici',
+        icon: 'simple-icons:github',
+    },
+    {
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/developer?id=Tommaso%C2%A0Scalici',
+        icon: 'simple-icons:googleplay',
+    },
+    {
+        label: 'Spotify Artist',
+        url: 'https://open.spotify.com/artist/6KswMpmmtp3tUbWF3TjBgD',
+        icon: 'simple-icons:spotify',
+    },
+] as const;
+---
+
+<Layout title={t['about.seoTitle']} description={t['about.seoDesc']} lang={lang}>
+    <section class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        {/* Breadcrumb */}
+        <a
+            href={homeHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t['404.backHome']}</span>
+        </a>
+
+        {/* Editorial Hero + Origin Story */}
+        <div class="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+            <div>
+                <span class="text-primary mb-3 block font-mono text-xs font-semibold tracking-wider uppercase">
+                    {t['about.eyebrow']}
+                </span>
+                <h1 class="text-main mb-3 font-sans text-4xl font-extrabold tracking-tight md:text-6xl">
+                    {bio.title}
+                </h1>
+                <p class="text-primary mb-8 font-mono text-xs font-medium md:text-sm">
+                    {profileIdentity.role[lang]} · {profileIdentity.location[lang]}
+                </p>
+
+                <div class="text-muted max-w-3xl space-y-5 text-base leading-relaxed md:text-lg">
+                    <p>
+                        {paragraph1Segments.map((segment) =>
+                            segment.highlight ? (
+                                <strong class="text-main font-semibold">{segment.text}</strong>
+                            ) : (
+                                segment.text
+                            ),
+                        )}
+                    </p>
+                    <p>
+                        {paragraph2Segments.map((segment) =>
+                            segment.highlight ? (
+                                <strong class="text-main font-semibold">{segment.text}</strong>
+                            ) : (
+                                segment.text
+                            ),
+                        )}
+                    </p>
+                </div>
+            </div>
+
+            <div class="mx-auto w-56 shrink-0 sm:w-64 lg:w-72">
+                <div class="border-glass-border bg-surface/40 relative aspect-square overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-xl">
+                    <Picture
+                        src={profileImage}
+                        alt="Tommaso Scalici"
+                        formats={['avif', 'webp']}
+                        widths={[320, 480, 640]}
+                        sizes="(max-width: 1024px) 256px, 288px"
+                        loading="eager"
+                        fetchpriority="high"
+                        transition:name="profile-image"
+                        class="h-full w-full rounded-xl object-cover"
+                    />
+                </div>
+            </div>
+        </div>
+
+        {/* Career Snapshot (4 Milestones) */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <h2 class="text-muted mb-8 font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['about.careerTitle']}
+            </h2>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {careerSnapshot.map((milestone) => (
+                    <article
+                        class:list={[
+                            'bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl',
+                            milestone.accent === 'secondary'
+                                ? 'border-secondary/25'
+                                : 'border-surface',
+                        ]}
+                    >
+                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                            <span
+                                class:list={[
+                                    'rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium',
+                                    milestone.accent === 'secondary'
+                                        ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                                        : 'border-primary/30 bg-primary/10 text-primary',
+                                ]}
+                            >
+                                {milestone.period[lang]}
+                            </span>
+                            <span class="text-muted font-mono text-xs">
+                                {milestone.organization[lang]}
+                            </span>
+                        </div>
+                        <h3 class="text-main mb-2 font-sans text-lg font-bold">
+                            {milestone.role[lang]}
+                        </h3>
+                        <p class="text-muted text-sm leading-relaxed">{milestone.summary[lang]}</p>
+                    </article>
+                ))}
+            </div>
+        </div>
+
+        {/* Verified Active Microsoft Certifications (2025-2027) */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div>
+                    <h2 class="text-main mb-1 font-sans text-2xl font-bold tracking-tight">
+                        {t['about.certsTitle']}
+                    </h2>
+                    <p class="text-muted text-sm">{t['about.certsSubtitle']}</p>
+                </div>
+                <a
+                    href={profileIdentity.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-primary hover:underline focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['about.certsLinkedIn']}</span>
+                    <Icon name="lucide:arrow-up-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {activeCertifications.map((cert) => (
+                    <article class="border-primary/25 bg-surface/30 rounded-2xl border p-6 backdrop-blur-xl">
+                        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-muted font-mono text-xs font-medium">
+                                {cert.issuer}
+                            </span>
+                            <span class="border-primary/30 bg-primary/10 text-primary rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium">
+                                {t['about.certsActive']} · {cert.activeWindow}
+                            </span>
+                        </div>
+                        <h3 class="text-main mb-3 font-sans text-lg font-bold">{cert.title}</h3>
+                        <dl class="text-muted grid grid-cols-2 gap-3 font-mono text-xs">
+                            <div>
+                                <dt>{t['about.certsCredentialId']}</dt>
+                                <dd class="text-main mt-0.5 font-medium">{cert.credentialId}</dd>
+                            </div>
+                            <div>
+                                <dt>{t['about.certsExpires']}</dt>
+                                <dd class="text-main mt-0.5 font-medium">{cert.expiryDate}</dd>
+                            </div>
+                        </dl>
+                    </article>
+                ))}
+            </div>
+        </div>
+
+        {/* 3 Engineering & Composition Principles */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <h2 class="text-muted mb-8 font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['about.principlesTitle']}
+            </h2>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {engineeringPrinciples.map((principle) => (
+                    <article class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                        <span class="text-primary mb-3 block font-mono text-sm font-bold">
+                            {principle.number}.
+                        </span>
+                        <h3 class="text-main mb-2 font-sans text-base font-bold">
+                            {principle.title[lang]}
+                        </h3>
+                        <p class="text-muted text-sm leading-relaxed">
+                            {principle.description[lang]}
+                        </p>
+                    </article>
+                ))}
+            </div>
+        </div>
+
+        {/* Inline Direct Contact Box */}
+        <about-contact
+            data-label-copy={t['contact.copyEmail']}
+            data-label-copied={t['contact.copied']}
+            class="mt-16 block"
+        >
+            <div class="border-surface bg-surface/35 rounded-2xl border p-6 backdrop-blur-xl md:p-8">
+                <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+                    <div class="max-w-xl">
+                        <h2 class="text-main mb-2 font-sans text-2xl font-bold tracking-tight">
+                            {t['about.contactTitle']}
+                        </h2>
+                        <p class="text-muted text-sm leading-relaxed">
+                            {t['about.contactSubtitle']}
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            data-about-copy
+                            aria-label={t['aria.copyEmail']}
+                            class="border-surface bg-background text-main hover:border-primary/60 hover:text-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon name="lucide:copy" class="h-3.5 w-3.5" data-about-copy-icon />
+                            <Icon
+                                name="lucide:check"
+                                class="hidden h-3.5 w-3.5"
+                                data-about-copied-icon
+                            />
+                            <span data-about-copy-label>{t['contact.copyEmail']}</span>
+                        </button>
+
+                        <a
+                            data-about-mailto
+                            href="mailto:contact@tommasoscalici.dev"
+                            class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon name="lucide:mail" class="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{t['contact.sendEmail']}</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="border-surface mt-6 flex flex-wrap gap-3 border-t pt-6">
+                    {directChannels.map((channel) => (
+                        <a
+                            href={channel.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="border-surface bg-background/60 text-main hover:border-primary/50 hover:text-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon name={channel.icon} class="h-4 w-4" aria-hidden="true" />
+                            <span>{channel.label}</span>
+                        </a>
+                    ))}
+                </div>
+                <span class="sr-only" aria-live="polite" data-about-copy-status></span>
+            </div>
+        </about-contact>
+    </section>
+</Layout>
+
+<script>
+    import { trackEvent } from '../../lib/analytics';
+
+    class AboutContact extends HTMLElement {
+        #email = ['contact', 'tommasoscalici.dev'].join('@');
+        #resetTimer: ReturnType<typeof setTimeout> | null = null;
+        #copyBtn: HTMLButtonElement | null = null;
+
+        connectedCallback() {
+            const mailtoLink = this.querySelector<HTMLAnchorElement>('[data-about-mailto]');
+            if (mailtoLink) {
+                mailtoLink.href = `mailto:${this.#email}`;
+            }
+
+            this.#copyBtn = this.querySelector<HTMLButtonElement>('[data-about-copy]');
+            this.#copyBtn?.addEventListener('click', this.#handleCopy);
+        }
+
+        disconnectedCallback() {
+            this.#copyBtn?.removeEventListener('click', this.#handleCopy);
+            if (this.#resetTimer !== null) {
+                clearTimeout(this.#resetTimer);
+                this.#resetTimer = null;
+            }
+        }
+
+        #handleCopy = async () => {
+            const labelEl = this.querySelector<HTMLElement>('[data-about-copy-label]');
+            const copyIcon = this.querySelector<SVGElement>('[data-about-copy-icon]');
+            const copiedIcon = this.querySelector<SVGElement>('[data-about-copied-icon]');
+            const statusEl = this.querySelector<HTMLElement>('[data-about-copy-status]');
+
+            const copyText = this.getAttribute('data-label-copy') ?? 'Copy';
+            const copiedText = this.getAttribute('data-label-copied') ?? 'Copied';
+
+            try {
+                await navigator.clipboard.writeText(this.#email);
+                if (labelEl) labelEl.textContent = copiedText;
+                copyIcon?.classList.add('hidden');
+                copiedIcon?.classList.remove('hidden');
+                if (statusEl) statusEl.textContent = `${this.#email} ${copiedText}`;
+
+                trackEvent('select_content', {
+                    content_type: 'contact_email_copy',
+                    content_name: 'About Copy Email',
+                    item_id: 'about_email_copy',
+                });
+
+                if (this.#resetTimer !== null) {
+                    clearTimeout(this.#resetTimer);
+                }
+                this.#resetTimer = setTimeout(() => {
+                    if (labelEl) labelEl.textContent = copyText;
+                    copyIcon?.classList.remove('hidden');
+                    copiedIcon?.classList.add('hidden');
+                    if (statusEl) statusEl.textContent = '';
+                }, 2000);
+            } catch {
+                window.dispatchEvent(new Event('open-contact-dialog'));
+            }
+        };
+    }
+
+    if (!customElements.get('about-contact')) {
+        customElements.define('about-contact', AboutContact);
+    }
+</script>

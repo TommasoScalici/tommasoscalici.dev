@@ -1,0 +1,632 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+    lang: string;
+    t: Record<string, string>;
+    targetLangUrl: string;
+}
+
+const { lang, t, targetLangUrl } = Astro.props;
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const homeHref = prefix === '' ? '/' : `${prefix}/`;
+
+const musicReleases = (await getCollection('music')).sort((a, b) => {
+    const dateA = a.data.releaseDate ?? a.data.year;
+    const dateB = b.data.releaseDate ?? b.data.year;
+    return dateB.localeCompare(dateA);
+});
+
+interface PaletteEntry {
+    readonly id: string;
+    readonly title: string;
+    readonly subtitle?: string;
+    readonly keywords: string;
+    readonly icon: string;
+    readonly href?: string;
+    readonly external?: boolean;
+    readonly action?: string;
+    readonly modalId?: string;
+    readonly hiddenUntilMatch?: boolean;
+}
+
+const pageEntries: readonly PaletteEntry[] = [
+    {
+        id: 'page-home',
+        title: t['nav.home'],
+        subtitle: homeHref,
+        keywords: 'home index start portfolio',
+        icon: 'lucide:home',
+        href: homeHref,
+    },
+    {
+        id: 'page-projects',
+        title: t['nav.projects'],
+        subtitle: `${prefix}/projects/`,
+        keywords: 'projects apps software engineering net azure gcp flutter',
+        icon: 'lucide:layers',
+        href: `${prefix}/projects/`,
+    },
+    {
+        id: 'page-music',
+        title: t['nav.music'],
+        subtitle: `${prefix}/music/`,
+        keywords: 'music discography prog metal albums ep',
+        icon: 'lucide:disc-3',
+        href: `${prefix}/music/`,
+    },
+    {
+        id: 'page-about',
+        title: t['nav.about'],
+        subtitle: `${prefix}/about/`,
+        keywords: 'about bio career 8-bit 7-strings certifications microsoft',
+        icon: 'lucide:user',
+        href: `${prefix}/about/`,
+    },
+    {
+        id: 'page-uses',
+        title: t['nav.uses'],
+        subtitle: `${prefix}/uses/`,
+        keywords: 'uses stack gear hardware software antigravity gemini',
+        icon: 'lucide:cpu',
+        href: `${prefix}/uses/`,
+    },
+    {
+        id: 'page-privacy',
+        title: t['footer.privacy'],
+        subtitle: `${prefix}/privacy-policy/`,
+        keywords: 'privacy policy gdpr legal',
+        icon: 'lucide:shield-check',
+        href: `${prefix}/privacy-policy/`,
+    },
+];
+
+const productEntries: readonly PaletteEntry[] = [
+    {
+        id: 'product-taxcode',
+        title: 'Tax Code',
+        subtitle: t['command.product.taxcodeSub'],
+        keywords: 'tax code codice fiscale android wear os flutter gemini ocr',
+        icon: 'lucide:smartphone',
+        href: `${prefix}/apps/taxcode/`,
+    },
+    {
+        id: 'product-alnetto',
+        title: 'AlNetto',
+        subtitle: t['command.product.alnettoSub'],
+        keywords: 'alnetto budget expenses finance flutter riverpod drift sqlite',
+        icon: 'lucide:wallet',
+        href: `${prefix}/apps/alnetto/`,
+    },
+];
+
+const musicEntries: PaletteEntry[] = musicReleases.map((release) => ({
+    id: `music-${release.id}`,
+    title: release.data.title,
+    subtitle: `${release.data.type} · ${release.data.genre}`,
+    keywords: `${release.data.title} ${release.data.genre} ${release.data.type} album ep`,
+    icon: 'lucide:disc-3',
+    href: `${prefix}/music/`,
+    modalId: `dialog-${release.data.title.toLowerCase().replace(/[^a-z0-9]/g, '-')}`,
+}));
+
+musicEntries.push({
+    id: 'easter-404',
+    title: '404/16 — Segmentation Fault',
+    subtitle: 'Track 09 · Random Access Thoughts',
+    keywords: '404 segmentation fault random access thoughts easter egg',
+    icon: 'lucide:terminal',
+    href: `${prefix}/404/`,
+    hiddenUntilMatch: true,
+});
+
+const actionEntries: readonly PaletteEntry[] = [
+    {
+        id: 'action-copy-email',
+        title: t['command.action.copyEmail'],
+        subtitle: 'contact@tommasoscalici.dev',
+        keywords: 'copy email mail clipboard contact',
+        icon: 'lucide:copy',
+        action: 'copy-email',
+    },
+    {
+        id: 'action-contact',
+        title: t['command.action.contact'],
+        keywords: 'contact dialog message email',
+        icon: 'lucide:mail',
+        action: 'open-contact',
+    },
+    {
+        id: 'action-theme',
+        title: t['command.action.toggleTheme'],
+        keywords: 'theme dark light mode appearance',
+        icon: 'lucide:sun-moon',
+        action: 'toggle-theme',
+    },
+    {
+        id: 'action-lang',
+        title: t['command.action.switchLang'],
+        subtitle: targetLangUrl,
+        keywords: 'language english italiano switch translate',
+        icon: 'lucide:languages',
+        action: 'switch-lang',
+        href: targetLangUrl,
+    },
+    {
+        id: 'action-cookies',
+        title: t['command.action.cookies'],
+        keywords: 'cookies consent privacy preferences',
+        icon: 'lucide:cookie',
+        action: 'open-cookies',
+    },
+    {
+        id: 'action-github',
+        title: 'GitHub',
+        subtitle: 'github.com/TommasoScalici',
+        keywords: 'github code repositories open source',
+        icon: 'simple-icons:github',
+        href: 'https://github.com/TommasoScalici',
+        external: true,
+    },
+    {
+        id: 'action-linkedin',
+        title: 'LinkedIn',
+        subtitle: 'linkedin.com/in/tommasoscalici',
+        keywords: 'linkedin profile career experience',
+        icon: 'simple-icons:linkedin',
+        href: 'https://www.linkedin.com/in/tommasoscalici',
+        external: true,
+    },
+    {
+        id: 'action-spotify',
+        title: 'Spotify Artist',
+        subtitle: 'Tommaso Scalici',
+        keywords: 'spotify artist stream music',
+        icon: 'simple-icons:spotify',
+        href: 'https://open.spotify.com/artist/6KswMpmmtp3tUbWF3TjBgD',
+        external: true,
+    },
+];
+
+const groups = [
+    { id: 'pages', label: t['command.group.pages'], items: pageEntries },
+    { id: 'products', label: t['command.group.products'], items: productEntries },
+    { id: 'music', label: t['command.group.music'], items: musicEntries },
+    { id: 'actions', label: t['command.group.actions'], items: actionEntries },
+] as const;
+---
+
+<command-palette data-copied-msg={t['command.action.emailCopied']}>
+    <dialog
+        id="command-palette-dialog"
+        aria-label={t['aria.openCommandPalette']}
+        class="border-glass-border bg-background text-main open:zoom-in-95 fixed inset-x-0 top-[10vh] mx-auto mb-auto w-[92%] max-w-xl rounded-2xl border p-0 shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+    >
+        <div class="border-surface flex items-center gap-3 border-b px-4 py-3">
+            <Icon
+                name="lucide:search"
+                class="text-primary h-4.5 w-4.5 shrink-0"
+                aria-hidden="true"
+            />
+            <input
+                id="command-palette-input"
+                name="command-search"
+                type="search"
+                data-command-input
+                role="combobox"
+                aria-expanded="true"
+                aria-controls="command-palette-list"
+                aria-autocomplete="list"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder={t['command.placeholder']}
+                class="text-main placeholder:text-muted w-full bg-transparent text-sm focus:outline-none"
+            />
+            <form method="dialog">
+                <button
+                    type="submit"
+                    aria-label={t['aria.close']}
+                    class="border-glass-border bg-surface/60 text-muted hover:text-main focus-visible:ring-primary flex min-h-8 items-center rounded-lg border px-2 font-mono text-[11px] transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    Esc
+                </button>
+            </form>
+        </div>
+
+        <div id="command-palette-list" role="listbox" class="max-h-[55vh] overflow-y-auto p-2.5">
+            {groups.map((group) => (
+                <div data-command-group={group.id} class="mb-3 last:mb-0">
+                    <div class="text-muted px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider uppercase">
+                        {group.label}
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        {group.items.map((item) => {
+                            const isLink = Boolean(item.href) && !item.action && !item.modalId;
+
+                            return isLink ? (
+                                <a
+                                    id={`cmd-opt-${item.id}`}
+                                    role="option"
+                                    aria-selected="false"
+                                    href={item.href}
+                                    target={item.external ? '_blank' : undefined}
+                                    rel={item.external ? 'noopener noreferrer' : undefined}
+                                    data-command-item
+                                    data-command-id={item.id}
+                                    data-command-title={item.title}
+                                    data-command-subtitle={item.subtitle ?? ''}
+                                    data-command-keywords={item.keywords}
+                                    data-hidden-until-match={
+                                        item.hiddenUntilMatch ? 'true' : undefined
+                                    }
+                                    class:list={[
+                                        'flex min-h-11 items-center justify-between gap-3 rounded-xl border border-transparent px-3 py-2 text-left text-sm transition-colors',
+                                        item.hiddenUntilMatch && 'hidden',
+                                    ]}
+                                >
+                                    <span class="flex min-w-0 items-center gap-3">
+                                        <Icon
+                                            name={item.icon}
+                                            class="text-muted h-4 w-4 shrink-0"
+                                            aria-hidden="true"
+                                        />
+                                        <span class="min-w-0">
+                                            <span class="text-main block truncate font-medium">
+                                                {item.title}
+                                            </span>
+                                            {item.subtitle && (
+                                                <span class="text-muted block truncate font-mono text-xs">
+                                                    {item.subtitle}
+                                                </span>
+                                            )}
+                                        </span>
+                                    </span>
+                                    <Icon
+                                        name={
+                                            item.external
+                                                ? 'lucide:external-link'
+                                                : 'lucide:corner-down-left'
+                                        }
+                                        class="text-muted h-3.5 w-3.5 shrink-0"
+                                        aria-hidden="true"
+                                    />
+                                </a>
+                            ) : (
+                                <button
+                                    id={`cmd-opt-${item.id}`}
+                                    type="button"
+                                    role="option"
+                                    aria-selected="false"
+                                    data-command-item
+                                    data-command-id={item.id}
+                                    data-command-title={item.title}
+                                    data-command-subtitle={item.subtitle ?? ''}
+                                    data-command-keywords={item.keywords}
+                                    data-command-action={item.action}
+                                    data-command-href={item.href}
+                                    data-command-modal={item.modalId}
+                                    data-hidden-until-match={
+                                        item.hiddenUntilMatch ? 'true' : undefined
+                                    }
+                                    class:list={[
+                                        'flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border border-transparent px-3 py-2 text-left text-sm transition-colors',
+                                        item.hiddenUntilMatch && 'hidden',
+                                    ]}
+                                >
+                                    <span class="flex min-w-0 items-center gap-3">
+                                        <Icon
+                                            name={item.icon}
+                                            class="text-muted h-4 w-4 shrink-0"
+                                            aria-hidden="true"
+                                        />
+                                        <span class="min-w-0">
+                                            <span class="text-main block truncate font-medium">
+                                                {item.title}
+                                            </span>
+                                            {item.subtitle && (
+                                                <span class="text-muted block truncate font-mono text-xs">
+                                                    {item.subtitle}
+                                                </span>
+                                            )}
+                                        </span>
+                                    </span>
+                                    <Icon
+                                        name="lucide:corner-down-left"
+                                        class="text-muted h-3.5 w-3.5 shrink-0"
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+            ))}
+
+            <p data-command-empty class="text-muted hidden py-8 text-center text-sm">
+                {t['command.empty']}
+            </p>
+        </div>
+
+        <div class="border-surface text-muted flex items-center justify-between border-t px-4 py-2.5 font-mono text-[11px]">
+            <div class="flex items-center gap-4">
+                <span>↑↓ {t['command.hint.navigate']}</span>
+                <span>↵ {t['command.hint.select']}</span>
+                <span>Esc {t['command.hint.close']}</span>
+            </div>
+            <span class="sr-only" aria-live="polite" data-command-status></span>
+        </div>
+    </dialog>
+</command-palette>
+
+<script>
+    import { trackEvent } from '../../lib/analytics';
+    import {
+        getNextActiveIndex,
+        matchesCommandQuery,
+        type SearchableCommand,
+    } from '../../lib/command-palette';
+    import { toggleTheme } from '../../lib/theme';
+
+    class CommandPalette extends HTMLElement {
+        #dialog: HTMLDialogElement | null = null;
+        #input: HTMLInputElement | null = null;
+        #emptyEl: HTMLElement | null = null;
+        #statusEl: HTMLElement | null = null;
+        #items: HTMLElement[] = [];
+        #groups: HTMLElement[] = [];
+        #visibleItems: HTMLElement[] = [];
+        #activeIndex = -1;
+        #email = ['contact', 'tommasoscalici.dev'].join('@');
+
+        connectedCallback() {
+            this.#dialog = this.querySelector<HTMLDialogElement>('#command-palette-dialog');
+            this.#input = this.querySelector<HTMLInputElement>('[data-command-input]');
+            this.#emptyEl = this.querySelector<HTMLElement>('[data-command-empty]');
+            this.#statusEl = this.querySelector<HTMLElement>('[data-command-status]');
+            this.#items = Array.from(this.querySelectorAll<HTMLElement>('[data-command-item]'));
+            this.#groups = Array.from(this.querySelectorAll<HTMLElement>('[data-command-group]'));
+
+            document.addEventListener('keydown', this.#handleGlobalKeyDown);
+            window.addEventListener('open-command-palette', this.#handleOpenEvent);
+            this.#dialog?.addEventListener('click', this.#handleBackdropClick);
+            this.#input?.addEventListener('input', this.#handleInput);
+            this.#input?.addEventListener('keydown', this.#handleInputKeyDown);
+
+            for (const [index, item] of this.#items.entries()) {
+                item.addEventListener('mouseenter', () => {
+                    const visibleIdx = this.#visibleItems.indexOf(item);
+                    if (visibleIdx >= 0) {
+                        this.#setActiveIndex(visibleIdx);
+                    }
+                });
+                item.addEventListener('click', (e) => {
+                    this.#executeItem(item, e);
+                });
+                if (index === 0) {
+                    this.#activeIndex = 0;
+                }
+            }
+
+            this.#applyFilter('');
+        }
+
+        disconnectedCallback() {
+            document.removeEventListener('keydown', this.#handleGlobalKeyDown);
+            window.removeEventListener('open-command-palette', this.#handleOpenEvent);
+            this.#dialog?.removeEventListener('click', this.#handleBackdropClick);
+            this.#input?.removeEventListener('input', this.#handleInput);
+            this.#input?.removeEventListener('keydown', this.#handleInputKeyDown);
+        }
+
+        #handleGlobalKeyDown = (e: KeyboardEvent) => {
+            if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'k') {
+                return;
+            }
+
+            const target = e.target;
+            const isEditable =
+                target instanceof HTMLElement &&
+                (target.tagName === 'INPUT' ||
+                    target.tagName === 'TEXTAREA' ||
+                    target.isContentEditable);
+
+            if (isEditable && !this.#dialog?.open) {
+                return;
+            }
+
+            e.preventDefault();
+            if (this.#dialog?.open) {
+                this.#dialog.close();
+            } else {
+                this.#open();
+            }
+        };
+
+        #handleOpenEvent = () => {
+            this.#open();
+        };
+
+        #open() {
+            if (!this.#dialog || this.#dialog.open) return;
+            if (this.#input) {
+                this.#input.value = '';
+            }
+            this.#applyFilter('');
+            this.#dialog.showModal();
+            this.#input?.focus();
+
+            trackEvent('select_content', {
+                content_type: 'command_palette',
+                content_name: 'Open Command Palette',
+                item_id: 'command_palette',
+            });
+        }
+
+        #handleBackdropClick = (e: MouseEvent) => {
+            if (!this.#dialog) return;
+            const rect = this.#dialog.getBoundingClientRect();
+            const isInDialog =
+                rect.top <= e.clientY &&
+                e.clientY <= rect.top + rect.height &&
+                rect.left <= e.clientX &&
+                e.clientX <= rect.left + rect.width;
+            if (!isInDialog) {
+                this.#dialog.close();
+            }
+        };
+
+        #handleInput = () => {
+            this.#applyFilter(this.#input?.value ?? '');
+        };
+
+        #handleInputKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                this.#setActiveIndex(
+                    getNextActiveIndex(this.#activeIndex, 1, this.#visibleItems.length),
+                );
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                this.#setActiveIndex(
+                    getNextActiveIndex(this.#activeIndex, -1, this.#visibleItems.length),
+                );
+            } else if (e.key === 'Enter') {
+                const activeItem = this.#visibleItems[this.#activeIndex];
+                if (activeItem) {
+                    e.preventDefault();
+                    activeItem.click();
+                }
+            }
+        };
+
+        #applyFilter(query: string) {
+            this.#visibleItems = [];
+
+            for (const item of this.#items) {
+                const searchable: SearchableCommand = {
+                    id: item.getAttribute('data-command-id') ?? '',
+                    title: item.getAttribute('data-command-title') ?? '',
+                    subtitle: item.getAttribute('data-command-subtitle') ?? undefined,
+                    keywords: (item.getAttribute('data-command-keywords') ?? '').split(/\s+/),
+                    hiddenUntilMatch: item.getAttribute('data-hidden-until-match') === 'true',
+                };
+
+                const visible = matchesCommandQuery(searchable, query);
+                item.classList.toggle('hidden', !visible);
+                if (visible) {
+                    this.#visibleItems.push(item);
+                }
+            }
+
+            for (const group of this.#groups) {
+                const hasVisibleItem =
+                    group.querySelector('[data-command-item]:not(.hidden)') !== null;
+                group.classList.toggle('hidden', !hasVisibleItem);
+            }
+
+            this.#emptyEl?.classList.toggle('hidden', this.#visibleItems.length > 0);
+            this.#setActiveIndex(this.#visibleItems.length > 0 ? 0 : -1);
+        }
+
+        #setActiveIndex(nextIndex: number) {
+            this.#activeIndex = nextIndex;
+
+            for (const [idx, item] of this.#visibleItems.entries()) {
+                const isActive = idx === nextIndex;
+                item.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                item.classList.toggle('bg-primary/15', isActive);
+                item.classList.toggle('border-primary/30', isActive);
+                item.classList.toggle('border-transparent', !isActive);
+
+                if (isActive) {
+                    this.#input?.setAttribute('aria-activedescendant', item.id);
+                    item.scrollIntoView({ block: 'nearest' });
+                }
+            }
+
+            if (nextIndex < 0) {
+                this.#input?.removeAttribute('aria-activedescendant');
+            }
+        }
+
+        #executeItem(item: HTMLElement, e: MouseEvent) {
+            const action = item.getAttribute('data-command-action');
+            const modalId = item.getAttribute('data-command-modal');
+            const href = item.getAttribute('data-command-href');
+
+            if (modalId) {
+                const modal = document.getElementById(modalId);
+                if (modal instanceof HTMLDialogElement) {
+                    e.preventDefault();
+                    this.#dialog?.close();
+                    modal.showModal();
+                    return;
+                }
+                if (href) {
+                    this.#dialog?.close();
+                    window.location.href = href;
+                    return;
+                }
+            }
+
+            if (action === 'copy-email') {
+                e.preventDefault();
+                void this.#copyEmail();
+                return;
+            }
+
+            if (action === 'open-contact') {
+                e.preventDefault();
+                this.#dialog?.close();
+                window.dispatchEvent(new Event('open-contact-dialog'));
+                return;
+            }
+
+            if (action === 'toggle-theme') {
+                e.preventDefault();
+                toggleTheme();
+                this.#dialog?.close();
+                return;
+            }
+
+            if (action === 'open-cookies') {
+                e.preventDefault();
+                this.#dialog?.close();
+                window.dispatchEvent(new Event('show-cookie-banner'));
+                return;
+            }
+
+            if (action === 'switch-lang' && href) {
+                e.preventDefault();
+                const isItalian = href.startsWith('/it');
+                localStorage.setItem('lang', isItalian ? 'it' : 'en');
+                this.#dialog?.close();
+                window.location.href = href;
+                return;
+            }
+
+            // Standard anchor navigation: close dialog and let browser/ClientRouter handle it
+            this.#dialog?.close();
+        }
+
+        async #copyEmail() {
+            try {
+                await navigator.clipboard.writeText(this.#email);
+                const msg = this.getAttribute('data-copied-msg') ?? 'Copied';
+                if (this.#statusEl) {
+                    this.#statusEl.textContent = `${this.#email} — ${msg}`;
+                }
+            } catch {
+                // Clipboard unavailable; fallback to opening contact dialog
+                window.dispatchEvent(new Event('open-contact-dialog'));
+            } finally {
+                this.#dialog?.close();
+            }
+        }
+    }
+
+    if (!customElements.get('command-palette')) {
+        customElements.define('command-palette', CommandPalette);
+    }
+</script>

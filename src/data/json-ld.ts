@@ -2,6 +2,7 @@ import innerThoughts from '../content/music/inner-thoughts.json';
 import randomAccessThoughts from '../content/music/random-access-thoughts.json';
 import sinestesie from '../content/music/sinestesie.json';
 import theMilkyWayTrajectory from '../content/music/the-milky-way-trajectory.json';
+import { activeCertifications, profileIdentity } from './profile';
 
 interface TrackItem {
     name: string;
@@ -22,6 +23,11 @@ interface MusicJsonRelease {
     tracks?: TrackItem[];
 }
 
+export interface PageSchemaMeta {
+    readonly title?: string;
+    readonly description?: string;
+}
+
 const rawReleases: { slug: string; data: MusicJsonRelease }[] = [
     { slug: 'the-milky-way-trajectory', data: theMilkyWayTrajectory as MusicJsonRelease },
     { slug: 'sinestesie', data: sinestesie as MusicJsonRelease },
@@ -29,33 +35,37 @@ const rawReleases: { slug: string; data: MusicJsonRelease }[] = [
     { slug: 'inner-thoughts', data: innerThoughts as MusicJsonRelease },
 ];
 
-const getIdentitySchema = (url: URL, image: string, worksForName = 'BC Soft S.r.l.') => ({
-    '@type': 'Person',
+const getWebsiteSchema = (origin: string) => ({
+    '@type': 'WebSite' as const,
+    '@id': `${origin}/#website`,
+    url: origin,
+    name: profileIdentity.name,
+    inLanguage: ['en', 'it'],
+    author: { '@id': `${origin}/#person` },
+});
+
+const getIdentitySchema = (url: URL, image: string) => ({
+    '@type': 'Person' as const,
     '@id': `${url.origin}/#person`,
-    name: 'Tommaso Scalici',
+    name: profileIdentity.name,
     url: url.origin,
     image,
-    jobTitle: ['Senior Software Engineer', 'Progressive Metal Composer'],
+    jobTitle: [...profileIdentity.jobTitles],
     mainEntityOfPage: {
-        '@type': 'WebPage',
+        '@type': 'WebPage' as const,
         '@id': url.toString(),
     },
-    knowsAbout: [
-        'Software Architecture',
-        '.NET',
-        'C#',
-        'Azure',
-        'Flutter',
-        'Dart',
-        'Cloud AI',
-        'TypeScript',
-        'React',
-        'Astro Framework',
-        'Tailwind CSS',
-        'Progressive Metal',
-        'Music Production',
-    ],
-    worksFor: { '@type': 'Organization', name: worksForName },
+    knowsAbout: [...profileIdentity.knowsAbout],
+    worksFor: { '@type': 'Organization' as const, name: profileIdentity.worksFor },
+    hasCredential: activeCertifications.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential' as const,
+        name: cert.title,
+        credentialCategory: 'certification',
+        recognizedBy: { '@type': 'Organization' as const, name: cert.issuer },
+        identifier: cert.credentialId,
+        dateCreated: cert.earnedDate,
+        validUntil: cert.expiryDate,
+    })),
     sameAs: [
         // Tech & Dev
         'https://github.com/TommasoScalici',
@@ -83,6 +93,147 @@ const getIdentitySchema = (url: URL, image: string, worksForName = 'BC Soft S.r.
         'https://steamcommunity.com/id/tommasoscalici/',
     ],
 });
+
+const makeBreadcrumbs = (items: { name: string; item: string }[]) => ({
+    '@type': 'BreadcrumbList' as const,
+    itemListElement: items.map((entry, index) => ({
+        '@type': 'ListItem' as const,
+        position: index + 1,
+        name: entry.name,
+        item: entry.item,
+    })),
+});
+
+const getRouteNodes = (url: URL, pageMeta?: PageSchemaMeta): Record<string, unknown>[] => {
+    const isItalian = url.pathname === '/it' || url.pathname.startsWith('/it/');
+    const prefix = isItalian ? '/it' : '';
+    const homeUrl = `${url.origin}${prefix}/`;
+    const withoutIt = url.pathname.replace(/^\/it(?=\/|$)/, '');
+    const segments = withoutIt
+        .replace(/^\/+|\/+$/g, '')
+        .split('/')
+        .filter(Boolean);
+
+    if (segments.length === 0) {
+        return [];
+    }
+
+    const pageId = url.toString();
+    const websiteRef = { '@id': `${url.origin}/#website` };
+    const personRef = { '@id': `${url.origin}/#person` };
+    const pageName = pageMeta?.title;
+    const pageDescription = pageMeta?.description;
+    const first = segments[0];
+
+    if (first === 'projects') {
+        return [
+            {
+                '@type': 'CollectionPage' as const,
+                '@id': pageId,
+                url: pageId,
+                ...(pageName ? { name: pageName } : {}),
+                ...(pageDescription ? { description: pageDescription } : {}),
+                isPartOf: websiteRef,
+                about: personRef,
+                mainEntity: {
+                    '@type': 'ItemList' as const,
+                    itemListElement: [
+                        { '@id': `${url.origin}/apps/taxcode/#app` },
+                        { '@id': `${url.origin}/apps/alnetto/#app` },
+                    ],
+                },
+            },
+            makeBreadcrumbs([
+                { name: 'Home', item: homeUrl },
+                {
+                    name: isItalian ? 'Progetti' : 'Projects',
+                    item: `${url.origin}${prefix}/projects/`,
+                },
+            ]),
+        ];
+    }
+
+    if (first === 'music') {
+        return [
+            {
+                '@type': 'CollectionPage' as const,
+                '@id': pageId,
+                url: pageId,
+                ...(pageName ? { name: pageName } : {}),
+                ...(pageDescription ? { description: pageDescription } : {}),
+                isPartOf: websiteRef,
+                about: personRef,
+            },
+            makeBreadcrumbs([
+                { name: 'Home', item: homeUrl },
+                { name: isItalian ? 'Musica' : 'Music', item: `${url.origin}${prefix}/music/` },
+            ]),
+        ];
+    }
+
+    if (first === 'about') {
+        return [
+            {
+                '@type': 'ProfilePage' as const,
+                '@id': pageId,
+                url: pageId,
+                ...(pageName ? { name: pageName } : {}),
+                ...(pageDescription ? { description: pageDescription } : {}),
+                isPartOf: websiteRef,
+                mainEntity: personRef,
+            },
+            makeBreadcrumbs([
+                { name: 'Home', item: homeUrl },
+                { name: isItalian ? 'Chi Sono' : 'About', item: `${url.origin}${prefix}/about/` },
+            ]),
+        ];
+    }
+
+    if (first === 'uses') {
+        return [
+            {
+                '@type': 'WebPage' as const,
+                '@id': pageId,
+                url: pageId,
+                ...(pageName ? { name: pageName } : {}),
+                ...(pageDescription ? { description: pageDescription } : {}),
+                isPartOf: websiteRef,
+                about: personRef,
+            },
+            makeBreadcrumbs([
+                { name: 'Home', item: homeUrl },
+                {
+                    name: isItalian ? 'Strumentazione' : 'Uses',
+                    item: `${url.origin}${prefix}/uses/`,
+                },
+            ]),
+        ];
+    }
+
+    if (first === 'apps' && segments[1]) {
+        const appSlug = segments[1];
+        const appName =
+            appSlug === 'taxcode'
+                ? 'Tax Code by Tommaso Scalici'
+                : appSlug === 'alnetto'
+                  ? 'AlNetto'
+                  : appSlug;
+        const appUrl = `${url.origin}${prefix}/apps/${appSlug}/`;
+        const crumbs = [
+            { name: 'Home', item: homeUrl },
+            { name: isItalian ? 'Progetti' : 'Projects', item: `${url.origin}${prefix}/projects/` },
+            { name: appName, item: appUrl },
+        ];
+
+        if (segments[2] && pageName) {
+            crumbs.push({ name: pageName, item: pageId });
+        }
+
+        return [makeBreadcrumbs(crumbs)];
+    }
+
+    return [];
+};
 
 const getSoftwareApplicationsSchema = (origin: string) => [
     {
@@ -151,10 +302,13 @@ export const getCombinedSchema = (
     url: URL,
     image: string,
     albumImages?: Record<string, string>,
+    pageMeta?: PageSchemaMeta,
 ) => ({
     '@context': 'https://schema.org',
     '@graph': [
+        getWebsiteSchema(url.origin),
         getIdentitySchema(url, image),
+        ...getRouteNodes(url, pageMeta),
         ...getSoftwareApplicationsSchema(url.origin),
         ...getMusicReleasesSchema(url.origin, albumImages),
     ],

@@ -1,15 +1,13 @@
 ---
 import { getEntry } from 'astro:content';
 
+import type { Locale } from '../../data/profile';
 import Layout from '../../layouts/Layout.astro';
-import { splitHighlightedText } from '../../lib/text-highlight';
+import BentoHubSection from '../sections/BentoHubSection.astro';
 import HeroSection from '../sections/HeroSection.astro';
-import MusicSection from '../sections/MusicSection.astro';
-import PlaylistsSection from '../sections/PlaylistsSection.astro';
-import ProjectsSection from '../sections/ProjectsSection.astro';
 
 interface Props {
-    lang: 'en' | 'it';
+    lang: Locale;
 }
 
 const { lang } = Astro.props;
@@ -20,59 +18,10 @@ if (!bioEntry) {
 }
 
 const bio = bioEntry.data;
-const paragraph1Segments = splitHighlightedText(bio.paragraph1, ['RPG Maker XP', 'Nobuo Uematsu']);
-const paragraph2Segments = splitHighlightedText(bio.paragraph2, ['.NET', 'Dream Theater']);
-
-const pageTitle =
-    lang === 'it'
-        ? 'Tommaso Scalici | Software Engineer & Musicista'
-        : 'Tommaso Scalici | Software Engineer & Musician';
+const pageTitle = 'Tommaso Scalici | Software Engineer, Architect & Music Producer';
 ---
 
 <Layout title={pageTitle} description={bio.description} lang={lang}>
     <HeroSection lang={lang} />
-    <ProjectsSection lang={lang} />
-
-    <!-- Narrative Bio Section -->
-    <section
-        id="about"
-        class="border-surface bg-surface/25 relative scroll-mt-20 overflow-hidden border-y"
-    >
-        <div class="mx-auto max-w-7xl px-6 py-24 md:py-28">
-            <div class="grid items-start gap-10 md:grid-cols-[2fr_3fr] md:gap-16">
-                {/* Left Column: Section Heading */}
-                <div class="border-primary border-l-2 pl-6">
-                    <h2 class="text-main font-sans text-3xl leading-tight font-bold tracking-tight md:text-5xl">
-                        <span class="text-primary mr-2 font-mono text-2xl md:text-3xl">02.</span>
-                        {bio.title}
-                    </h2>
-                </div>
-
-                {/* Right Column: Safe Tokenized Narrative */}
-                <div class="text-muted space-y-6 font-sans text-base leading-relaxed md:text-lg">
-                    <p>
-                        {paragraph1Segments.map((segment) =>
-                            segment.highlight ? (
-                                <strong class="text-main font-semibold">{segment.text}</strong>
-                            ) : (
-                                segment.text
-                            ),
-                        )}
-                    </p>
-                    <p>
-                        {paragraph2Segments.map((segment) =>
-                            segment.highlight ? (
-                                <strong class="text-main font-semibold">{segment.text}</strong>
-                            ) : (
-                                segment.text
-                            ),
-                        )}
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <MusicSection lang={lang} />
-    <PlaylistsSection lang={lang} />
+    <BentoHubSection lang={lang} />
 </Layout>

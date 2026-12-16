@@ -65,13 +65,13 @@ Il calcolo del Codice Fiscale a partire dai dati anagrafici (nome, cognome, data
 - I dati immessi per il calcolo rimangono nella memoria volatile del dispositivo.
 - Nessun dato personale inserito per il calcolo viene inviato a server esterni.
 
-### B. Scansione Documenti Intelligente (Gemini Enterprise Agent Platform)
+### B. Scansione Documenti Intelligente (Google Cloud AI / Gemini API)
 
 L'App include una funzionalità di scansione ottica con fotocamera per agevolare l'acquisizione di Tessera Sanitaria e Carta d'Identità.
 
 - Trattandosi di una funzionalità avanzata che interagisce con le API di backend, l'utilizzo dello scanner richiede l'autenticazione tramite Account Google.
-- Quando si utilizza lo scanner, l'immagine acquisita viene trasmessa tramite connessione cifrata TLS direttamente a Google Cloud Functions basate su **Gemini Enterprise Agent Platform (GEAP)** al solo scopo di eseguire il riconoscimento ottico dei caratteri (OCR) ed estrarre i campi del form.
-- Le immagini vengono elaborate in modo effimero nella memoria di calcolo e **distrutte immediatamente al termine dell'estrazione**. Le immagini **non vengono mai salvate su disco** e **non vengono utilizzate per addestrare modelli IA**.
+- Quando si utilizza lo scanner, l'immagine acquisita viene trasmessa tramite connessione cifrata TLS direttamente a Google Cloud Functions basate su **Google Cloud AI (Gemini API)** al solo scopo di eseguire il riconoscimento ottico dei caratteri (OCR) ed estrarre i campi del form.
+- Le immagini vengono elaborate in modo effimero nella memoria di calcolo e **distrutte immediatamente al termine dell'estrazione**. Le immagini **non vengono mai salvate su disco** e **non vengono utilizzate per addestrare modelli AI**.
 
 ### C. Archiviazione Locale e Modalità Ospite (Hive CE - Pure Guest Mode)
 

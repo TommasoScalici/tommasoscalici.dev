@@ -39,7 +39,7 @@ export const TAX_CODE_STRINGS = {
         },
         description: {
             en: 'Official home page for Tax Code by Tommaso Scalici: offline Italian Tax Code calculator, AI document scanner, and cross-device sync for Android and Wear OS.',
-            it: 'Home page ufficiale di Tax Code by Tommaso Scalici: calcolo offline del Codice Fiscale, scansione documenti con IA e sincronizzazione cross-device per Android e Wear OS.',
+            it: 'Home page ufficiale di Tax Code by Tommaso Scalici: calcolo offline del Codice Fiscale, scansione documenti con AI e sincronizzazione cross-device per Android e Wear OS.',
         },
     },
     hero: {
@@ -52,8 +52,8 @@ export const TAX_CODE_STRINGS = {
         appNamePrefix: 'Tax Code',
         appNameSuffix: 'by Tommaso Scalici',
         subtitle: {
-            en: 'A fast, private, and modern cross-platform application to calculate, verify, scan, and manage Italian Tax Codes (Codice Fiscale) with offline calculation, smart AI document recognition, and real-time cross-device cloud synchronization.',
-            it: "Un'applicazione multipiattaforma veloce, sicura e moderna per calcolare, verificare, scansionare e gestire i Codici Fiscali italiani con calcolo offline, riconoscimento ottico dei documenti basato su IA e sincronizzazione cloud in tempo reale.",
+            en: 'A fast, privacy-first Android and Wear OS application to calculate, verify, scan, and manage Italian Tax Codes (Codice Fiscale) with offline calculation, Gemini AI document scanning, and optional cross-device cloud sync.',
+            it: 'Un’app Android e Wear OS veloce e privacy-first per calcolare, verificare, scansionare e gestire i Codici Fiscali italiani con calcolo offline, scansione documenti con Gemini AI e sincronizzazione cloud facoltativa.',
         },
         ctaPlayStore: {
             en: 'Get on Google Play',
@@ -70,12 +70,12 @@ export const TAX_CODE_STRINGS = {
     },
     features: {
         sectionTitle: {
-            en: 'Comprehensive Feature Set',
+            en: 'Core Features',
             it: 'Caratteristiche Principali',
         },
         sectionSubtitle: {
             en: 'Engineered for precision, speed, user privacy, and wearable integration.',
-            it: 'Progettata per garantire accuratezza, rapidità, rispetto della privacy ed integrazione completa con smartwatch.',
+            it: 'Progettata per garantire accuratezza, rapidità, rispetto della privacy e integrazione completa con smartwatch.',
         },
         items: [
             {
@@ -107,8 +107,8 @@ export const TAX_CODE_STRINGS = {
                     it: 'Scansione Smart Documenti (Gemini AI)',
                 },
                 description: {
-                    en: 'Extracts tax code details from physical Health Cards (Tessera Sanitaria) and ID cards using the Gemini Enterprise Agent Platform with ephemeral processing and zero server retention.',
-                    it: 'Estrae istantaneamente i dati anagrafici da Tessera Sanitaria e Carta d’Identità tramite Gemini Enterprise Agent Platform con elaborazione effimera e zero salvataggio su server.',
+                    en: 'Extracts tax code details from physical Health Cards (Tessera Sanitaria) and ID cards using the Gemini API on Google Cloud with ephemeral processing and zero server retention.',
+                    it: 'Estrae istantaneamente i dati anagrafici da Tessera Sanitaria e Carta d’Identità tramite Gemini API su Google Cloud con elaborazione effimera e zero salvataggio su server.',
                 },
             },
             {
@@ -130,7 +130,7 @@ export const TAX_CODE_STRINGS = {
                 },
                 description: {
                     en: 'Use 100% anonymously in offline Guest Mode with Hive CE local storage, or sign in with Google to synchronize your cards seamlessly across your phone and smartwatch via Cloud Firestore.',
-                    it: 'Utilizzabile in modo 100% anonimo in Modalità Ospite con storage locale cifrato Hive CE, oppure con Google Sign-In per sincronizzare le tessere tra smartphone e smartwatch tramite Cloud Firestore.',
+                    it: 'Utilizzabile in modo 100% anonimo in Modalità Ospite con storage locale Hive CE, oppure con Google Sign-In per sincronizzare le tessere tra smartphone e smartwatch tramite Cloud Firestore.',
                 },
             },
             {
@@ -173,15 +173,15 @@ export const TAX_CODE_STRINGS = {
         },
         p2Part2: {
             en: ') through Firebase Authentication. This is used strictly to authenticate your session and securely synchronize your saved tax code records across your Android and Wear OS devices via Cloud Firestore.',
-            it: ' tramite Firebase Authentication. Tali informazioni servono unicamente ad autenticare la sessione e sincronizzare in sicurezza le tue tessere su Google Cloud Firestore tra smartphone Android e smartwatch Wear OS.',
+            it: ') tramite Firebase Authentication. Tali informazioni servono unicamente ad autenticare la sessione e sincronizzare in sicurezza le tue tessere su Google Cloud Firestore tra smartphone Android e smartwatch Wear OS.',
         },
         p3Label: {
             en: 'Zero Commercialization & Limited Use:',
             it: 'Nessuna Commercializzazione e Utilizzo Limitato:',
         },
         p3Part1: {
-            en: 'Google user data is never sold, never rented, never shared with third parties or data brokers, and never used for advertising, marketing profiling, or AI model training. Our practices strictly adhere to the ',
-            it: 'I dati utente Google non vengono mai venduti, affittati né condivisi con broker di dati o terze parti, e non vengono utilizzati per pubblicità mirata o addestramento di intelligenze artificiali. Le nostre procedure sono pienamente conformi alla ',
+            en: 'Google user data is never sold, never rented, never shared with third parties or data brokers, and never used for advertising, marketing profiling, or AI model training. Data handling strictly adheres to the ',
+            it: 'I dati utente Google non vengono mai venduti, affittati né condivisi con broker di dati o terze parti, e non vengono utilizzati per pubblicità mirata o addestramento di modelli AI. Il trattamento dei dati è pienamente conforme alla ',
         },
         policyLinkText: 'Google API Services User Data Policy',
     },

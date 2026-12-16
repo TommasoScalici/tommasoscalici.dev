@@ -4,17 +4,23 @@ import { getCombinedSchema } from './json-ld';
 
 describe('json-ld', () => {
     describe('getCombinedSchema', () => {
-        const url = new URL('https://tommasoscalici.dev/about');
+        const url = new URL('https://tommasoscalici.dev/about/');
         const image = 'https://tommasoscalici.dev/profile.webp';
 
-        it('should return a schema context and graph', () => {
+        it('should return a schema context, graph, and WebSite node', () => {
             const schema = getCombinedSchema(url, image);
 
             expect(schema['@context']).toBe('https://schema.org');
             expect(Array.isArray(schema['@graph'])).toBe(true);
+
+            const graph = schema['@graph'] as Record<string, unknown>[];
+            const websiteNode = graph.find((node) => node['@type'] === 'WebSite');
+            expect(websiteNode).toBeDefined();
+            expect(websiteNode?.['@id']).toBe('https://tommasoscalici.dev/#website');
+            expect(websiteNode?.inLanguage).toEqual(['en', 'it']);
         });
 
-        it('should correctly build the identity schema within the graph', () => {
+        it('should build the Person identity schema with unified stack and active Microsoft credentials', () => {
             const schema = getCombinedSchema(url, image);
             const graph = schema['@graph'] as Record<string, unknown>[];
             const identityNode = graph.find((node) => node['@type'] === 'Person');
@@ -24,16 +30,91 @@ describe('json-ld', () => {
             expect(identityNode?.name).toBe('Tommaso Scalici');
             expect(identityNode?.url).toBe('https://tommasoscalici.dev');
             expect(identityNode?.image).toBe(image);
+            expect(identityNode?.jobTitle).toContain('Senior Software Engineer & Architect');
             expect(identityNode?.mainEntityOfPage).toEqual({
                 '@type': 'WebPage',
-                '@id': 'https://tommasoscalici.dev/about',
+                '@id': 'https://tommasoscalici.dev/about/',
             });
             expect(identityNode?.knowsAbout).toContain('.NET');
+            expect(identityNode?.knowsAbout).toContain('Google Cloud Platform');
+            expect(identityNode?.knowsAbout).toContain('Microsoft Azure');
+            expect(identityNode?.knowsAbout).toContain('Firebase');
             expect(identityNode?.knowsAbout).toContain('Flutter');
-            expect(identityNode?.knowsAbout).toContain('Cloud AI');
-            expect(identityNode?.knowsAbout).toContain('TypeScript');
+            expect(identityNode?.knowsAbout).toContain('Angular');
+            expect(identityNode?.knowsAbout).toContain('Project Analysis');
+            expect(identityNode?.knowsAbout).toContain('Gemini API');
             expect(identityNode?.knowsAbout).toContain('Progressive Metal');
+            expect(identityNode?.knowsAbout).not.toContain('SharePoint');
             expect((identityNode?.worksFor as Record<string, string>).name).toBe('BC Soft S.r.l.');
+
+            const credentials = identityNode?.hasCredential as Record<string, unknown>[];
+            expect(credentials).toHaveLength(2);
+            expect(credentials.map((c) => c.identifier)).toEqual([
+                'FCF30E9F2685F1A5',
+                '5E031DD68FBBEB72',
+            ]);
+            for (const cred of credentials) {
+                expect(cred['@type']).toBe('EducationalOccupationalCredential');
+                expect(cred.validUntil).toMatch(/^2027-/);
+            }
+        });
+
+        it('should emit route-specific CollectionPage, ProfilePage, WebPage, and BreadcrumbList nodes', () => {
+            const homeGraph = getCombinedSchema(new URL('https://tommasoscalici.dev/'), image)[
+                '@graph'
+            ] as Record<string, unknown>[];
+            expect(homeGraph.some((node) => node['@type'] === 'BreadcrumbList')).toBe(false);
+
+            const projectsGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/projects/'),
+                image,
+                undefined,
+                { title: 'Projects', description: 'Projects desc' },
+            )['@graph'] as Record<string, unknown>[];
+            expect(projectsGraph.some((node) => node['@type'] === 'CollectionPage')).toBe(true);
+            const projectsCrumbs = projectsGraph.find(
+                (node) => node['@type'] === 'BreadcrumbList',
+            ) as { itemListElement: { name: string }[] };
+            expect(projectsCrumbs.itemListElement.map((i) => i.name)).toEqual(['Home', 'Projects']);
+
+            const itMusicGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/it/music/'),
+                image,
+            )['@graph'] as Record<string, unknown>[];
+            expect(itMusicGraph.some((node) => node['@type'] === 'CollectionPage')).toBe(true);
+            const itMusicCrumbs = itMusicGraph.find(
+                (node) => node['@type'] === 'BreadcrumbList',
+            ) as { itemListElement: { name: string }[] };
+            expect(itMusicCrumbs.itemListElement.map((i) => i.name)).toEqual(['Home', 'Musica']);
+
+            const aboutGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/about/'),
+                image,
+            )['@graph'] as Record<string, unknown>[];
+            const profilePage = aboutGraph.find((node) => node['@type'] === 'ProfilePage');
+            expect(profilePage).toBeDefined();
+            expect(profilePage?.mainEntity).toEqual({
+                '@id': 'https://tommasoscalici.dev/#person',
+            });
+
+            const usesGraph = getCombinedSchema(new URL('https://tommasoscalici.dev/uses/'), image)[
+                '@graph'
+            ] as Record<string, unknown>[];
+            expect(usesGraph.some((node) => node['@type'] === 'WebPage')).toBe(true);
+            expect(usesGraph.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
+
+            const appGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/apps/taxcode/'),
+                image,
+            )['@graph'] as Record<string, unknown>[];
+            const appCrumbs = appGraph.find((node) => node['@type'] === 'BreadcrumbList') as {
+                itemListElement: { name: string }[];
+            };
+            expect(appCrumbs.itemListElement.map((i) => i.name)).toEqual([
+                'Home',
+                'Projects',
+                'Tax Code by Tommaso Scalici',
+            ]);
         });
 
         it('should include flagship SoftwareApplication nodes linked to person', () => {

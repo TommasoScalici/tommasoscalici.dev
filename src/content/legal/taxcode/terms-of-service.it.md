@@ -58,9 +58,9 @@ Nell'utilizzo dell'App, l'utente si impegna a **non**:
 
 ### A. Scansione Documenti Intelligente (OCR AI)
 
-La funzione di scansione intelligente dei documenti utilizza il riconoscimento ottico dei caratteri (OCR) supportato da **Gemini Enterprise Agent Platform (GEAP)**. Sebbene progettata per la massima precisione:
+La funzione di scansione intelligente dei documenti utilizza il riconoscimento ottico dei caratteri (OCR) supportato da **Google Cloud AI (Gemini API)**. Sebbene progettata per la massima precisione:
 
-- Lo scanner IA costituisce uno strumento di assistenza all'inserimento e potrebbe occasionalmente interpretare caratteri in modo inesatto a causa di riflessi, qualità della fotocamera o usura del documento.
+- Lo scanner AI costituisce uno strumento di assistenza all'inserimento e potrebbe occasionalmente interpretare caratteri in modo inesatto a causa di riflessi, qualità della fotocamera o usura del documento.
 - **L'utente ha l'onere esclusivo di controllare e confermare l'esattezza dei campi estratti** prima di procedere al salvataggio o all'utilizzo del codice calcolato.
 
 ### B. Ausilio Vocale e Assistenti AI (Google Gemini & Android AppFunctions)

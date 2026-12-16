@@ -1,0 +1,351 @@
+---
+import { Picture } from 'astro:assets';
+import { type CollectionEntry, getCollection, getEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import { activeCertifications, engineeringPillars, type Locale } from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import { getTotalAlbumDuration } from '../../lib/duration';
+import { getLocalizedContent } from '../../lib/i18n-utils';
+
+interface Props {
+    lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+
+const musicReleases = (await getCollection('music')).sort((a, b) => {
+    const dateA = a.data.releaseDate ?? a.data.year;
+    const dateB = b.data.releaseDate ?? b.data.year;
+    return dateB.localeCompare(dateA);
+});
+
+const playlistEntry = await getEntry('playlists', lang);
+const bioEntry = await getEntry('bio', lang);
+
+if (!bioEntry) {
+    throw new Error(`Bio entry for locale ${lang} not found.`);
+}
+
+type ProjectEntry = CollectionEntry<'projects'>;
+
+const localizedProjects = projects.map((project: ProjectEntry) => {
+    const data = project.data;
+    const title = getLocalizedContent(data.title, lang, 'en');
+    const description = getLocalizedContent(data.description, lang, 'en');
+
+    let demoUrl = `${prefix}/projects/`;
+    if (typeof data.demoUrl === 'string') {
+        demoUrl = data.demoUrl.startsWith('/') ? `${prefix}${data.demoUrl}` : data.demoUrl;
+    } else if (data.demoUrl) {
+        demoUrl = getLocalizedContent(data.demoUrl, lang, 'en') || demoUrl;
+    }
+
+    const slugMatch = /\/apps\/([^/]+)/.exec(demoUrl);
+    const appSlug = slugMatch?.[1] ?? project.id;
+
+    return {
+        ...data,
+        title,
+        description,
+        demoUrl,
+        appSlug,
+    };
+});
+
+const latestRelease = musicReleases[0];
+const olderReleases = musicReleases.slice(1);
+const latestSlug = latestRelease
+    ? latestRelease.data.title.toLowerCase().replace(/[^a-z0-9]/g, '-')
+    : '';
+const latestDuration = latestRelease ? getTotalAlbumDuration(latestRelease.data.tracks) : '';
+const latestTracksCount = latestRelease?.data.tracks?.length ?? 0;
+const playlistCount = playlistEntry?.data.playlists.length ?? 5;
+---
+
+<section aria-label="Portfolio Hub" class="mx-auto max-w-7xl px-6 pb-20 md:pb-24">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        {/* [01] Featured Products (col-span-7) */}
+        <article class="border-surface bg-surface/35 flex flex-col rounded-2xl border p-6 backdrop-blur-xl lg:col-span-7">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-primary font-mono text-xs font-bold">01.</span>
+                    <h2
+                        class="text-main font-sans text-lg font-bold tracking-tight"
+                        transition:name="projects-header"
+                    >
+                        {t['section.projects.title']}
+                    </h2>
+                </div>
+                <a
+                    href={`${prefix}/projects/`}
+                    class="text-primary hover:underline focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['bento.allProjects']}</span>
+                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
+
+            <div class="grid grow grid-cols-1 gap-4 sm:grid-cols-2">
+                {localizedProjects.map((project) => {
+                    const isComingSoon = project.status === 'coming-soon';
+
+                    return (
+                        <a
+                            href={project.demoUrl}
+                            class="border-glass-border bg-background/60 hover:border-primary/50 group focus-visible:ring-primary flex flex-col justify-between rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <div>
+                                <div class="mb-2.5 flex items-center justify-between gap-2">
+                                    <span
+                                        class:list={[
+                                            'rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase',
+                                            isComingSoon
+                                                ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                                                : 'border-primary/30 bg-primary/10 text-primary',
+                                        ]}
+                                    >
+                                        {isComingSoon ? t['card.comingSoon'] : t['card.live']}
+                                    </span>
+                                    <Icon
+                                        name="lucide:arrow-up-right"
+                                        class="text-muted group-hover:text-primary h-4 w-4 transition-colors"
+                                        aria-hidden="true"
+                                    />
+                                </div>
+                                <h3
+                                    class="text-main group-hover:text-primary mb-1.5 font-sans text-base font-bold transition-colors"
+                                    transition:name={`project-${project.appSlug}`}
+                                >
+                                    {project.title}
+                                </h3>
+                                <p class="text-muted mb-3 line-clamp-2 text-xs leading-relaxed">
+                                    {project.description}
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                {project.techStack.slice(0, 3).map((tech) => (
+                                    <span class="border-surface bg-surface/60 text-muted rounded-md border px-2 py-0.5 font-mono text-[10px]">
+                                        {tech}
+                                    </span>
+                                ))}
+                            </div>
+                        </a>
+                    );
+                })}
+            </div>
+        </article>
+
+        {/* [02] Discography (col-span-5) */}
+        <article class="border-surface bg-surface/35 flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-xl lg:col-span-5">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-secondary font-mono text-xs font-bold">02.</span>
+                    <h2
+                        class="text-main font-sans text-lg font-bold tracking-tight"
+                        transition:name="music-header"
+                    >
+                        {t['section.music.title']}
+                    </h2>
+                </div>
+                <a
+                    href={`${prefix}/music/`}
+                    class="text-secondary hover:underline focus-visible:ring-secondary inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['bento.openMusic']}</span>
+                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
+
+            {latestRelease && (
+                <a
+                    href={`${prefix}/music/`}
+                    class="border-glass-border bg-background/60 hover:border-secondary/50 group focus-visible:ring-secondary mb-4 flex items-center gap-4 rounded-xl border p-3.5 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <Picture
+                        src={latestRelease.data.coverImage}
+                        alt={latestRelease.data.title}
+                        width={160}
+                        height={160}
+                        widths={[128, 256]}
+                        sizes="112px"
+                        formats={['avif', 'webp']}
+                        loading="eager"
+                        transition:name={`album-cover-${latestSlug}`}
+                        class="h-24 w-24 shrink-0 rounded-lg object-cover sm:h-28 sm:w-28"
+                    />
+                    <div class="min-w-0">
+                        <p class="text-secondary mb-1 truncate font-mono text-[10px] font-semibold tracking-wider uppercase">
+                            {latestRelease.data.genre}
+                        </p>
+                        <h3 class="text-main group-hover:text-secondary mb-1 truncate font-sans text-base font-bold transition-colors">
+                            {latestRelease.data.title}
+                        </h3>
+                        <p class="text-muted font-mono text-xs">
+                            {[
+                                latestRelease.data.type,
+                                latestRelease.data.year,
+                                latestTracksCount > 0
+                                    ? `${latestTracksCount.toString()} ${t['card.tracks']}`
+                                    : '',
+                                latestDuration,
+                            ]
+                                .filter(Boolean)
+                                .join(' · ')}
+                        </p>
+                    </div>
+                </a>
+            )}
+
+            <div class="border-surface flex flex-wrap items-center justify-between gap-2 border-t pt-3.5">
+                <span class="text-muted font-mono text-[11px] font-medium">
+                    {musicReleases.length} {t['bento.releasesCount']}
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                    {olderReleases.map((release) => (
+                        <a
+                            href={`${prefix}/music/`}
+                            class="border-glass-border bg-background/50 text-muted hover:border-secondary/40 hover:text-main rounded-md border px-2 py-0.5 font-mono text-[10px] transition-colors"
+                        >
+                            {release.data.title} ({release.data.year})
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </article>
+
+        {/* [03] Core Domains (col-span-4) */}
+        <article class="border-surface bg-surface/35 flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-xl lg:col-span-4">
+            <div>
+                <div class="mb-4 flex items-center gap-2.5">
+                    <span class="text-primary font-mono text-xs font-bold">03.</span>
+                    <h2 class="text-main font-sans text-lg font-bold tracking-tight">
+                        {t['domains.title']}
+                    </h2>
+                </div>
+                <div class="space-y-3.5">
+                    {engineeringPillars.map((pillar) => (
+                        <div class="border-glass-border bg-background/50 rounded-xl border p-3">
+                            <div class="mb-1 flex items-center gap-2">
+                                <Icon
+                                    name={pillar.icon}
+                                    class="text-primary h-3.5 w-3.5 shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <h3 class="text-main font-sans text-xs font-bold">
+                                    {pillar.title[lang]}
+                                </h3>
+                            </div>
+                            <p class="text-muted font-mono text-[11px]">
+                                {pillar.tags.slice(0, 4).join(' · ')}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+            <div class="mt-4 pt-1">
+                <a
+                    href={`${prefix}/projects/`}
+                    class="text-primary hover:underline focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['bento.exploreDomains']}</span>
+                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
+        </article>
+
+        {/* [04] About & Method (col-span-4) */}
+        <article class="border-surface bg-surface/35 flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-xl lg:col-span-4">
+            <div>
+                <div class="mb-4 flex items-center gap-2.5">
+                    <span class="text-primary font-mono text-xs font-bold">04.</span>
+                    <h2 class="text-main font-sans text-lg font-bold tracking-tight">
+                        {bioEntry.data.title}
+                    </h2>
+                </div>
+                <p class="text-muted mb-5 text-sm leading-relaxed">{t['bento.aboutTeaser']}</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="border-glass-border bg-background/60 text-main rounded-full border px-3 py-1 font-mono text-[11px]">
+                        {t['bento.experiencePill']}
+                    </span>
+                    <span class="border-primary/30 bg-primary/10 text-primary rounded-full border px-3 py-1 font-mono text-[11px] font-medium">
+                        {activeCertifications.length}× Microsoft Azure Certified
+                    </span>
+                </div>
+            </div>
+            <div class="mt-5 pt-1">
+                <a
+                    href={`${prefix}/about/`}
+                    class="text-primary hover:underline focus-visible:ring-primary inline-flex min-h-10 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['bento.readStory']}</span>
+                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
+        </article>
+
+        {/* [05] Flows & Gear (col-span-4) */}
+        <article class="border-surface bg-surface/35 flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-xl lg:col-span-4">
+            <div class="mb-4 flex items-center gap-2.5">
+                <span class="text-secondary font-mono text-xs font-bold">05.</span>
+                <h2 class="text-main font-sans text-lg font-bold tracking-tight">
+                    {t['bento.playlistsLabel']} &amp; {t['bento.usesLabel']}
+                </h2>
+            </div>
+
+            <div class="flex grow flex-col justify-between gap-3">
+                <a
+                    href={`${prefix}/music/#playlists`}
+                    class="border-glass-border bg-background/60 hover:border-secondary/50 group focus-visible:ring-secondary flex min-h-20 items-center justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <div class="flex min-w-0 items-start gap-3">
+                        <div class="border-secondary/30 bg-secondary/10 text-secondary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
+                            <Icon name="lucide:headphones" class="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-main group-hover:text-secondary text-sm font-bold transition-colors">
+                                {t['bento.playlistsLabel']}
+                            </h3>
+                            <p class="text-muted text-xs leading-relaxed">
+                                {playlistCount} {t['bento.playlistsSub']}
+                            </p>
+                        </div>
+                    </div>
+                    <Icon
+                        name="lucide:arrow-right"
+                        class="text-muted group-hover:text-secondary h-4 w-4 shrink-0 transition-colors"
+                        aria-hidden="true"
+                    />
+                </a>
+
+                <a
+                    href={`${prefix}/uses/`}
+                    class="border-glass-border bg-background/60 hover:border-primary/50 group focus-visible:ring-primary flex min-h-20 items-center justify-between gap-3 rounded-xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <div class="flex min-w-0 items-start gap-3">
+                        <div class="border-primary/30 bg-primary/10 text-primary flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border">
+                            <Icon name="lucide:cpu" class="h-4 w-4" aria-hidden="true" />
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-main group-hover:text-primary text-sm font-bold transition-colors">
+                                {t['bento.usesLabel']}
+                            </h3>
+                            <p class="text-muted text-xs leading-relaxed">{t['bento.usesSub']}</p>
+                        </div>
+                    </div>
+                    <Icon
+                        name="lucide:arrow-right"
+                        class="text-muted group-hover:text-primary h-4 w-4 shrink-0 transition-colors"
+                        aria-hidden="true"
+                    />
+                </a>
+            </div>
+        </article>
+    </div>
+</section>

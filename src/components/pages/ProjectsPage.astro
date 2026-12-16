@@ -1,0 +1,126 @@
+---
+import { type CollectionEntry, getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import { engineeringPillars, type Locale } from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+import { getLocalizedContent } from '../../lib/i18n-utils';
+import ProjectCard from '../cards/ProjectCard.astro';
+
+interface Props {
+    lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const homeHref = lang === 'it' ? '/it/' : '/';
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+
+type ProjectEntry = CollectionEntry<'projects'>;
+
+const localizedProjects = projects.map((project: ProjectEntry) => {
+    const data = project.data;
+    const title = getLocalizedContent(data.title, lang, 'en');
+    const description = getLocalizedContent(data.description, lang, 'en');
+
+    let demoUrl: string | undefined;
+    if (typeof data.demoUrl === 'string') {
+        demoUrl =
+            data.demoUrl.startsWith('/') && lang === 'it' ? `/it${data.demoUrl}` : data.demoUrl;
+    } else if (data.demoUrl) {
+        const localized = getLocalizedContent(data.demoUrl, lang, 'en');
+        demoUrl = localized || undefined;
+    }
+
+    return {
+        ...data,
+        title,
+        description,
+        demoUrl,
+    };
+});
+---
+
+<Layout title={t['projects.seoTitle']} description={t['projects.seoDesc']} lang={lang}>
+    <section class="mx-auto max-w-7xl px-6 py-12 md:py-16">
+        {/* Breadcrumb */}
+        <a
+            href={homeHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t['404.backHome']}</span>
+        </a>
+
+        {/* Spoke Hero */}
+        <div class="mb-14 max-w-3xl">
+            <span class="text-primary mb-3 block font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['projects.eyebrow']}
+            </span>
+            <h1
+                class="text-main mb-4 font-sans text-4xl font-extrabold tracking-tight md:text-6xl"
+                transition:name="projects-header"
+            >
+                {t['projects.heroTitle']}
+            </h1>
+            <p class="text-muted text-lg leading-relaxed md:text-xl">
+                {t['projects.heroSubtitle']}
+            </p>
+        </div>
+
+        {/* Flagship Products (2-Column Showcase) */}
+        <h2 class="text-muted mb-6 font-mono text-xs font-semibold tracking-wider uppercase">
+            {t['section.projects.title']}
+        </h2>
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {localizedProjects.map((project) => (
+                <ProjectCard
+                    project={project}
+                    labels={{
+                        viewSource: t['aria.viewSource'],
+                        viewPlayStore: t['aria.viewPlayStore'],
+                        viewProject: t['aria.viewProject'],
+                        viewDetails: t['card.viewDetails'],
+                        statusLive: t['card.live'],
+                        statusComingSoon: t['card.comingSoon'],
+                    }}
+                />
+            ))}
+        </div>
+
+        {/* Future Extension Slot: optional `case-studies` Zod collection can mount cleanly here */}
+
+        {/* Core Engineering Domains (Single Source of Truth) */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <h2 class="text-muted mb-8 font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['domains.title']}
+            </h2>
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+                {engineeringPillars.map((pillar) => (
+                    <article class="border-surface bg-surface/25 flex flex-col rounded-2xl border p-6 backdrop-blur-xl">
+                        <div class="border-primary/20 bg-primary/10 text-primary mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border">
+                            <Icon name={pillar.icon} class="h-5 w-5" aria-hidden="true" />
+                        </div>
+                        <h3 class="text-main mb-2 font-sans text-base font-bold">
+                            {pillar.title[lang]}
+                        </h3>
+                        <p class="text-muted mb-5 grow text-sm leading-relaxed">
+                            {pillar.description[lang]}
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            {pillar.tags.map((tag) => (
+                                <span class="border-glass-border bg-surface/60 text-muted rounded-full border px-2.5 py-0.5 font-mono text-[11px]">
+                                    {tag}
+                                </span>
+                            ))}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+</Layout>

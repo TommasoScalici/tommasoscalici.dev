@@ -65,7 +65,7 @@ When you explicitly sign in with Google, the App requests standard authenticatio
 - **Firebase App Check (Active by Default):** Used exclusively to verify app integrity and protect backend services against abuse. No financial records or advertising identifiers are processed for this purpose.
 - **Firebase Crashlytics (Opt-In Only):** Stability and crash reporting remain **disabled by default** and are activated only with your explicit GDPR consent inside the App.
 - **Firebase Analytics (Opt-In Only, No `AD_ID`):** Anonymous usage statistics remain **disabled by default** and strictly opt-in. The Android Advertising ID (`AD_ID`) permission is permanently stripped.
-- **Assistive AI Features (If Enabled):** Any optional AI-assisted features routed through Firebase AI / Gemini Enterprise Agent Platform process requests ephemerally over TLS with zero persistent retention and zero model training on your data.
+- **Assistive AI Features (If Enabled):** Any optional AI-assisted features routed through Firebase AI / Gemini API process requests ephemerally over TLS with zero persistent retention and zero model training on your data.
 
 <hr class="my-8 border-surface" />
 

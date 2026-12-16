@@ -1,0 +1,278 @@
+export type Locale = 'en' | 'it';
+
+export interface LocalizedText {
+    readonly en: string;
+    readonly it: string;
+}
+
+export interface EngineeringPillar {
+    readonly id: 'enterprise' | 'products' | 'ai';
+    readonly icon: string;
+    readonly title: LocalizedText;
+    readonly description: LocalizedText;
+    readonly tags: readonly string[];
+}
+
+export interface CareerMilestone {
+    readonly period: LocalizedText;
+    readonly role: LocalizedText;
+    readonly organization: LocalizedText;
+    readonly summary: LocalizedText;
+    readonly accent: 'primary' | 'secondary';
+}
+
+export interface CertificationEntry {
+    readonly title: string;
+    readonly issuer: string;
+    readonly earnedDate: string;
+    readonly expiryDate: string;
+    readonly activeWindow: string;
+    readonly credentialId: string;
+    readonly certificationNumber: string;
+}
+
+export interface PrincipleEntry {
+    readonly number: '01' | '02' | '03';
+    readonly title: LocalizedText;
+    readonly description: LocalizedText;
+}
+
+export interface MusicConceptNote {
+    readonly releaseTitle: string;
+    readonly year: string;
+    readonly tag: string;
+    readonly summary: LocalizedText;
+}
+
+export const profileIdentity = {
+    name: 'Tommaso Scalici',
+    worksFor: 'BC Soft S.r.l.',
+    location: {
+        en: 'Palermo, Italy',
+        it: 'Palermo, Italia',
+    },
+    jobTitles: ['Senior Software Engineer & Architect', 'Music Producer'],
+    role: {
+        en: 'Senior Software Engineer & Architect · Prog Metal Producer',
+        it: 'Senior Software Engineer & Architect · Prog Metal Producer',
+    },
+    telemetry: {
+        en: 'Senior Software Engineer & Architect // Prog Metal Producer',
+        it: 'Senior Software Engineer & Architect // Prog Metal Producer',
+    },
+    summary: {
+        en: 'Senior Software Engineer & Architect specializing in .NET, GCP, Azure, Flutter, TypeScript, and Cloud AI. Away from code, I produce progressive metal.',
+        it: 'Senior Software Engineer & Architect specializzato in .NET, GCP, Azure, Flutter, TypeScript e Cloud AI. Lontano dal codice, produco musica progressive metal.',
+    },
+    coreStackList:
+        '.NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Tailwind CSS.',
+    linkedinUrl: 'https://www.linkedin.com/in/tommasoscalici',
+    knowsAbout: [
+        'Software Architecture',
+        'Project Analysis',
+        '.NET',
+        'C#',
+        'Google Cloud Platform',
+        'Microsoft Azure',
+        'Firebase',
+        'Flutter',
+        'Dart',
+        'TypeScript',
+        'React',
+        'Angular',
+        'Astro',
+        'Tailwind CSS',
+        'Cloud AI',
+        'LLM Integration',
+        'Gemini API',
+        'Progressive Metal',
+        'Music Production',
+    ],
+} as const;
+
+export const engineeringPillars: readonly EngineeringPillar[] = [
+    {
+        id: 'enterprise',
+        icon: 'lucide:server',
+        title: {
+            en: 'Enterprise & Cloud Architecture',
+            it: 'Architetture Enterprise & Cloud',
+        },
+        description: {
+            en: 'Distributed .NET and C# systems, technical and project analysis, and cloud architectures across GCP and Azure designed for long-term maintainability.',
+            it: 'Sistemi distribuiti .NET e C#, analisi progettuale e architetture cloud su GCP e Azure progettate per scalabilità e manutenibilità nel lungo periodo.',
+        },
+        tags: ['.NET', 'C#', 'GCP', 'Azure', 'Project Analysis'],
+    },
+    {
+        id: 'products',
+        icon: 'lucide:smartphone',
+        title: {
+            en: 'Cross-Platform & Web Products',
+            it: 'Prodotti Cross-Platform & Web',
+        },
+        description: {
+            en: 'Offline-first Android and Wear OS apps in Flutter and Dart, alongside modern TypeScript web applications.',
+            it: 'App Android e Wear OS offline-first in Flutter e Dart e applicazioni web moderne in TypeScript.',
+        },
+        tags: ['Flutter', 'Dart', 'TypeScript', 'React', 'Angular', 'Astro'],
+    },
+    {
+        id: 'ai',
+        icon: 'lucide:sparkles',
+        title: {
+            en: 'Applied Cloud AI',
+            it: 'Cloud AI Applicata',
+        },
+        description: {
+            en: 'Production LLM and Gemini API integrations, ephemeral multimodal OCR, and serverless backends on Firebase and Google Cloud.',
+            it: 'Integrazioni LLM e Gemini API in produzione, OCR multimodale effimero e backend serverless su Firebase e Google Cloud.',
+        },
+        tags: ['LLM Integration', 'Gemini API', 'Cloud AI', 'Firebase'],
+    },
+] as const;
+
+export const careerSnapshot: readonly CareerMilestone[] = [
+    {
+        period: { en: '2010–Present', it: '2010–Oggi' },
+        role: {
+            en: 'Senior Software Engineer & Architect',
+            it: 'Senior Software Engineer & Architect',
+        },
+        organization: {
+            en: 'BC Soft S.r.l.',
+            it: 'BC Soft S.r.l.',
+        },
+        summary: {
+            en: 'Enterprise .NET systems, cloud architectures on Azure and GCP, software architecture, and project analysis.',
+            it: 'Sistemi enterprise .NET, architetture cloud su Azure e GCP, software architecture e analisi progettuale.',
+        },
+        accent: 'primary',
+    },
+    {
+        period: { en: '2023–Present', it: '2023–Oggi' },
+        role: {
+            en: 'Indie Product Builder',
+            it: 'Indie Product Builder',
+        },
+        organization: {
+            en: 'Google Play & Wear OS',
+            it: 'Google Play & Wear OS',
+        },
+        summary: {
+            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS) and AlNetto (local-first expense & budget engine).',
+            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (pubblicata su Android & Wear OS) e AlNetto (motore local-first per spese fisse e budget).',
+        },
+        accent: 'primary',
+    },
+    {
+        period: { en: '2010–2018', it: '2010–2018' },
+        role: {
+            en: 'Computer Science & Modern Guitar',
+            it: 'Informatica & Chitarra Moderna',
+        },
+        organization: {
+            en: 'University & Accademia Lizard',
+            it: 'Università & Accademia Lizard',
+        },
+        summary: {
+            en: 'Academic Computer Science foundations paired with formal training in modern guitar, harmony, and polyrhythmic arrangement.',
+            it: 'Formazione accademica in Informatica affiancata agli studi di chitarra moderna, armonia e arrangiamento poliritmico.',
+        },
+        accent: 'primary',
+    },
+    {
+        period: { en: '2024–Present', it: '2024–Oggi' },
+        role: {
+            en: 'Independent Music Producer',
+            it: 'Produttore Musicale Indipendente',
+        },
+        organization: {
+            en: '4 Independent Releases',
+            it: '4 Release Indipendenti',
+        },
+        summary: {
+            en: 'Independent progressive metal albums and EPs shaped through a hybrid guitar, Guitar Pro, and AI-assisted production workflow: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
+            it: 'Album ed EP progressive metal indipendenti nati da un workflow ibrido tra chitarra, Guitar Pro e produzione AI-assisted: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
+        },
+        accent: 'secondary',
+    },
+] as const;
+
+export const activeCertifications: readonly CertificationEntry[] = [
+    {
+        title: 'Microsoft Certified: Azure AI Engineer Associate',
+        issuer: 'Microsoft',
+        earnedDate: '2025-06-20',
+        expiryDate: '2027-06-21',
+        activeWindow: '2025–2027',
+        credentialId: 'FCF30E9F2685F1A5',
+        certificationNumber: '6473N5-0F84A4',
+    },
+    {
+        title: 'Microsoft Certified: Azure Developer Associate',
+        issuer: 'Microsoft',
+        earnedDate: '2025-02-26',
+        expiryDate: '2027-02-27',
+        activeWindow: '2025–2027',
+        credentialId: '5E031DD68FBBEB72',
+        certificationNumber: '01A6F3-XC5854',
+    },
+] as const;
+
+export const engineeringPrinciples: readonly PrincipleEntry[] = [
+    {
+        number: '01',
+        title: {
+            en: 'Architecture Before Implementation',
+            it: 'Architettura Prima dell’Implementazione',
+        },
+        description: {
+            en: 'Whether designing a distributed .NET service or a 17-minute progressive suite, clear boundaries and structure prevent technical debt.',
+            it: 'Che si tratti di un servizio distribuito .NET o di una suite progressive da 17 minuti, confini chiari e struttura prevengono il debito tecnico.',
+        },
+    },
+    {
+        number: '02',
+        title: {
+            en: 'Privacy & Local-First by Default',
+            it: 'Privacy e Local-First per Scelta',
+        },
+        description: {
+            en: 'Data stays on the device unless explicit cloud sync adds real value. Strict typing, deterministic math, and zero pre-consent telemetry.',
+            it: 'I dati restano sul dispositivo finché la sincronizzazione cloud non aggiunge valore reale. Tipizzazione rigorosa, calcoli deterministici e zero telemetria pre-consenso.',
+        },
+    },
+    {
+        number: '03',
+        title: {
+            en: 'Intentional Subtraction',
+            it: 'Sottrazione Intenzionale',
+        },
+        description: {
+            en: 'Removing unnecessary abstractions, client-side JavaScript, and visual clutter until every component and every bar earns its place.',
+            it: 'Eliminare astrazioni inutili, JavaScript superfluo e rumore visivo finché ogni componente e ogni battuta non giustificano la propria presenza.',
+        },
+    },
+] as const;
+
+export const musicConceptNotes: readonly MusicConceptNote[] = [
+    {
+        releaseTitle: 'Random Access Thoughts',
+        year: '2025',
+        tag: '!RANDOM · ASCII Hex',
+        summary: {
+            en: 'A crossover between Djent, Prog Metal, and Lofi textures structured like a program lifecycle: from Initialize() through tracks #100021–#70004D (spelling !RANDOM in ASCII hex) to Segmentation Fault and Dispose().',
+            it: 'Un incrocio tra Djent, Prog Metal e texture Lofi costruito come il ciclo di vita di un programma: da Initialize() passando per le tracce #100021–#70004D (che in esadecimale ASCII compongono !RANDOM) fino a Segmentation Fault e Dispose().',
+        },
+    },
+    {
+        releaseTitle: 'The Milky Way: Trajectory',
+        year: '2026',
+        tag: '10 Tracks · 17:10 Suite',
+        summary: {
+            en: 'A 10-track space-rock and progressive metal concept album tracing a voyage from orbital launch across the solar system to the 17:10 closing suite Apex: Proxima Centauri, woven with sci-fi, anime, and JRPG nods.',
+            it: 'Un concept album space-rock e progressive metal in 10 tracce, dal lancio orbitale attraverso il sistema solare fino alla suite finale da 17:10 Apex: Proxima Centauri, intrecciato a citazioni sci-fi, anime e JRPG.',
+        },
+    },
+] as const;
