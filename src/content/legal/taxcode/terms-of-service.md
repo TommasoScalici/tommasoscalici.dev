@@ -58,7 +58,7 @@ When using the App, you agree **not** to:
 
 ### A. Smart Document Scanning (AI OCR)
 
-The smart document scanner feature utilizes optical character recognition powered by the **Gemini Enterprise Agent Platform (GEAP)**. While designed for high accuracy:
+The smart document scanner feature utilizes optical character recognition powered by **Google Cloud AI (Gemini API)**. While designed for high accuracy:
 
 - The AI scanner is an assistive tool and may occasionally misread characters due to lighting, reflection, camera quality, or document wear.
 - **You are solely responsible for reviewing and verifying the extracted information** before saving or using any calculated Tax Code.

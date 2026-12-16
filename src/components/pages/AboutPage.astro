@@ -143,7 +143,7 @@ const directChannels = [
                                         : 'border-primary/30 bg-primary/10 text-primary',
                                 ]}
                             >
-                                {milestone.period}
+                                {milestone.period[lang]}
                             </span>
                             <span class="text-muted font-mono text-xs">
                                 {milestone.organization[lang]}
@@ -192,7 +192,7 @@ const directChannels = [
                         <h3 class="text-main mb-3 font-sans text-lg font-bold">{cert.title}</h3>
                         <dl class="text-muted grid grid-cols-2 gap-3 font-mono text-xs">
                             <div>
-                                <dt>Credential ID</dt>
+                                <dt>{t['about.certsCredentialId']}</dt>
                                 <dd class="text-main mt-0.5 font-medium">{cert.credentialId}</dd>
                             </div>
                             <div>

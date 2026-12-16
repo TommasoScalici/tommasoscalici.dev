@@ -13,9 +13,7 @@ export const ui = {
         'nav.music': 'Music',
         'nav.uses': 'Uses',
         'nav.more': 'More',
-        'nav.playlists': 'Playlists',
         'nav.contact': 'Contact',
-        'nav.submitMusic': 'Submit your music!',
         'nav.skipToContent': 'Skip to content',
         'nav.backToProjects': 'Back to Projects',
         'nav.backToApp': 'Back to App',
@@ -34,16 +32,15 @@ export const ui = {
         'card.comingSoon': 'Coming Soon',
         'card.comingYear': 'Coming',
         'card.live': 'Live',
-        'footer.uses': 'USES',
+        'footer.uses': 'Uses',
         'uses.sponsoredDisclosure':
             'Tools for independent artists and playlist curators. Some links below include referral codes that help support independent music production at no extra cost.',
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Instrumentals, prog, and soundtrack selections curated for deep focus and coding sessions.',
-        'hero.telemetry': 'Senior Software Engineer & Architect // Prog Metal Composer',
+        'hero.telemetry': 'Senior Software Engineer & Architect // Prog Metal Producer',
         'hero.viewProjects': 'View Projects',
         'hero.listenMusic': 'Listen to Music',
-        'hero.enterFlow': 'Playlists',
         'contact.title': 'Get in Touch',
         'contact.subtitle':
             'Direct channels for software engineering, architecture, or music inquiries.',
@@ -60,50 +57,42 @@ export const ui = {
         'section.projects.subtitle':
             'Published mobile apps and software built with privacy-first architecture.',
         'domains.title': 'Core Engineering Domains',
-        'domains.enterprise.title': 'Enterprise & Cloud Architecture',
-        'domains.enterprise.desc':
-            'Distributed .NET and C# systems, technical and project analysis, and cloud architectures across GCP and Azure designed for long-term maintainability.',
-        'domains.mobile.title': 'Cross-Platform & Web Products',
-        'domains.mobile.desc':
-            'Offline-first Android and Wear OS apps in Flutter and Dart alongside strongly typed, high-performance web apps in TypeScript.',
-        'domains.ai.title': 'Applied Cloud AI',
-        'domains.ai.desc':
-            'Pragmatic LLM and Gemini API integrations, ephemeral multimodal OCR extraction, and serverless Firebase and Cloud AI backends.',
         'projects.seoTitle': 'Projects & Engineering | Tommaso Scalici',
         'projects.seoDesc':
             'Published Android and Wear OS products alongside Enterprise .NET, Cloud (GCP & Azure), Web, and Applied AI engineering pillars.',
         'projects.eyebrow': 'Engineering & Products',
         'projects.heroTitle': 'Projects & Architecture.',
         'projects.heroSubtitle':
-            'Privacy-first mobile applications and enterprise cloud systems engineered for clarity, determinism, and long-term maintainability.',
+            'Privacy-first mobile apps and enterprise cloud systems built to last.',
         'music.seoTitle': 'Music & Playlists | Tommaso Scalici',
         'music.seoDesc':
-            'Progressive metal albums, EPs, concept notes, and curated coding playlists written and produced independently by Tommaso Scalici.',
-        'music.eyebrow': 'Discography & Soundscapes',
-        'music.heroTitle': 'Progressive Metal & Flows.',
+            'Progressive metal albums, EPs, concept notes, and curated coding playlists produced independently by Tommaso Scalici.',
+        'music.eyebrow': 'Discography & Playlists',
+        'music.heroTitle': 'Progressive Metal & Playlists.',
         'music.heroSubtitle':
-            'Independent progressive metal albums and EPs written, arranged, and produced in-house, paired with curated focus playlists.',
-        'music.conceptTitle': 'Concept & Composition Notes',
+            'Independent progressive metal albums and EPs shaped between guitar songwriting, Guitar Pro arrangements, and AI-assisted production—paired with curated focus playlists.',
+        'music.conceptTitle': 'Concept & Production Notes',
         'music.conceptSubtitle':
             'Structural motifs, odd time signatures, and subtle engineering references embedded across releases.',
         'about.seoTitle': 'About & Credentials | Tommaso Scalici',
         'about.seoDesc':
-            'Senior Software Engineer & Architect and Progressive Metal Composer. Career snapshot, active Microsoft Azure certifications, principles, and direct contact.',
+            'Senior Software Engineer & Architect and Prog Metal Producer. Career snapshot, active Microsoft Azure certifications, principles, and direct contact.',
         'about.eyebrow': 'About & Method',
         'about.careerTitle': 'Career Snapshot',
         'about.certsTitle': 'Microsoft Certifications',
         'about.certsSubtitle':
             'Active proctored Associate credentials verified on Microsoft Learn.',
         'about.certsActive': 'Active',
+        'about.certsCredentialId': 'Credential ID',
         'about.certsExpires': 'Expires',
         'about.certsLinkedIn': 'View full history & earlier credentials on LinkedIn',
-        'about.principlesTitle': 'Engineering & Composition Principles',
+        'about.principlesTitle': 'Engineering & Production Principles',
         'about.contactTitle': 'Direct Contact',
         'about.contactSubtitle':
             'Open to senior engineering discussions, architectural advisory, and progressive metal collaborations.',
         'section.music.title': 'Discography',
         'section.music.subtitle':
-            'Progressive metal albums and EPs written, arranged, and produced independently.',
+            'Independent progressive metal albums and EPs built through a hybrid guitar and AI-assisted workflow.',
         'section.playlists.title': 'Curated Playlists',
         'dialog.connectEverywhere': 'Connect Everywhere',
         'cookie.title': 'Cookie Policy',
@@ -111,8 +100,6 @@ export const ui = {
         'cookie.bannerText':
             'I use optional Google Analytics 4 to understand aggregate traffic. Essential preferences stay local; no personal data is sold.',
         'cookie.policyLink': 'Cookie Policy',
-        'cookie.text':
-            'I use analytics to optimize the user flow and understand how my audience interacts with my projects. No personal data is sold.',
         'cookie.deny': 'Deny',
         'cookie.accept': 'Accept',
         'spotifyConsent.title': 'Support the Artist',
@@ -137,7 +124,6 @@ export const ui = {
         'aria.cookieSettings': 'Cookie Settings',
         'aria.menu': 'Menu',
         'aria.toggleTheme': 'Toggle Theme',
-        'aria.scrollToProjects': 'Scroll to projects',
         'aria.close': 'Close',
         'aria.musicPlatforms': 'Music Platforms',
         'aria.moreSocials': 'More Socials',
@@ -153,6 +139,8 @@ export const ui = {
         'command.group.products': 'Products',
         'command.group.music': 'Music',
         'command.group.actions': 'Quick Actions',
+        'command.product.taxcodeSub': 'Android & Wear OS · Flutter · Gemini OCR',
+        'command.product.alnettoSub': 'Fixed Expenses & Budget · Flutter · Drift SQLite',
         'command.action.copyEmail': 'Copy email address',
         'command.action.emailCopied': 'Email copied to clipboard',
         'command.action.contact': 'Open Contact dialog',
@@ -167,14 +155,13 @@ export const ui = {
         'bento.releasesCount': 'independent releases',
         'bento.exploreDomains': 'Explore domains',
         'bento.aboutTeaser':
-            '15+ years bridging structured enterprise & cloud architecture with independent progressive metal composition.',
+            '15+ years in enterprise & cloud software architecture, alongside independent progressive metal production.',
         'bento.experiencePill': '15+ yrs · BC Soft S.r.l.',
-        'bento.certsPill': '2× Microsoft Azure Certified',
         'bento.readStory': 'About & Credentials',
-        'bento.playlistsLabel': 'Curated Flows',
-        'bento.playlistsSub': '5 Spotify selections for coding & focus',
+        'bento.playlistsLabel': 'Curated Playlists',
+        'bento.playlistsSub': 'Spotify selections for coding & focus',
         'bento.usesLabel': 'Stack & Gear',
-        'bento.usesSub': 'IDE, Cloud stack, 7-string & studio setup',
+        'bento.usesSub': 'Agentic AI tools, Cloud stack, 7-string & studio setup',
     },
     it: {
         'nav.home': 'Home',
@@ -183,9 +170,7 @@ export const ui = {
         'nav.music': 'Musica',
         'nav.uses': 'Strumentazione',
         'nav.more': 'Altro',
-        'nav.playlists': 'Playlist',
         'nav.contact': 'Contatti',
-        'nav.submitMusic': 'Invia la tua musica!',
         'nav.skipToContent': 'Vai al contenuto',
         'nav.backToProjects': 'Torna ai Progetti',
         'nav.backToApp': 'Torna all’App',
@@ -210,10 +195,9 @@ export const ui = {
         'uses.referralBadge': 'Referral',
         'section.playlists':
             'Selezioni strumentali, prog e colonne sonore curate per deep work e sessioni di coding.',
-        'hero.telemetry': 'Senior Software Engineer & Architect // Compositore Prog Metal',
+        'hero.telemetry': 'Senior Software Engineer & Architect // Prog Metal Producer',
         'hero.viewProjects': 'Vedi Progetti',
         'hero.listenMusic': 'Ascolta Musica',
-        'hero.enterFlow': 'Playlist',
         'contact.title': 'Contatti',
         'contact.subtitle':
             'Canali diretti per progetti software, consulenza architetturale o collaborazioni musicali.',
@@ -230,50 +214,42 @@ export const ui = {
         'section.projects.subtitle':
             'App mobile pubblicate e software progettati con architettura privacy-first.',
         'domains.title': 'Ambiti di Ingegneria',
-        'domains.enterprise.title': 'Architetture Enterprise & Cloud',
-        'domains.enterprise.desc':
-            'Sistemi distribuiti .NET e C#, analisi progettuale e architetture cloud su GCP e Azure progettate per scalabilità e manutenibilità nel lungo periodo.',
-        'domains.mobile.title': 'Prodotti Cross-Platform & Web',
-        'domains.mobile.desc':
-            'App Android e Wear OS offline-first in Flutter e Dart e applicazioni web ad alte prestazioni con TypeScript rigoroso.',
-        'domains.ai.title': 'Cloud AI Applicata',
-        'domains.ai.desc':
-            'Integrazione pragmatica di LLM e Gemini API, estrazione OCR multimodale effimera e backend serverless su Firebase e Cloud AI.',
         'projects.seoTitle': 'Progetti & Architettura | Tommaso Scalici',
         'projects.seoDesc':
             'App Android e Wear OS pubblicate e ambiti di ingegneria Enterprise .NET, Cloud (GCP & Azure), Web e Cloud AI Applicata.',
         'projects.eyebrow': 'Ingegneria & Prodotti',
         'projects.heroTitle': 'Progetti & Architettura.',
         'projects.heroSubtitle':
-            'Applicazioni mobile privacy-first e sistemi cloud enterprise progettati per chiarezza, determinismo e manutenibilità nel lungo periodo.',
+            'App mobile privacy-first e sistemi cloud enterprise progettati per durare.',
         'music.seoTitle': 'Musica & Playlist | Tommaso Scalici',
         'music.seoDesc':
-            'Album ed EP progressive metal, note sui concept e playlist curate per il deep focus scritti e prodotti da Tommaso Scalici.',
-        'music.eyebrow': 'Discografia & Soundscapes',
-        'music.heroTitle': 'Progressive Metal & Flows.',
+            'Album ed EP progressive metal, note sui concept e playlist curate per il deep focus prodotti in autonomia da Tommaso Scalici.',
+        'music.eyebrow': 'Discografia & Playlist',
+        'music.heroTitle': 'Progressive Metal & Playlist.',
         'music.heroSubtitle':
-            'Album ed EP progressive metal scritti, arrangiati e prodotti in autonomia, affiancati da playlist curate per sessioni di deep work.',
-        'music.conceptTitle': 'Concept & Note Compositive',
+            'Album ed EP progressive metal indipendenti nati tra chitarra, arrangiamenti su Guitar Pro e produzione AI-assisted, affiancati da playlist curate per il deep work.',
+        'music.conceptTitle': 'Concept & Note di Produzione',
         'music.conceptSubtitle':
             'Motivi strutturali, tempi dispari e riferimenti ingegneristici disseminati nelle release.',
         'about.seoTitle': 'Chi Sono & Credenziali | Tommaso Scalici',
         'about.seoDesc':
-            'Senior Software Engineer & Architect e Compositore Prog Metal. Percorso sintetico, certificazioni Microsoft Azure attive, principi e contatti diretti.',
+            'Senior Software Engineer & Architect e Prog Metal Producer. Percorso professionale, certificazioni Microsoft Azure attive, principi e contatti diretti.',
         'about.eyebrow': 'Profilo & Metodo',
-        'about.careerTitle': 'Career Snapshot',
+        'about.careerTitle': 'Percorso Professionale',
         'about.certsTitle': 'Certificazioni Microsoft',
         'about.certsSubtitle':
             'Credenziali Associate ufficiali attive e verificate su Microsoft Learn.',
         'about.certsActive': 'Attiva',
+        'about.certsCredentialId': 'ID Credenziale',
         'about.certsExpires': 'Scadenza',
         'about.certsLinkedIn': 'Vedi storico completo e credenziali precedenti su LinkedIn',
-        'about.principlesTitle': 'Principi di Ingegneria & Composizione',
+        'about.principlesTitle': 'Principi di Ingegneria & Produzione',
         'about.contactTitle': 'Contatto Diretto',
         'about.contactSubtitle':
             'Disponibile per confronti su architettura software, consulenza senior e collaborazioni musicali.',
         'section.music.title': 'Discografia',
         'section.music.subtitle':
-            'Album ed EP progressive metal scritti, arrangiati e prodotti in modo indipendente.',
+            'Album ed EP progressive metal indipendenti nati da un workflow ibrido tra chitarra e produzione AI-assisted.',
         'section.playlists.title': 'Playlist Curate',
         'dialog.connectEverywhere': 'Connettiti Ovunque',
         'cookie.title': 'Politica sui Cookie',
@@ -281,8 +257,6 @@ export const ui = {
         'cookie.bannerText':
             'Utilizzo Google Analytics 4 facoltativo per analisi aggregate sul traffico. Le preferenze tecniche restano locali; nessun dato personale viene venduto.',
         'cookie.policyLink': 'Cookie Policy',
-        'cookie.text':
-            'Utilizzo strumenti di analisi per ottimizzare il flusso utente e capire come il mio pubblico interagisce con i miei progetti. Nessun dato personale viene venduto.',
         'cookie.deny': 'Rifiuta',
         'cookie.accept': 'Accetta',
         'spotifyConsent.title': "Supporta l'Artista",
@@ -308,7 +282,6 @@ export const ui = {
         'aria.cookieSettings': 'Impostazioni Cookie',
         'aria.menu': 'Menu',
         'aria.toggleTheme': 'Cambia Tema',
-        'aria.scrollToProjects': 'Scorri ai progetti',
         'aria.close': 'Chiudi',
         'aria.musicPlatforms': 'Piattaforme Musicali',
         'aria.moreSocials': 'Altri Social',
@@ -324,6 +297,8 @@ export const ui = {
         'command.group.products': 'Prodotti',
         'command.group.music': 'Musica',
         'command.group.actions': 'Azioni Rapide',
+        'command.product.taxcodeSub': 'Android & Wear OS · Flutter · OCR Gemini',
+        'command.product.alnettoSub': 'Spese Fisse & Budget · Flutter · Drift SQLite',
         'command.action.copyEmail': 'Copia indirizzo email',
         'command.action.emailCopied': 'Email copiata negli appunti',
         'command.action.contact': 'Apri finestra Contatti',
@@ -338,13 +313,12 @@ export const ui = {
         'bento.releasesCount': 'release indipendenti',
         'bento.exploreDomains': 'Esplora ambiti',
         'bento.aboutTeaser':
-            'Oltre 15 anni tra architettura enterprise e cloud e composizione progressive metal indipendente.',
+            'Oltre 15 anni tra architettura software enterprise e cloud e produzione progressive metal indipendente.',
         'bento.experiencePill': '15+ anni · BC Soft S.r.l.',
-        'bento.certsPill': '2× Microsoft Azure Certified',
         'bento.readStory': 'Profilo e Credenziali',
         'bento.playlistsLabel': 'Playlist Curate',
-        'bento.playlistsSub': '5 selezioni Spotify per coding e focus',
+        'bento.playlistsSub': 'selezioni Spotify per coding e focus',
         'bento.usesLabel': 'Stack & Gear',
-        'bento.usesSub': 'IDE, stack Cloud, 7 corde e setup studio',
+        'bento.usesSub': 'Tool AI & dev, stack Cloud, 7 corde e setup studio',
     },
 } as const;

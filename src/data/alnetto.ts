@@ -36,7 +36,7 @@ export const ALNETTO_APP: AppShowcaseData = {
         appNamePrefix: 'AlNetto',
         subtitle: {
             en: 'A privacy-first, local-first Android application to track recurring fixed expenses—subscriptions, utility bills, rent, and installments—against your monthly budget limit without open-banking credentials.',
-            it: 'Un’applicazione Android privacy-first e local-first per tenere sotto controllo le spese fisse ricorrenti—abbonamenti, bollette, affitto e rate—rispetto al tuo budget mensile, senza credenziali bancarie.',
+            it: 'Un’applicazione Android privacy-first e local-first per tenere sotto controllo le spese fisse ricorrenti (abbonamenti, bollette, affitto e rate) rispetto al tuo budget mensile, senza credenziali bancarie.',
         },
         ctaComingSoon: {
             en: 'Internal Testing — Coming Soon on Google Play',
@@ -87,7 +87,7 @@ export const ALNETTO_APP: AppShowcaseData = {
                 },
                 description: {
                     en: 'Monetary amounts are stored strictly as integer minor units (cents) via dedicated value objects—never floating-point doubles—with tested half-up rounding and ISO 4217 currencies.',
-                    it: 'Gli importi monetari sono rappresentati esclusivamente come interi in centesimi tramite value object dedicati—mai floating-point double—con arrotondamento half-up testato e valute ISO 4217.',
+                    it: 'Gli importi monetari sono rappresentati esclusivamente come interi in centesimi tramite value object dedicati, mai floating-point double, con arrotondamento half-up testato e valute ISO 4217.',
                 },
             },
             {

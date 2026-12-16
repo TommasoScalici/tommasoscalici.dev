@@ -24,8 +24,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Google Antigravity',
                 description: {
-                    en: 'Agent-first IDE powered by Gemini.',
-                    it: 'IDE agent-first basato su Gemini.',
+                    en: 'AI-first agentic development platform powered by Gemini.',
+                    it: 'Piattaforma di sviluppo agentica AI-first basata su Gemini.',
                 },
                 url: 'https://antigravity.google/',
             },
@@ -58,7 +58,7 @@ export const usesData: UsesCategory[] = [
                     en: 'Edge hosting, Google Cloud, Firestore, Auth, and serverless infrastructure.',
                     it: 'Edge hosting, Google Cloud, Firestore, Auth e infrastruttura serverless.',
                 },
-                url: 'https://www.cloudflare.com/products/registrar/',
+                url: 'https://www.cloudflare.com/',
             },
         ],
     },
@@ -103,8 +103,8 @@ export const usesData: UsesCategory[] = [
             {
                 name: 'Google Flow Music',
                 description: {
-                    en: 'Collaborative music creation and arrangement workspace.',
-                    it: 'Ambiente collaborativo per creazione e arrangiamento musicale.',
+                    en: 'AI-assisted music workspace for sketching concepts and evolving arrangements.',
+                    it: 'Ambiente musicale AI-assisted per dare forma a concept e arrangiamenti.',
                 },
                 url: 'https://www.flowmusic.app/invite/GRDKS4',
                 isSponsored: true,

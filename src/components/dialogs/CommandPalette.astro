@@ -86,7 +86,7 @@ const productEntries: readonly PaletteEntry[] = [
     {
         id: 'product-taxcode',
         title: 'Tax Code',
-        subtitle: 'Android & Wear OS · Flutter · Gemini OCR',
+        subtitle: t['command.product.taxcodeSub'],
         keywords: 'tax code codice fiscale android wear os flutter gemini ocr',
         icon: 'lucide:smartphone',
         href: `${prefix}/apps/taxcode/`,
@@ -94,7 +94,7 @@ const productEntries: readonly PaletteEntry[] = [
     {
         id: 'product-alnetto',
         title: 'AlNetto',
-        subtitle: 'Fixed Expenses & Budget · Flutter · Drift SQLite',
+        subtitle: t['command.product.alnettoSub'],
         keywords: 'alnetto budget expenses finance flutter riverpod drift sqlite',
         icon: 'lucide:wallet',
         href: `${prefix}/apps/alnetto/`,
@@ -113,9 +113,9 @@ const musicEntries: PaletteEntry[] = musicReleases.map((release) => ({
 
 musicEntries.push({
     id: 'easter-404',
-    title: '404/16 — Segmentation Fault (#100021)',
-    subtitle: 'Track #100021 · Random Access Thoughts',
-    keywords: '404 segmentation fault #100021 random access thoughts easter egg',
+    title: '404/16 — Segmentation Fault',
+    subtitle: 'Track 09 · Random Access Thoughts',
+    keywords: '404 segmentation fault random access thoughts easter egg',
     icon: 'lucide:terminal',
     href: `${prefix}/404/`,
     hiddenUntilMatch: true,

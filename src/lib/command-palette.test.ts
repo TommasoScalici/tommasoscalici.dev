@@ -11,9 +11,9 @@ const regularCommand: SearchableCommand = {
 
 const easterEggCommand: SearchableCommand = {
     id: 'easter-404',
-    title: '404/16 — Segmentation Fault (#100021)',
-    subtitle: 'Track #100021 · Random Access Thoughts',
-    keywords: ['404', 'segmentation', 'fault', '#100021', 'random access thoughts'],
+    title: '404/16 — Segmentation Fault',
+    subtitle: 'Track 09 · Random Access Thoughts',
+    keywords: ['404', 'segmentation', 'fault', 'random access thoughts'],
     hiddenUntilMatch: true,
 };
 
@@ -31,10 +31,10 @@ describe('matchesCommandQuery', () => {
         expect(matchesCommandQuery(regularCommand, 'flutter react')).toBe(false);
     });
 
-    it('reveals easter egg when matching 404, segmentation, or #100021', () => {
+    it('reveals easter egg when matching 404, segmentation, or random access thoughts', () => {
         expect(matchesCommandQuery(easterEggCommand, '404')).toBe(true);
         expect(matchesCommandQuery(easterEggCommand, 'segmentation')).toBe(true);
-        expect(matchesCommandQuery(easterEggCommand, '#100021')).toBe(true);
+        expect(matchesCommandQuery(easterEggCommand, 'random access')).toBe(true);
     });
 });
 

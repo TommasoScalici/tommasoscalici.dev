@@ -1,9 +1,9 @@
 # Tommaso Scalici
 
-> Senior Software Engineer & Architect · Prog Metal Composer based in Palermo, Italy.
+> Senior Software Engineer & Architect · Prog Metal Producer based in Palermo, Italy.
 
 ## Overview
-Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Firebase, and Cloud AI. Combines enterprise software architecture and project analysis with independent progressive metal composition and production.
+Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Firebase, and Cloud AI. Combines enterprise software architecture and project analysis with independent progressive metal production.
 
 ## Site Structure (Hub & Spoke)
 - [Home Hub](https://tommasoscalici.dev/) (`/it/`): Compact Studio Bento Hub linking to all engineering and music spokes.
@@ -16,7 +16,7 @@ Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutt
 - **Enterprise & Cloud Architecture**: .NET, C#, GCP, Azure, Project Analysis, distributed systems design
 - **Cross-Platform & Web Products**: [Flutter](https://flutter.dev), Dart, TypeScript, [React](https://react.dev), [Angular](https://angular.dev), [Astro](https://astro.build), [Tailwind CSS](https://tailwindcss.com)
 - **Applied Cloud AI**: LLM Integration, Gemini API, Cloud AI, Firebase serverless backends
-- **Music & Production**: Progressive Metal composition, soundtrack design, 7-string guitar, independent mixing & production
+- **Music & Production**: Progressive Metal production (hybrid guitar, Guitar Pro, and AI-assisted workflow), soundtrack curation
 
 ## Active Certifications (Microsoft Learn)
 - **Microsoft Certified: Azure AI Engineer Associate** — Active `2025–2027` (Credential ID: `FCF30E9F2685F1A5`)
@@ -33,9 +33,9 @@ Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutt
 - [Email Contact](mailto:contact@tommasoscalici.dev): Direct contact for engineering and music collaborations.
 
 ## Discography & Music Projects
-- [The Milky Way: Trajectory](https://tommasoscalici.dev/music/): Space Rock / Prog Metal concept album featuring the 17:10 closing suite (Released October 2026).
+- [The Milky Way: Trajectory](https://tommasoscalici.dev/music/): 10-track Space Rock / Prog Metal concept album culminating in the 17:10 closing suite "Apex: Proxima Centauri" (Released October 2026).
 - [Sinestesie](https://tommasoscalici.dev/music/): Experimental / Progressive Rock / Progressive Metal EP (Released February 2026).
-- [Random Access Thoughts](https://tommasoscalici.dev/music/): Prog Metal / Djent / Lofi album featuring Track #100021 "Segmentation Fault" (Released January 2025).
+- [Random Access Thoughts](https://tommasoscalici.dev/music/): Prog Metal / Djent / Lofi album featuring the !RANDOM ASCII hex track sequence (#100021–#70004D) and "Segmentation Fault" (Released January 2025).
 - [Inner Thoughts](https://tommasoscalici.dev/music/): Prog Rock / Metal EP (Released January 2024).
 
 ## Machine Readable Endpoints & Specifications

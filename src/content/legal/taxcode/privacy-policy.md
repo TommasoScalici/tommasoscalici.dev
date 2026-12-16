@@ -65,12 +65,12 @@ The calculation of the Italian Tax Code (_Codice Fiscale_) from personal details
 - These inputs are processed in-memory on your device.
 - No personal data entered for calculation is sent to external calculation servers.
 
-### B. Smart Document Scanning (Gemini Enterprise Agent Platform)
+### B. Smart Document Scanning (Google Cloud AI / Gemini API)
 
 The App includes an assistive camera scanner to recognize physical Health Cards (_Tessera Sanitaria_) and Identity Cards (_Carta d'Identità_).
 
 - As an advanced feature interacting with backend APIs, using the document scanner requires authentication with a Google Account.
-- When you use the document scanner, the image capture is transmitted over TLS directly to secure Google Cloud Functions powered by the **Gemini Enterprise Agent Platform (GEAP)** for optical character recognition (OCR) and structured field extraction.
+- When you use the document scanner, the image capture is transmitted over TLS directly to secure Google Cloud Functions powered by **Google Cloud AI (Gemini API)** for optical character recognition (OCR) and structured field extraction.
 - Scanned images are processed transiently in memory and are **immediately discarded**. Images are **never stored on servers** and are **never used to train machine learning models**.
 
 ### C. Local Storage and Guest Mode (Hive CE - Pure Guest Mode)

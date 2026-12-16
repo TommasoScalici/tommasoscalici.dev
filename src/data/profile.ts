@@ -14,7 +14,7 @@ export interface EngineeringPillar {
 }
 
 export interface CareerMilestone {
-    readonly period: string;
+    readonly period: LocalizedText;
     readonly role: LocalizedText;
     readonly organization: LocalizedText;
     readonly summary: LocalizedText;
@@ -51,18 +51,18 @@ export const profileIdentity = {
         en: 'Palermo, Italy',
         it: 'Palermo, Italia',
     },
-    jobTitles: ['Senior Software Engineer & Architect', 'Progressive Metal Composer'],
+    jobTitles: ['Senior Software Engineer & Architect', 'Music Producer'],
     role: {
-        en: 'Senior Software Engineer & Architect · Prog Metal Composer',
-        it: 'Senior Software Engineer & Architect · Compositore Prog Metal',
+        en: 'Senior Software Engineer & Architect · Prog Metal Producer',
+        it: 'Senior Software Engineer & Architect · Prog Metal Producer',
     },
     telemetry: {
-        en: 'Senior Software Engineer & Architect // Prog Metal Composer',
-        it: 'Senior Software Engineer & Architect // Compositore Prog Metal',
+        en: 'Senior Software Engineer & Architect // Prog Metal Producer',
+        it: 'Senior Software Engineer & Architect // Prog Metal Producer',
     },
     summary: {
-        en: 'Senior Software Engineer & Architect specializing in .NET, GCP, Azure, Flutter, TypeScript, and Cloud AI. Away from the IDE, I write and produce progressive metal.',
-        it: 'Senior Software Engineer & Architect specializzato in .NET, GCP, Azure, Flutter, TypeScript e Cloud AI. Lontano dall’IDE, scrivo e produco musica progressive metal.',
+        en: 'Senior Software Engineer & Architect specializing in .NET, GCP, Azure, Flutter, TypeScript, and Cloud AI. Away from code, I produce progressive metal.',
+        it: 'Senior Software Engineer & Architect specializzato in .NET, GCP, Azure, Flutter, TypeScript e Cloud AI. Lontano dal codice, produco musica progressive metal.',
     },
     coreStackList:
         '.NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Tailwind CSS.',
@@ -112,8 +112,8 @@ export const engineeringPillars: readonly EngineeringPillar[] = [
             it: 'Prodotti Cross-Platform & Web',
         },
         description: {
-            en: 'Offline-first Android and Wear OS applications in Flutter and Dart alongside strongly typed, high-performance web applications in TypeScript.',
-            it: 'App Android e Wear OS offline-first in Flutter e Dart e applicazioni web ad alte prestazioni con TypeScript rigoroso.',
+            en: 'Offline-first Android and Wear OS apps in Flutter and Dart, alongside modern TypeScript web applications.',
+            it: 'App Android e Wear OS offline-first in Flutter e Dart e applicazioni web moderne in TypeScript.',
         },
         tags: ['Flutter', 'Dart', 'TypeScript', 'React', 'Angular', 'Astro'],
     },
@@ -125,8 +125,8 @@ export const engineeringPillars: readonly EngineeringPillar[] = [
             it: 'Cloud AI Applicata',
         },
         description: {
-            en: 'Pragmatic LLM and Gemini API integrations, ephemeral multimodal OCR extraction, and serverless Firebase and Cloud AI backends.',
-            it: 'Integrazione pragmatica di LLM e Gemini API, estrazione OCR multimodale effimera e backend serverless su Firebase e Cloud AI.',
+            en: 'Production LLM and Gemini API integrations, ephemeral multimodal OCR, and serverless backends on Firebase and Google Cloud.',
+            it: 'Integrazioni LLM e Gemini API in produzione, OCR multimodale effimero e backend serverless su Firebase e Google Cloud.',
         },
         tags: ['LLM Integration', 'Gemini API', 'Cloud AI', 'Firebase'],
     },
@@ -134,7 +134,7 @@ export const engineeringPillars: readonly EngineeringPillar[] = [
 
 export const careerSnapshot: readonly CareerMilestone[] = [
     {
-        period: '2010–Present',
+        period: { en: '2010–Present', it: '2010–Oggi' },
         role: {
             en: 'Senior Software Engineer & Architect',
             it: 'Senior Software Engineer & Architect',
@@ -150,7 +150,7 @@ export const careerSnapshot: readonly CareerMilestone[] = [
         accent: 'primary',
     },
     {
-        period: '2023–Present',
+        period: { en: '2023–Present', it: '2023–Oggi' },
         role: {
             en: 'Indie Product Builder',
             it: 'Indie Product Builder',
@@ -166,7 +166,7 @@ export const careerSnapshot: readonly CareerMilestone[] = [
         accent: 'primary',
     },
     {
-        period: '2010–2018',
+        period: { en: '2010–2018', it: '2010–2018' },
         role: {
             en: 'Computer Science & Modern Guitar',
             it: 'Informatica & Chitarra Moderna',
@@ -182,18 +182,18 @@ export const careerSnapshot: readonly CareerMilestone[] = [
         accent: 'primary',
     },
     {
-        period: '2024–Present',
+        period: { en: '2024–Present', it: '2024–Oggi' },
         role: {
-            en: 'Independent Prog Metal Composer',
-            it: 'Compositore Prog Metal Indipendente',
+            en: 'Independent Music Producer',
+            it: 'Produttore Musicale Indipendente',
         },
         organization: {
             en: '4 Independent Releases',
             it: '4 Release Indipendenti',
         },
         summary: {
-            en: 'Writing, arranging, mixing, and independently releasing progressive metal albums and EPs: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
-            it: 'Scrittura, arrangiamento, mix e pubblicazione indipendente di album ed EP progressive metal: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
+            en: 'Independent progressive metal albums and EPs shaped through a hybrid guitar, Guitar Pro, and AI-assisted production workflow: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
+            it: 'Album ed EP progressive metal indipendenti nati da un workflow ibrido tra chitarra, Guitar Pro e produzione AI-assisted: The Milky Way: Trajectory, Sinestesie, Random Access Thoughts, Inner Thoughts.',
         },
         accent: 'secondary',
     },
@@ -228,7 +228,7 @@ export const engineeringPrinciples: readonly PrincipleEntry[] = [
             it: 'Architettura Prima dell’Implementazione',
         },
         description: {
-            en: 'Whether designing a distributed .NET service or a 17-minute progressive suite, clear boundaries and intentional pacing prevent structural debt.',
+            en: 'Whether designing a distributed .NET service or a 17-minute progressive suite, clear boundaries and structure prevent technical debt.',
             it: 'Che si tratti di un servizio distribuito .NET o di una suite progressive da 17 minuti, confini chiari e struttura prevengono il debito tecnico.',
         },
     },
@@ -246,12 +246,12 @@ export const engineeringPrinciples: readonly PrincipleEntry[] = [
     {
         number: '03',
         title: {
-            en: 'Ruthless Subtraction',
+            en: 'Intentional Subtraction',
             it: 'Sottrazione Intenzionale',
         },
         description: {
-            en: 'Cutting unnecessary abstractions, runtime JavaScript, and decorative noise until every component and every note earns its place.',
-            it: 'Eliminare astrazioni inutili, JavaScript superfluo e rumore decorativo finché ogni componente e ogni battuta non giustificano la propria presenza.',
+            en: 'Removing unnecessary abstractions, client-side JavaScript, and visual clutter until every component and every bar earns its place.',
+            it: 'Eliminare astrazioni inutili, JavaScript superfluo e rumore visivo finché ogni componente e ogni battuta non giustificano la propria presenza.',
         },
     },
 ] as const;
@@ -260,19 +260,19 @@ export const musicConceptNotes: readonly MusicConceptNote[] = [
     {
         releaseTitle: 'Random Access Thoughts',
         year: '2025',
-        tag: '#100021 · ASCII Hex',
+        tag: '!RANDOM · ASCII Hex',
         summary: {
-            en: 'A crossover between Djent, Prog Metal, and Lofi textures anchored around Track #100021 ("Segmentation Fault") and an ASCII hex R-A-N-D-O-M motif woven into the tracklist.',
-            it: 'Un ponte tra Djent, Prog Metal e texture Lofi costruito attorno alla traccia #100021 ("Segmentation Fault") e a un motivo nascosto in esadecimale ASCII R-A-N-D-O-M.',
+            en: 'A crossover between Djent, Prog Metal, and Lofi textures structured like a program lifecycle: from Initialize() through tracks #100021–#70004D (spelling !RANDOM in ASCII hex) to Segmentation Fault and Dispose().',
+            it: 'Un incrocio tra Djent, Prog Metal e texture Lofi costruito come il ciclo di vita di un programma: da Initialize() passando per le tracce #100021–#70004D (che in esadecimale ASCII compongono !RANDOM) fino a Segmentation Fault e Dispose().',
         },
     },
     {
         releaseTitle: 'The Milky Way: Trajectory',
         year: '2026',
-        tag: '17:10 Suite',
+        tag: '10 Tracks · 17:10 Suite',
         summary: {
-            en: 'A four-part space-rock and progressive metal concept arc moving from orbital ignition to deep-space drift, culminating in the 17:10 closing suite.',
-            it: 'Un arco narrativo space-rock e progressive metal in quattro movimenti, dall’accensione orbitale alla deriva profonda fino alla suite finale da 17:10.',
+            en: 'A 10-track space-rock and progressive metal concept album tracing a voyage from orbital launch across the solar system to the 17:10 closing suite Apex: Proxima Centauri, woven with sci-fi, anime, and JRPG nods.',
+            it: 'Un concept album space-rock e progressive metal in 10 tracce, dal lancio orbitale attraverso il sistema solare fino alla suite finale da 17:10 Apex: Proxima Centauri, intrecciato a citazioni sci-fi, anime e JRPG.',
         },
     },
 ] as const;
