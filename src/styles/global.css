@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(html:not([data-theme='light']), html:not([data-theme='light']) *, .dark, .dark *));
 
 @theme {
     /* Fonts */
@@ -22,6 +22,7 @@
     --color-inverse: var(--theme-inverse);
     --color-glass-bg: var(--theme-glass-bg);
     --color-glass-border: var(--theme-glass-border);
+    --color-status-soon: var(--theme-status-soon);
 
     /* Brand Colors */
     --color-spotify: #1db954;
@@ -138,6 +139,14 @@
         --theme-inverse: rgb(8 9 12);
         --theme-glass-border: rgb(255 255 255 / 0.12);
         --theme-glass-bg: rgb(255 255 255 / 0.04);
+        --theme-status-soon: rgb(251 191 36);
+        --hero-portrait-vignette: radial-gradient(
+            circle at 50% 46%,
+            transparent 56%,
+            rgb(8 9 12 / 0.18) 78%,
+            rgb(8 9 12 / 0.44) 100%
+        );
+        --hero-portrait-ring: inset 0 0 0 1px rgb(255 255 255 / 0.1);
     }
 
     html[data-theme='light'] {
@@ -151,6 +160,9 @@
         --theme-inverse: rgb(255 255 255);
         --theme-glass-border: rgb(203 213 225);
         --theme-glass-bg: rgb(255 255 255);
+        --theme-status-soon: rgb(146 64 14);
+        --hero-portrait-vignette: none;
+        --hero-portrait-ring: none;
     }
 
     [data-landing-theme='prog'] {
@@ -201,6 +213,11 @@
 
     .landing-bg {
         filter: var(--landing-bg-filter);
+    }
+
+    .hero-portrait-overlay {
+        background: var(--hero-portrait-vignette);
+        box-shadow: var(--hero-portrait-ring);
     }
 
     body {

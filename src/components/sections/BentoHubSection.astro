@@ -107,7 +107,7 @@ const playlistCount = playlistEntry?.data.playlists.length ?? 5;
                                         class:list={[
                                             'rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase',
                                             isComingSoon
-                                                ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                                                ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
                                                 : 'border-primary/30 bg-primary/10 text-primary',
                                         ]}
                                     >
@@ -295,7 +295,7 @@ const playlistCount = playlistEntry?.data.playlists.length ?? 5;
             <div class="mb-4 flex items-center gap-2.5">
                 <span class="text-secondary font-mono text-xs font-bold">05.</span>
                 <h2 class="text-main font-sans text-lg font-bold tracking-tight">
-                    {t['bento.playlistsLabel']} &amp; {t['bento.usesLabel']}
+                    {t['bento.card05Title']}
                 </h2>
             </div>
 

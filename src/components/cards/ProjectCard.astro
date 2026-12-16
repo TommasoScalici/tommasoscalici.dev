@@ -32,12 +32,12 @@ const statusLabel = isComingSoon
             <span
                 class={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide uppercase ${
                     isComingSoon
-                        ? 'border-secondary/30 bg-secondary/10 text-secondary'
+                        ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
                         : 'border-primary/30 bg-primary/10 text-primary'
                 }`}
             >
                 <span
-                    class={`h-1.5 w-1.5 rounded-full ${isComingSoon ? 'bg-secondary' : 'bg-primary'}`}
+                    class={`h-1.5 w-1.5 rounded-full ${isComingSoon ? 'bg-status-soon' : 'bg-primary'}`}
                     aria-hidden="true"
                 ></span>
                 {statusLabel}

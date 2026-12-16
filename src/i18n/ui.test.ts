@@ -18,4 +18,12 @@ describe('i18n UI Configuration', () => {
 
         expect(enKeys).toEqual(itKeys);
     });
+
+    it('should keep Card 05 title concise with at most one ampersand', () => {
+        for (const locale of ['en', 'it'] as const) {
+            const title = ui[locale]['bento.card05Title'];
+            const ampersands = title.match(/&/g) ?? [];
+            expect(ampersands.length).toBeLessThanOrEqual(1);
+        }
+    });
 });
