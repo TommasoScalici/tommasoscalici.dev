@@ -42,12 +42,7 @@ const targetLang = lang === 'en' ? 'it' : 'en';
 // Generate a relative path for the language switcher (not absolute URL)
 const cleanPath = normalizePath(Astro.url.pathname, true);
 const targetLangUrl = targetLang === 'it' ? `/it${cleanPath}` : cleanPath;
-const currentYear = new Date().getFullYear();
-const startYear = 2010; // Career start
-const copyrightDate =
-    startYear === currentYear
-        ? startYear.toString()
-        : `${startYear.toString()} - ${currentYear.toString()}`;
+const copyrightDate = new Date().getFullYear().toString();
 ---
 
 <BaseLayout title={title} lang={lang} hasBottomNav={hasBottomNav}>

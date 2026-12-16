@@ -155,8 +155,8 @@ export const ui = {
         'bento.releasesCount': 'independent releases',
         'bento.exploreDomains': 'Explore domains',
         'bento.aboutTeaser':
-            '15+ years in enterprise & cloud software architecture, alongside independent progressive metal production.',
-        'bento.experiencePill': '15+ yrs · BC Soft S.r.l.',
+            'Senior Software Engineer at BC Soft S.r.l. (Full Remote) with a B.Sc. in Computer Science (99/110), pairing cloud & mobile architecture with independent progressive metal production.',
+        'bento.experiencePill': 'BC Soft S.r.l. · Full Remote',
         'bento.readStory': 'About & Credentials',
         'bento.playlistsLabel': 'Curated Playlists',
         'bento.playlistsSub': 'Spotify selections for coding & focus',
@@ -313,8 +313,8 @@ export const ui = {
         'bento.releasesCount': 'release indipendenti',
         'bento.exploreDomains': 'Esplora ambiti',
         'bento.aboutTeaser':
-            'Oltre 15 anni tra architettura software enterprise e cloud e produzione progressive metal indipendente.',
-        'bento.experiencePill': '15+ anni · BC Soft S.r.l.',
+            'Senior Software Engineer in BC Soft S.r.l. (Full Remote), laureato in Informatica (99/110), tra architettura cloud/mobile e produzione progressive metal indipendente.',
+        'bento.experiencePill': 'BC Soft S.r.l. · Full Remote',
         'bento.readStory': 'Profilo e Credenziali',
         'bento.playlistsLabel': 'Playlist Curate',
         'bento.playlistsSub': 'selezioni Spotify per coding e focus',

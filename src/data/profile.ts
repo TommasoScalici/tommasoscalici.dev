@@ -134,18 +134,18 @@ export const engineeringPillars: readonly EngineeringPillar[] = [
 
 export const careerSnapshot: readonly CareerMilestone[] = [
     {
-        period: { en: '2010–Present', it: '2010–Oggi' },
+        period: { en: '2021–Present', it: '2021–Oggi' },
         role: {
-            en: 'Senior Software Engineer & Architect',
-            it: 'Senior Software Engineer & Architect',
+            en: 'Full Stack Software Engineer',
+            it: 'Full Stack Software Engineer',
         },
         organization: {
-            en: 'BC Soft S.r.l.',
-            it: 'BC Soft S.r.l.',
+            en: 'BC Soft S.r.l. · Full Remote',
+            it: 'BC Soft S.r.l. · Full Remote',
         },
         summary: {
-            en: 'Enterprise .NET systems, cloud architectures on Azure and GCP, software architecture, and project analysis.',
-            it: 'Sistemi enterprise .NET, architetture cloud su Azure e GCP, software architecture e analisi progettuale.',
+            en: 'React & TypeScript micro-frontends and pnpm monorepos for Tier-1 energy utilities, serverless RESTful backends (Firebase, Google Cloud Run, Azure), cross-platform mobile apps, and EdTech backend systems.',
+            it: 'Micro-frontend React & TypeScript e monorepo pnpm per utility energetiche Tier-1, backend serverless e API REST (Firebase, Google Cloud Run, Azure), app mobile cross-platform e backend EdTech.',
         },
         accent: 'primary',
     },
@@ -160,24 +160,40 @@ export const careerSnapshot: readonly CareerMilestone[] = [
             it: 'Google Play & Wear OS',
         },
         summary: {
-            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS) and AlNetto (local-first expense & budget engine).',
-            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (pubblicata su Android & Wear OS) e AlNetto (motore local-first per spese fisse e budget).',
+            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS) and AlNetto (local-first Safe to Spend budgeting engine).',
+            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (pubblicata su Android & Wear OS) e AlNetto (app local-first per spese fisse e "Al Netto per te").',
         },
         accent: 'primary',
     },
     {
-        period: { en: '2010–2018', it: '2010–2018' },
+        period: { en: '2017–2022', it: '2017–2022' },
         role: {
-            en: 'Computer Science & Modern Guitar',
-            it: 'Informatica & Chitarra Moderna',
+            en: 'B.Sc. in Computer Science (99/110) & Modern Guitar',
+            it: 'Laurea in Informatica (99/110) & Chitarra Moderna',
         },
         organization: {
-            en: 'University & Accademia Lizard',
-            it: 'Università & Accademia Lizard',
+            en: 'University of Palermo · Accademia Lizard',
+            it: 'Università degli Studi di Palermo · Accademia Lizard',
         },
         summary: {
-            en: 'Academic Computer Science foundations paired with formal training in modern guitar, harmony, and polyrhythmic arrangement.',
-            it: 'Formazione accademica in Informatica affiancata agli studi di chitarra moderna, armonia e arrangiamento poliritmico.',
+            en: 'Bachelor’s Degree in Computer Science (Software Engineering, Algorithms, Computer Vision, Operating Systems) completed alongside modern guitar, harmony, and polyrhythmic arrangement studies at Accademia Lizard Palermo.',
+            it: 'Laurea Triennale in Informatica (Ingegneria del Software, Algoritmi, Computer Vision, Sistemi Operativi) conseguita in parallelo agli studi di chitarra moderna, armonia e arrangiamento poliritmico all’Accademia Lizard di Palermo.',
+        },
+        accent: 'primary',
+    },
+    {
+        period: { en: 'Mar 2013 – Feb 2015', it: 'Mar 2013 – Feb 2015' },
+        role: {
+            en: 'Software Developer',
+            it: 'Software Developer',
+        },
+        organization: {
+            en: 'SOGEST S.r.l. · Palermo',
+            it: 'SOGEST S.r.l. · Palermo',
+        },
+        summary: {
+            en: 'Enterprise CRM/ERP modules (MVVM, Dependency Injection, OOP), interactive Raspberry Pi IoT multimedia kiosk with proximity sensors, and secure Android OTP authentication app.',
+            it: 'Moduli enterprise per sistemi CRM/ERP (MVVM, Dependency Injection, OOP), chiosco multimediale IoT interattivo su Raspberry Pi con sensori di prossimità e app Android per autenticazione OTP.',
         },
         accent: 'primary',
     },

@@ -10,12 +10,23 @@ import {
 } from './profile';
 
 describe('profile Single Source of Truth', () => {
-    it('defines 3 engineering pillars, 4 career milestones, 2 active certifications, 3 principles, and 2 music concept notes', () => {
+    it('defines 3 engineering pillars, 5 career milestones, 2 active certifications, 3 principles, and 2 music concept notes', () => {
         expect(engineeringPillars).toHaveLength(3);
-        expect(careerSnapshot).toHaveLength(4);
+        expect(careerSnapshot).toHaveLength(5);
         expect(activeCertifications).toHaveLength(2);
         expect(engineeringPrinciples).toHaveLength(3);
         expect(musicConceptNotes).toHaveLength(2);
+    });
+
+    it('matches verified CV timeline dates and organizations without legacy hallucinations', () => {
+        const serialized = JSON.stringify(careerSnapshot);
+        expect(serialized).toContain('2021–Present');
+        expect(serialized).toContain('2017–2022');
+        expect(serialized).toContain('Mar 2013 – Feb 2015');
+        expect(serialized).toContain('SOGEST S.r.l.');
+        expect(serialized).toContain('99/110');
+        expect(serialized).not.toContain('2010–Present');
+        expect(serialized).not.toContain('2010–2018');
     });
 
     it('contains zero legacy SharePoint or volatile GEAP references in public profile data', () => {
