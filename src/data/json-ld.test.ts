@@ -167,7 +167,31 @@ describe('json-ld', () => {
             expect(milkyWay).toBeDefined();
             expect(milkyWay?.datePublished).toBe('2026-10-02');
             expect(milkyWay?.url).toBe('https://open.spotify.com/album/0kifvMwkFzF0ofbTqzyr8p');
-            expect((milkyWay?.track as unknown[]).length).toBe(10);
+            expect(milkyWay?.sameAs).toEqual([
+                'https://www.deezer.com/album/1040806382',
+                'https://tidal.com/browse/album/547336883',
+                'https://music.amazon.com/albums/B0HC1X2CSS',
+                'https://music.youtube.com/playlist?list=OLAK5uy_npKMijZR-XZCC-A9pYEbgDyA8cT9JNXAA',
+                'https://tommasoscalici.bandcamp.com/album/the-milky-way-trajectory',
+            ]);
+            expect(milkyWay?.recordLabel).toEqual({
+                '@type': 'Organization',
+                name: 'Independent',
+            });
+            const milkyWayTracks = milkyWay?.track as { isrcCode?: string }[];
+            expect(milkyWayTracks.length).toBe(10);
+            expect(milkyWayTracks.map((t) => t.isrcCode)).toEqual([
+                'GXLF32627269',
+                'GXLF32627270',
+                'GXLF32627271',
+                'GXLF32627272',
+                'GXLF32627273',
+                'GXLF32627274',
+                'GXLF32627275',
+                'GXLF32627276',
+                'GXLF32627277',
+                'GXLF32627278',
+            ]);
             expect(milkyWay?.albumReleaseType).toBe('https://schema.org/AlbumRelease');
 
             const schemaWithoutImages = getCombinedSchema(url, image);

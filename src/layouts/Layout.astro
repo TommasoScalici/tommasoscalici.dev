@@ -3,7 +3,6 @@ import '@fontsource-variable/jetbrains-mono';
 
 import { ClientRouter } from 'astro:transitions';
 
-import logoImage from '../assets/logo.webp';
 import CommandPalette from '../components/dialogs/CommandPalette.astro';
 import ContactDialog from '../components/dialogs/ContactDialog.astro';
 import SEOHead from '../components/head/SEOHead.astro';
@@ -24,7 +23,7 @@ interface Props {
 
 const {
     title,
-    description = 'Senior Software Engineer & Architect · Prog Metal Composer',
+    description = 'Senior Software Engineer & Architect · Prog Metal Producer',
     lang = defaultLang,
     hideBottomNav = false,
 } = Astro.props;
@@ -162,7 +161,6 @@ const copyrightDate = new Date().getFullYear().toString();
             t={t}
             navItems={desktopNavItems}
             activeNavKey={activeNavKey}
-            logoSrc={logoImage}
             targetLangUrl={targetLangUrl}
             hasBottomNav={hasBottomNav}
         />

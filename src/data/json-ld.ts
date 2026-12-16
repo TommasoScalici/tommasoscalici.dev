@@ -270,6 +270,9 @@ const getSoftwareApplicationsSchema = (origin: string) => [
 const getMusicReleasesSchema = (origin: string, albumImages?: Record<string, string>) =>
     rawReleases.map(({ slug, data }) => {
         const spotifyUrl = data.links?.spotify;
+        const sameAs = Object.entries(data.links ?? {}).flatMap(([key, value]) =>
+            key !== 'spotify' && value ? [value] : [],
+        );
         const resolvedImage = albumImages?.[slug];
         const genres = data.genre
             .split('/')
@@ -279,6 +282,7 @@ const getMusicReleasesSchema = (origin: string, albumImages?: Record<string, str
         return {
             '@type': 'MusicAlbum' as const,
             ...(spotifyUrl ? { '@id': spotifyUrl, url: spotifyUrl } : {}),
+            ...(sameAs.length > 0 ? { sameAs } : {}),
             name: data.title,
             byArtist: { '@id': `${origin}/#person` },
             ...(data.releaseDate ? { datePublished: data.releaseDate } : {}),
@@ -286,6 +290,8 @@ const getMusicReleasesSchema = (origin: string, albumImages?: Record<string, str
                 data.type === 'EP'
                     ? 'https://schema.org/EPRelease'
                     : 'https://schema.org/AlbumRelease',
+            albumProductionType: 'https://schema.org/StudioAlbum' as const,
+            recordLabel: { '@type': 'Organization' as const, name: 'Independent' },
             ...(resolvedImage ? { image: resolvedImage } : {}),
             numTracks: data.tracks?.length ?? 0,
             genre: genres,

@@ -16,7 +16,7 @@ interface Props {
     image?: string;
 }
 
-const { title, description, image = '/og-image.webp' } = Astro.props;
+const { title, description, image = '/og-image.png' } = Astro.props;
 
 // 1. Canonical & Hreflang Logic
 const canonicalURL = new URL(normalizePath(Astro.url.pathname), Astro.site);
@@ -71,6 +71,7 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
         },
         image: {
             alt: title,
+            type: 'image/png',
             width: 1200,
             height: 630,
         },
@@ -83,9 +84,10 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
     }}
     extend={{
         link: [
-            { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
-            { rel: 'icon', href: '/apple-touch-icon.png', type: 'image/png', sizes: '180x180' },
-            { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+            { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+            { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+            { rel: 'icon', href: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+            { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
             // Hreflangs
             { rel: 'alternate', hreflang: 'en', href: enUrl },
             { rel: 'alternate', hreflang: 'it', href: itUrl },
