@@ -1,20 +1,20 @@
 ---
 title: 'AlNetto - Termini di Servizio'
-description: 'Termini di Servizio, licenza GNU GPL v3.0, diritti sul marchio e disclaimer di utilizzo per AlNetto.'
+description: 'Termini di Servizio, licenza GNU GPL v3.0, condizioni lista d’attesa AlNetto PRO, diritti sul marchio e disclaimer di utilizzo per AlNetto.'
 ---
 
-<p class="text-sm text-muted">Ultimo aggiornamento: 13 Dicembre 2026</p>
+<p class="text-sm text-muted">Ultimo aggiornamento: 16 Dicembre 2026</p>
 
-Benvenuto in **AlNetto** ("l’App"), sviluppata e mantenuta da **Tommaso Scalici** ("Sviluppatore"). Installando o utilizzando l’App accetti i presenti Termini di Servizio.
+Benvenuto in **AlNetto** ("l’App", v1.12.0), sviluppata e mantenuta da **Tommaso Scalici** ("Sviluppatore"). Installando o utilizzando l’App accetti i presenti Termini di Servizio.
 
 <hr class="my-8 border-surface" />
 
 ## 1. Natura dell’App e Disclaimer
 
-AlNetto è uno strumento personale per registrare manualmente spese fisse ricorrenti e confrontarle con un budget mensile.
+AlNetto è uno strumento personale per registrare manualmente spese fisse ricorrenti, bollette variabili e capacità di budget mensile.
 
 - Tutti gli importi sono inseriti manualmente dall’utente. L’App **non** si connette a banche, API open-banking o servizi di pagamento.
-- Calcoli e riepiloghi hanno finalità esclusivamente informative e organizzative personali e **non costituiscono consulenza finanziaria, contabile, fiscale o legale**.
+- Calcoli, riepiloghi "Al Netto per te" e proiezioni a 12 mesi hanno finalità esclusivamente informative e organizzative personali e **non costituiscono consulenza finanziaria, contabile, fiscale o legale**.
 - L’utente resta l’unico responsabile della verifica dei propri importi e scadenze.
 
 <hr class="my-8 border-surface" />
@@ -26,11 +26,12 @@ AlNetto è uno strumento personale per registrare manualmente spese fisse ricorr
 
 <hr class="my-8 border-surface" />
 
-## 3. Modalità Ospite, Account e Sync Cloud UE
+## 3. Modalità Ospite, Account e AlNetto PRO
 
-- **Modalità Ospite:** Le funzionalità principali operano completamente offline su database SQLite locale, senza richiedere alcun account.
-- **Google Sign-In facoltativo:** La sincronizzazione multi-dispositivo richiede l’accesso con un Account Google. Sei responsabile della sicurezza delle tue credenziali.
-- **Rimozione dati:** Puoi interrompere il sync cloud ed eliminare definitivamente il tuo account e i dati cloud in qualsiasi momento dall’App o seguendo le istruzioni alla pagina <a href="/it/apps/alnetto/data-deletion/">Cancellazione Dati</a>.
+- **Modalità Ospite:** Le funzionalità principali operano completamente offline su database locale Drift (SQLite) nella sandbox privata Android (con `allowBackup="false"`), senza richiedere alcun account.
+- **AlNetto PRO (In arrivo / Lista d’attesa gratuita):** Nella **v1.12.0**, la sincronizzazione cloud multi-dispositivo UE e le funzioni AI assistive fanno parte del piano **AlNetto PRO**, attualmente in Early Access tramite **lista d’attesa gratuita**, senza acquisti in-app attivi né Google Play Billing.
+- **Google Sign-In facoltativo:** L’iscrizione alla lista d’attesa AlNetto PRO e la futura sincronizzazione cloud richiedono l’accesso con un Account Google. Sei responsabile della sicurezza delle tue credenziali.
+- **Rimozione dati:** Puoi uscire dalla lista d’attesa in qualsiasi momento dal pannello **AlNetto PRO** nell’App, oppure eliminare definitivamente account, dati cloud e dati locali seguendo le istruzioni alla pagina <a href="/it/apps/alnetto/data-deletion/">Cancellazione Dati</a>.
 
 <hr class="my-8 border-surface" />
 
@@ -46,7 +47,7 @@ Ti impegni a non:
 
 ## 5. Esclusione di Garanzie e Limitazione di Responsabilità
 
-L’APP È FORNITA **"COSÌ COM’È"** E **"SECONDO DISPONIBILITÀ"**, SENZA GARANZIE ESPLICITE O IMPLICITE. NEI LIMITI MASSIMI CONSENTITI DALLA LEGGE APPLICABILE, TOMMASO SCALICI NON È RESPONSABILE PER DANNI INDIRETTI, INCIDENTALI, CONSEQUENZIALI O PERDITE FINANZIARIE DERIVANTI DALL’USO O DALL’IMPOSSIBILITÀ DI UTILIZZO DELL’APP.
+L’APP È FORNITA **"COSÌ COM’È"** E **"SECONDO DISPONIBILITÀ"**, SENZA GARANZIE ESPLICITE O IMPLICITE. NEI LIMITI MASSIMI CONSENTITI DALLA LEGGE APPLICABILE, **SALVI I CASI DI DOLO O COLPA GRAVE E FATTI SALVI I DIRITTI INDEROGABILI RICONOSCIUTI AI CONSUMATORI DALLA NORMATIVA ITALIANA ED EUROPEA APPLICABILE**, TOMMASO SCALICI NON È RESPONSABILE PER DANNI INDIRETTI, INCIDENTALI, CONSEQUENZIALI O PERDITE FINANZIARIE DERIVANTI DALL’USO O DALL’IMPOSSIBILITÀ DI UTILIZZO DELL’APP.
 
 <hr class="my-8 border-surface" />
 

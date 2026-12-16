@@ -1,6 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { ALNETTO_APP, ALNETTO_CONFIG } from './alnetto';
+
+const legalFiles = [
+    'src/content/legal/alnetto/privacy-policy.md',
+    'src/content/legal/alnetto/privacy-policy.it.md',
+    'src/content/legal/alnetto/terms-of-service.md',
+    'src/content/legal/alnetto/terms-of-service.it.md',
+    'src/content/legal/alnetto/data-deletion.md',
+    'src/content/legal/alnetto/data-deletion.it.md',
+] as const;
 
 describe('alnetto data configuration', () => {
     it('contains valid HTTPS policy URL and support email', () => {
@@ -18,10 +30,11 @@ describe('alnetto data configuration', () => {
         expect(ALNETTO_APP.repoUrl).toBeUndefined();
     });
 
-    it('provides complete bilingual SEO, feature, and legal definitions', () => {
+    it('provides complete bilingual SEO, feature, accessibility, and legal definitions', () => {
         expect(ALNETTO_APP.seo.title.en).not.toBe(ALNETTO_APP.seo.title.it);
         expect(ALNETTO_APP.features.items.length).toBe(6);
         expect(ALNETTO_APP.legal.links.length).toBe(3);
+        expect(ALNETTO_APP.accessibility?.items.length).toBeGreaterThanOrEqual(3);
 
         for (const feature of ALNETTO_APP.features.items) {
             expect(feature.icon).toBeTruthy();
@@ -35,6 +48,25 @@ describe('alnetto data configuration', () => {
             expect(link.slug).toMatch(/^[a-z0-9-]+$/);
             expect(link.title.en).toBeTruthy();
             expect(link.title.it).toBeTruthy();
+        }
+    });
+
+    it('enforces v1.12.0 truthfulness guardrails (never claims SQLCipher or AES-256, documents .xlsx and pro_waitlist)', () => {
+        const serializedApp = JSON.stringify(ALNETTO_APP);
+        expect(serializedApp).not.toMatch(/sqlcipher/i);
+        expect(serializedApp).not.toMatch(/aes-?256/i);
+        expect(serializedApp).toContain('.xlsx');
+        expect(serializedApp).toContain('pro_waitlist');
+
+        for (const relPath of legalFiles) {
+            const content = readFileSync(resolve(process.cwd(), relPath), 'utf8');
+            expect(content).not.toMatch(/sqlcipher/i);
+            expect(content).not.toMatch(/aes-?256/i);
+            expect(content).toMatch(/2026/);
+            if (!relPath.includes('terms-of-service')) {
+                expect(content).toContain('.xlsx');
+                expect(content).toContain('pro_waitlist');
+            }
         }
     });
 });

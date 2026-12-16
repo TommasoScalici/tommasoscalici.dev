@@ -1,8 +1,8 @@
 {
     "title": "AlNetto",
     "description": {
-        "en": "Privacy-first, local-first Android app for tracking recurring fixed expenses against a monthly budget. Guest Mode by default with SQLite persistence, integer-cent financial math, and optional EU cloud sync.",
-        "it": "App Android privacy-first e local-first per tenere sotto controllo spese fisse ricorrenti e budget mensile. Modalità Ospite di default su SQLite locale, calcoli finanziari esatti in centesimi e sincronizzazione cloud UE facoltativa."
+        "en": "Privacy-first, local-first Android app (v1.12.0) for Safe to Spend (\"Al Netto per te\") calculations, Accrual vs Cashflow views, 12-month projections, and JSON/CSV/XLSX export. EU cloud sync & AI coming soon via AlNetto PRO (free Early Access waitlist).",
+        "it": "App Android privacy-first e local-first (v1.12.0) per il calcolo \"Al Netto per te\", viste Spalmato vs Cassa Mese, proiezioni a 12 mesi ed export JSON/CSV/XLSX. Sync cloud UE e AI in arrivo con AlNetto PRO (lista d'attesa gratuita)."
     },
     "techStack": ["Flutter", "Dart", "Android", "Riverpod", "Drift SQLite", "Firebase"],
     "featured": true,

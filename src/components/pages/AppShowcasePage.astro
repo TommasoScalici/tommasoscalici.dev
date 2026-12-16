@@ -215,6 +215,48 @@ const isComingSoon = app.status === 'coming-soon';
         </div>
     </section>
 
+    {app.accessibility && (
+        <section class="relative px-6 py-8 md:py-12">
+            <div class="mx-auto max-w-4xl">
+                <div class="border-surface bg-surface/40 rounded-3xl border p-8 backdrop-blur-xl md:p-12">
+                    <div class="mb-6 flex items-center gap-3">
+                        <div class="border-primary/30 bg-primary/10 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+                            <Icon name="lucide:accessibility" class="text-primary h-5 w-5" />
+                        </div>
+                        <div>
+                            <h2 class="text-main font-sans text-xl font-bold md:text-2xl">
+                                {getLocalized(app.accessibility.title)}
+                            </h2>
+                            <p class="text-muted text-xs">
+                                {getLocalized(app.accessibility.subtitle)}
+                            </p>
+                        </div>
+                    </div>
+
+                    <ul class="text-muted space-y-2.5 text-sm leading-relaxed">
+                        {app.accessibility.items.map((item) => (
+                            <li>
+                                <strong class="text-main">{getLocalized(item.label)}:</strong>{' '}
+                                {getLocalized(item.text)}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <p class="text-muted mt-5 text-xs leading-relaxed">
+                        {getLocalized(app.accessibility.feedbackPrefix)}{' '}
+                        <a
+                            href={`mailto:${app.supportEmail}`}
+                            class="text-primary hover:text-secondary underline"
+                        >
+                            {app.supportEmail}
+                        </a>
+                        .
+                    </p>
+                </div>
+            </div>
+        </section>
+    )}
+
     <!-- Legal & Policies Section -->
     <section class="relative px-6 py-12 pb-24 md:py-16 md:pb-32">
         <div class="mx-auto max-w-5xl">

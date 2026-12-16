@@ -24,7 +24,7 @@ Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutt
 
 ## Featured Projects
 - [Tax Code by Tommaso Scalici](https://tommasoscalici.dev/apps/taxcode/): Published Android and Wear OS application built with Flutter for calculating, verifying, and managing Italian tax codes with offline-first architecture, Gemini AI document scanning, and optional cloud sync.
-- [AlNetto](https://tommasoscalici.dev/apps/alnetto/): Coming soon (internal testing). Privacy-first, local-first Android app built with Flutter, Riverpod, and Drift SQLite for tracking recurring fixed expenses against a monthly budget, with integer minor-unit financial math and optional EU cloud sync.
+- [AlNetto](https://tommasoscalici.dev/apps/alnetto/): Coming soon (v1.12.0 internal testing). Privacy-first, local-first Android app built with Flutter, Riverpod, and Drift SQLite for Safe to Spend ("Al Netto per te") budgeting, Accrual vs Cashflow views, 12-month projections, JSON/CSV/XLSX export, Jetpack Glance widget, and AlNetto PRO (EU cloud sync & AI) free Early Access waitlist.
 
 ## Social & Professional Links
 - [LinkedIn Profile](https://www.linkedin.com/in/tommasoscalici): Professional background, earlier credentials, and enterprise engineering experience.

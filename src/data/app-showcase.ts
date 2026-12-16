@@ -68,6 +68,15 @@ export interface AppShowcaseData {
         readonly readDocument: LocalizedText;
         readonly links: readonly AppShowcaseLegalLink[];
     };
+    readonly accessibility?: {
+        readonly title: LocalizedText;
+        readonly subtitle: LocalizedText;
+        readonly items: readonly {
+            readonly label: LocalizedText;
+            readonly text: LocalizedText;
+        }[];
+        readonly feedbackPrefix: LocalizedText;
+    };
     readonly contact: {
         readonly developerLabel: LocalizedText;
         readonly supportLabel: LocalizedText;
