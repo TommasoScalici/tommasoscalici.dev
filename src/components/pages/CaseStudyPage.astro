@@ -1,0 +1,237 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+
+import type { Locale } from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+
+interface Props {
+    entry: CollectionEntry<'caseStudies'>;
+    lang: Locale;
+}
+
+const { entry, lang } = Astro.props;
+const t = ui[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const projectsHref = `${prefix}/projects/`;
+const cs = entry.data;
+
+const statusLabel = (() => {
+    switch (cs.status) {
+        case 'live':
+            return t['caseStudies.status.live'];
+        case 'private-beta':
+            return t['caseStudies.status.privateBeta'];
+        case 'open-source':
+            return t['caseStudies.status.openSource'];
+        case 'nda-anonymized':
+            return t['caseStudies.status.ndaAnonymized'];
+    }
+})();
+
+const isBeta = cs.status === 'private-beta';
+const appPageHref = cs.appPageUrl
+    ? cs.appPageUrl.startsWith('/')
+        ? `${prefix}${cs.appPageUrl}`
+        : cs.appPageUrl
+    : undefined;
+---
+
+<Layout title={`${cs.title[lang]} | Tommaso Scalici`} description={cs.summary[lang]} lang={lang}>
+    <article class="mx-auto max-w-5xl px-6 py-12 md:py-16">
+        <a
+            href={projectsHref}
+            class="text-muted hover:text-primary focus-visible:ring-primary mb-8 inline-flex min-h-10 items-center gap-2 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+        >
+            <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t['caseStudies.backToProjects']}</span>
+        </a>
+
+        {/* Header */}
+        <header class="mb-10">
+            <div class="mb-4 flex flex-wrap items-center gap-3">
+                <span
+                    class:list={[
+                        'rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase',
+                        isBeta
+                            ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
+                            : 'border-primary/30 bg-primary/10 text-primary',
+                    ]}
+                >
+                    {statusLabel}
+                </span>
+                <span class="text-muted font-mono text-xs">{cs.timeframe}</span>
+            </div>
+
+            <h1 class="text-main mb-3 font-sans text-3xl font-extrabold tracking-tight md:text-5xl">
+                {cs.title[lang]}
+            </h1>
+            <p class="text-muted mb-6 text-lg leading-relaxed md:text-xl">{cs.subtitle[lang]}</p>
+
+            {/* Metadata Strip */}
+            <dl class="border-surface bg-surface/30 grid grid-cols-1 gap-4 rounded-2xl border p-5 backdrop-blur-xl sm:grid-cols-2">
+                <div>
+                    <dt class="text-muted font-mono text-[11px] uppercase">
+                        {t['caseStudies.role']}
+                    </dt>
+                    <dd class="text-main mt-1 text-sm font-semibold">{cs.role[lang]}</dd>
+                </div>
+                <div>
+                    <dt class="text-muted font-mono text-[11px] uppercase">
+                        {t['caseStudies.timeframe']}
+                    </dt>
+                    <dd class="text-main mt-1 font-mono text-sm font-semibold">{cs.timeframe}</dd>
+                </div>
+            </dl>
+
+            {/* External / Showcase Actions */}
+            {(cs.repoUrl || cs.liveUrl || appPageHref) && (
+                <div class="mt-6 flex flex-wrap gap-3">
+                    {cs.liveUrl && (
+                        <a
+                            href={cs.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon
+                                name="simple-icons:googleplay"
+                                class="h-4 w-4"
+                                aria-hidden="true"
+                            />
+                            <span>{t['caseStudies.viewLive']}</span>
+                        </a>
+                    )}
+                    {cs.repoUrl && (
+                        <a
+                            href={cs.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="border-surface bg-surface/40 text-main hover:border-primary/50 hover:text-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon name="simple-icons:github" class="h-4 w-4" aria-hidden="true" />
+                            <span>{t['caseStudies.viewRepo']}</span>
+                        </a>
+                    )}
+                    {appPageHref && (
+                        <a
+                            href={appPageHref}
+                            class="border-surface bg-surface/40 text-main hover:border-primary/50 hover:text-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                        >
+                            <Icon name="lucide:smartphone" class="h-4 w-4" aria-hidden="true" />
+                            <span>{t['caseStudies.viewAppPage']}</span>
+                        </a>
+                    )}
+                </div>
+            )}
+        </header>
+
+        {/* NDA Notice */}
+        {cs.ndaNote && (
+            <aside class="border-primary/25 bg-primary/5 mb-10 flex items-start gap-3 rounded-2xl border p-5">
+                <Icon
+                    name="lucide:shield-alert"
+                    class="text-primary mt-0.5 h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                />
+                <p class="text-muted text-sm leading-relaxed">{cs.ndaNote[lang]}</p>
+            </aside>
+        )}
+
+        {/* Verified Metrics */}
+        {cs.metrics && cs.metrics.length > 0 && (
+            <section class="mb-10" aria-labelledby="case-study-metrics">
+                <h2
+                    id="case-study-metrics"
+                    class="text-muted mb-4 font-mono text-xs font-semibold tracking-wider uppercase"
+                >
+                    {t['caseStudies.metrics']}
+                </h2>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    {cs.metrics.map((metric) => (
+                        <div class="border-primary/25 bg-surface/35 rounded-2xl border p-5 backdrop-blur-xl">
+                            <div class="text-primary font-mono text-2xl font-extrabold">
+                                {metric.value}
+                            </div>
+                            <div class="text-muted mt-1 text-xs font-medium">
+                                {metric.label[lang]}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </section>
+        )}
+
+        {/* Context & System Architecture */}
+        <div class="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                <h2 class="text-main mb-3 font-sans text-lg font-bold">
+                    {t['caseStudies.challenge']}
+                </h2>
+                <p class="text-muted text-sm leading-relaxed">{cs.challenge[lang]}</p>
+            </section>
+
+            <section class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                <h2 class="text-main mb-3 font-sans text-lg font-bold">
+                    {t['caseStudies.architecture']}
+                </h2>
+                <p class="text-muted text-sm leading-relaxed">{cs.architecture[lang]}</p>
+            </section>
+        </div>
+
+        {/* Architectural Decisions */}
+        <section class="mb-10">
+            <h2 class="text-muted mb-4 font-mono text-xs font-semibold tracking-wider uppercase">
+                {t['caseStudies.decisions']}
+            </h2>
+            <div class="space-y-4">
+                {cs.decisions.map((decision, idx) => (
+                    <div class="border-surface bg-surface/30 rounded-2xl border p-6 backdrop-blur-xl">
+                        <div class="mb-2 flex items-center gap-2.5">
+                            <span class="text-primary font-mono text-xs font-bold">
+                                0{(idx + 1).toString()}.
+                            </span>
+                            <h3 class="text-main font-sans text-base font-bold">
+                                {decision.title[lang]}
+                            </h3>
+                        </div>
+                        <p class="text-muted text-sm leading-relaxed">{decision.detail[lang]}</p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        {/* Outcomes & Stack */}
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <section class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                <h2 class="text-main mb-4 font-sans text-lg font-bold">
+                    {t['caseStudies.outcomes']}
+                </h2>
+                <ul class="space-y-3">
+                    {cs.outcomes.map((outcome) => (
+                        <li class="text-muted flex items-start gap-2.5 text-sm leading-relaxed">
+                            <Icon
+                                name="lucide:check-circle-2"
+                                class="text-primary mt-0.5 h-4 w-4 shrink-0"
+                                aria-hidden="true"
+                            />
+                            <span>{outcome[lang]}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl">
+                <h2 class="text-main mb-4 font-sans text-lg font-bold">{t['caseStudies.stack']}</h2>
+                <div class="flex flex-wrap gap-2">
+                    {cs.stack.map((tech) => (
+                        <span class="border-glass-border bg-background/60 text-main rounded-lg border px-3 py-1 font-mono text-xs font-medium">
+                            {tech}
+                        </span>
+                    ))}
+                </div>
+            </section>
+        </div>
+    </article>
+</Layout>

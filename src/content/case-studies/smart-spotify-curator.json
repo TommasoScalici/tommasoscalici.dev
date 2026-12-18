@@ -1,0 +1,83 @@
+{
+    "order": 4,
+    "title": {
+        "en": "Smart Spotify Curator — Deterministic LLM Engine",
+        "it": "Smart Spotify Curator — Motore LLM Deterministico"
+    },
+    "subtitle": {
+        "en": "React 19 + Firebase Functions Gen 2 app with dual-model Gemini fallback, dry-run diff mutations, and OAuth CSRF proxy",
+        "it": "App React 19 + Firebase Functions Gen 2 con fallback dual-model Gemini, mutazioni diff dry-run e proxy OAuth CSRF"
+    },
+    "category": "ai-automation",
+    "status": "open-source",
+    "timeframe": "2025–Present",
+    "role": {
+        "en": "Creator & AI Systems Engineer",
+        "it": "Creatore & AI Systems Engineer"
+    },
+    "summary": {
+        "en": "Built an open-source AI playlist curation utility (v1.15.1) combining React 19 and Firebase Cloud Functions Gen 2 with @google/genai structured outputs (Gemini 3.8 Flash + 3.5 Flash-Lite fallback), a deterministic DiffCalculator with Dry-Run preview, and server-side OAuth 2.0 CSRF protection.",
+        "it": "Utility open-source di curatela AI per playlist (v1.15.1) con React 19 e Firebase Cloud Functions Gen 2, output strutturati @google/genai (fallback Gemini 3.8 Flash / 3.5 Flash-Lite), DiffCalculator deterministico con anteprima Dry-Run e protezione OAuth 2.0 CSRF server-side."
+    },
+    "challenge": {
+        "en": "Delegating live Spotify playlist edits directly to an LLM risks destructive mutations, hallucinated track URIs, rate-limit failures, and fragile client-side OAuth token handling. The goal was to wrap generative AI inside deterministic software boundaries.",
+        "it": "Affidare modifiche live su playlist Spotify direttamente a un LLM espone a mutazioni distruttive, URI allucinati, errori di rate-limit e gestione insicura dei token OAuth lato client. L’obiettivo era racchiudere l’AI generativa dentro confini software deterministici."
+    },
+    "architecture": {
+        "en": "A React 19 + TypeScript frontend communicates with Firebase Cloud Functions Gen 2 acting as both an OAuth 2.0 PKCE/CSRF security boundary and an AI orchestration layer using the @google/genai Interactions API. Proposed playlist changes are never applied directly: they pass through a pure DiffCalculator producing an inspectable Dry-Run plan first.",
+        "it": "Un frontend React 19 + TypeScript dialoga con Firebase Cloud Functions Gen 2 che fungono sia da confine di sicurezza OAuth 2.0 PKCE/CSRF sia da layer di orchestrazione AI tramite @google/genai Interactions API. Le modifiche proposte non vengono mai applicate direttamente, ma passano da un DiffCalculator puro con piano Dry-Run ispezionabile."
+    },
+    "decisions": [
+        {
+            "title": {
+                "en": "Dual-Model Fallback & Structured Outputs",
+                "it": "Fallback Dual-Model & Output Strutturati"
+            },
+            "detail": {
+                "en": "Enforced strict JSON schemas via @google/genai with automatic fallback from Gemini 3.8 Flash to Gemini 3.5 Flash-Lite to preserve availability under quota or latency spikes.",
+                "it": "Schemi JSON rigorosi tramite @google/genai con fallback automatico da Gemini 3.8 Flash a Gemini 3.5 Flash-Lite per garantire disponibilità anche in caso di picchi di latenza o quota."
+            }
+        },
+        {
+            "title": {
+                "en": "Deterministic DiffCalculator with Dry-Run",
+                "it": "DiffCalculator Deterministico con Dry-Run"
+            },
+            "detail": {
+                "en": "Separated AI track-selection reasoning from playlist mutation: a deterministic diff engine computes exact additions, removals, and reorderings for user preview before any Spotify API write.",
+                "it": "Separazione tra ragionamento AI e mutazione della playlist: un motore diff deterministico calcola aggiunte, rimozioni e riordini esatti mostrati in anteprima prima di scrivere su Spotify."
+            }
+        },
+        {
+            "title": {
+                "en": "Server-Side OAuth 2.0 CSRF Boundary",
+                "it": "Confine OAuth 2.0 CSRF Server-Side"
+            },
+            "detail": {
+                "en": "Kept OAuth token exchange, state validation, and refresh flows inside Firebase Cloud Functions Gen 2 rather than exposing secrets or fragile state in browser storage.",
+                "it": "Scambio token, validazione state e refresh gestiti interamente in Firebase Cloud Functions Gen 2 evitando l’esposizione di segreti o stati fragili nel browser."
+            }
+        }
+    ],
+    "outcomes": [
+        {
+            "en": "Eliminated unreviewed destructive playlist edits through mandatory Dry-Run diff inspection.",
+            "it": "Eliminazione di modifiche distruttive non revisionate grazie all’ispezione obbligatoria del diff Dry-Run."
+        },
+        {
+            "en": "Published as an open-source reference utility (v1.15.1); intentionally scoped as a personal/developer-mode tool due to Spotify's 25-user Developer Mode cap.",
+            "it": "Pubblicata come utility open-source di riferimento (v1.15.1), volutamente mantenuta in ambito personale/developer a causa del limite Spotify Developer Mode a 25 utenti."
+        }
+    ],
+    "stack": [
+        "React 19",
+        "TypeScript",
+        "Firebase Functions Gen 2",
+        "@google/genai",
+        "Gemini 3.8 Flash",
+        "OAuth 2.0",
+        "Spotify Web API",
+        "Vitest"
+    ],
+    "repoUrl": "https://github.com/TommasoScalici/smart-spotify-playlist-curator"
+}

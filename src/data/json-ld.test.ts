@@ -30,7 +30,7 @@ describe('json-ld', () => {
             expect(identityNode?.name).toBe('Tommaso Scalici');
             expect(identityNode?.url).toBe('https://tommasoscalici.dev');
             expect(identityNode?.image).toBe(image);
-            expect(identityNode?.jobTitle).toContain('Senior Software Engineer & Architect');
+            expect(identityNode?.jobTitle).toContain('Senior Full-Stack & Cloud AI Engineer');
             expect(identityNode?.mainEntityOfPage).toEqual({
                 '@type': 'WebPage',
                 '@id': 'https://tommasoscalici.dev/about/',
@@ -78,6 +78,38 @@ describe('json-ld', () => {
                 (node) => node['@type'] === 'BreadcrumbList',
             ) as { itemListElement: { name: string }[] };
             expect(projectsCrumbs.itemListElement.map((i) => i.name)).toEqual(['Home', 'Projects']);
+
+            const caseStudyGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/projects/ai-document-intelligence/'),
+                image,
+                undefined,
+                { title: 'AI Document Intelligence Platform', description: 'Case study desc' },
+            )['@graph'] as Record<string, unknown>[];
+            expect(caseStudyGraph.some((node) => node['@type'] === 'TechArticle')).toBe(true);
+            const caseStudyCrumbs = caseStudyGraph.find(
+                (node) => node['@type'] === 'BreadcrumbList',
+            ) as { itemListElement: { name: string }[] };
+            expect(caseStudyCrumbs.itemListElement.map((i) => i.name)).toEqual([
+                'Home',
+                'Projects',
+                'AI Document Intelligence Platform',
+            ]);
+
+            const itCaseStudyGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/it/projects/tax-code/'),
+                image,
+                undefined,
+                { title: 'Tax Code — Cross-Device & OCR Gemini', description: 'IT case study' },
+            )['@graph'] as Record<string, unknown>[];
+            expect(itCaseStudyGraph.some((node) => node['@type'] === 'TechArticle')).toBe(true);
+            const itCaseStudyCrumbs = itCaseStudyGraph.find(
+                (node) => node['@type'] === 'BreadcrumbList',
+            ) as { itemListElement: { name: string }[] };
+            expect(itCaseStudyCrumbs.itemListElement.map((i) => i.name)).toEqual([
+                'Home',
+                'Progetti',
+                'Tax Code — Cross-Device & OCR Gemini',
+            ]);
 
             const itMusicGraph = getCombinedSchema(
                 new URL('https://tommasoscalici.dev/it/music/'),

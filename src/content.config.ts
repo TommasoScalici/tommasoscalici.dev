@@ -27,7 +27,7 @@ const projects = defineCollection({
             .min(1, 'At least one technology must be listed')
             .max(20, 'Maximum 20 technologies allowed'),
         featured: z.boolean().default(false),
-        status: z.enum(['live', 'coming-soon']).default('live'),
+        status: z.enum(['live', 'coming-soon', 'open-source']).default('live'),
         order: z.number().int().min(0).optional(),
         repoUrl: safeUrl().optional(),
         playStoreUrl: safeUrl().optional(),
@@ -139,10 +139,56 @@ const legal = defineCollection({
     }),
 });
 
+const localizedTextObject = (minLength = 1, maxLength = 500) =>
+    z.object({
+        en: safeString(minLength, maxLength),
+        it: safeString(minLength, maxLength),
+    });
+
+const caseStudies = defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/case-studies' }),
+    schema: z.object({
+        order: z.number().int().min(1),
+        title: localizedTextObject(1, 200),
+        subtitle: localizedTextObject(1, 300),
+        category: z.enum(['enterprise-ai', 'mobile-product', 'ai-automation']),
+        status: z.enum(['live', 'private-beta', 'open-source', 'nda-anonymized']),
+        timeframe: safeString(4, 40),
+        role: localizedTextObject(1, 200),
+        summary: localizedTextObject(20, 600),
+        metrics: z
+            .array(
+                z.object({
+                    value: safeString(1, 40),
+                    label: localizedTextObject(1, 100),
+                }),
+            )
+            .optional(),
+        challenge: localizedTextObject(40, 2000),
+        architecture: localizedTextObject(40, 2000),
+        decisions: z
+            .array(
+                z.object({
+                    title: localizedTextObject(1, 200),
+                    detail: localizedTextObject(20, 1000),
+                }),
+            )
+            .min(2)
+            .max(6),
+        outcomes: z.array(localizedTextObject(15, 500)).min(2).max(6),
+        stack: z.array(safeString(1, 50)).min(2).max(16),
+        repoUrl: safeUrl().optional(),
+        liveUrl: safeUrl().optional(),
+        appPageUrl: safeRouteOrUrl(1, 200).optional(),
+        ndaNote: localizedTextObject(20, 500).optional(),
+    }),
+});
+
 export const collections = {
     projects,
     music,
     bio,
     playlists,
     legal,
+    caseStudies,
 };

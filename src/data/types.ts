@@ -8,7 +8,7 @@ export interface Project {
     demoUrl?: string;
     playStoreUrl?: string;
     featured?: boolean;
-    status?: 'live' | 'coming-soon';
+    status?: 'live' | 'coming-soon' | 'open-source';
     order?: number;
 }
 

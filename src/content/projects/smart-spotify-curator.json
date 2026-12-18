@@ -1,0 +1,13 @@
+{
+    "title": "Smart Spotify Playlist Curator",
+    "description": {
+        "en": "Open-source AI playlist orchestration utility built with React 19, TypeScript, and Firebase Cloud Functions Gen 2. Features @google/genai structured outputs with dual-model Gemini fallback, deterministic diff-based Dry-Run mutations, and server-side OAuth 2.0 CSRF boundaries.",
+        "it": "Utility open-source di orchestrazione AI per playlist sviluppata con React 19, TypeScript e Firebase Cloud Functions Gen 2. Include output strutturati @google/genai con fallback dual-model Gemini, mutazioni deterministiche diff-based con Dry-Run e confini OAuth 2.0 CSRF server-side."
+    },
+    "techStack": ["React 19", "TypeScript", "Gemini API", "Firebase Functions", "OAuth 2.0"],
+    "featured": false,
+    "status": "open-source",
+    "order": 3,
+    "repoUrl": "https://github.com/TommasoScalici/smart-spotify-playlist-curator",
+    "demoUrl": "/projects/smart-spotify-curator/"
+}

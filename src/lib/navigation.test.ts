@@ -10,9 +10,11 @@ describe('getActiveNavKey', () => {
         expect(getActiveNavKey('/it/')).toBe('home');
     });
 
-    it('resolves projects for projects and apps routes', () => {
+    it('resolves projects for projects, case studies, and apps routes', () => {
         expect(getActiveNavKey('/projects/')).toBe('projects');
         expect(getActiveNavKey('/it/projects/')).toBe('projects');
+        expect(getActiveNavKey('/projects/ai-document-intelligence/')).toBe('projects');
+        expect(getActiveNavKey('/it/projects/alnetto/')).toBe('projects');
         expect(getActiveNavKey('/apps/taxcode/')).toBe('projects');
         expect(getActiveNavKey('/it/apps/alnetto/')).toBe('projects');
     });

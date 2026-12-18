@@ -16,9 +16,9 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const prefix = lang === 'en' ? '' : `/${lang}`;
 
-const projects = (await getCollection('projects')).sort(
-    (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
-);
+const projects = (await getCollection('projects'))
+    .filter((project) => project.data.featured)
+    .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 const musicReleases = (await getCollection('music')).sort((a, b) => {
     const dateA = a.data.releaseDate ?? a.data.year;

@@ -1,0 +1,91 @@
+{
+    "order": 1,
+    "title": {
+        "en": "AI Document Intelligence Platform",
+        "it": "Piattaforma AI Document Intelligence"
+    },
+    "subtitle": {
+        "en": "Enterprise Azure microservices & Human-in-the-Loop NLP workflows for large-scale technical documentation",
+        "it": "Microservizi Azure enterprise e workflow NLP Human-in-the-Loop per documentazione tecnica su larga scala"
+    },
+    "category": "enterprise-ai",
+    "status": "nda-anonymized",
+    "timeframe": "2022–2024",
+    "role": {
+        "en": "Full-Stack & Cloud AI Software Engineer (BC Soft S.r.l.)",
+        "it": "Full-Stack & Cloud AI Software Engineer (BC Soft S.r.l.)"
+    },
+    "summary": {
+        "en": "Engineered React/TypeScript workflows and .NET Core 6 microservices on Azure combining pre-built AI services with domain-adapted NLP models for automated document summarization, cross-document comparison, semantic extraction, and Human-in-the-Loop review.",
+        "it": "Sviluppo di workflow React/TypeScript e microservizi .NET Core 6 su Azure combinando servizi AI pre-built e modelli NLP adattati al dominio per sintesi automatica, confronto incrociato, estrazione semantica e revisione Human-in-the-Loop."
+    },
+    "challenge": {
+        "en": "Enterprise engineering and legal-technical teams dealt with high volumes of heterogeneous documents where manual cross-referencing, copy-paste drafting, and information retrieval from legacy archives caused bottlenecks and human error. The platform needed to introduce NLP automation without sacrificing auditability or domain accuracy.",
+        "it": "I team tecnici ed enterprise gestivano grandi volumi di documenti eterogenei in cui il confronto incrociato manuale, la redazione ripetitiva e la ricerca in archivi storici generavano colli di bottiglia ed errori umani. La piattaforma richiedeva automazione NLP mantenendo tracciabilità e accuratezza di dominio."
+    },
+    "architecture": {
+        "en": "Designed around a decoupled microservices topology on Microsoft Azure with .NET Core 6 REST APIs orchestrating document ingestion, chunking, and hybrid NLP pipelines (combining pre-built Azure AI services with custom domain-trained models). A React and TypeScript SPA exposed interactive diffing, semantic tagging, and confidence-scored review queues.",
+        "it": "Progettata su una topologia a microservizi disaccoppiata su Microsoft Azure con API REST in .NET Core 6 dedicate a ingestion, chunking e pipeline NLP ibride (servizi Azure AI pre-built affiancati a modelli custom addestrati sul dominio). Una SPA in React e TypeScript offriva viste di confronto, tagging semantico e code di revisione con indicatori di confidenza."
+    },
+    "decisions": [
+        {
+            "title": {
+                "en": "Hybrid Pre-Built + Domain-Adapted NLP Pipeline",
+                "it": "Pipeline NLP Ibrida Pre-Built + Adattata al Dominio"
+            },
+            "detail": {
+                "en": "Paired off-the-shelf Azure cognitive/OCR capabilities for baseline extraction with custom-trained NLP models for domain-specific terminology, balancing time-to-value with precision.",
+                "it": "Abbinamento di servizi cognitivi/OCR Azure pronti all’uso per l’estrazione base a modelli NLP addestrati ad hoc sulla terminologia di dominio, bilanciando velocità di rilascio e precisione."
+            }
+        },
+        {
+            "title": {
+                "en": "Human-in-the-Loop Verification UX",
+                "it": "UX di Verifica Human-in-the-Loop"
+            },
+            "detail": {
+                "en": "Built side-by-side React comparison views and explicit approval gates so domain specialists validate AI-generated summaries, extracted entities, and tags before downstream persistence.",
+                "it": "Realizzazione di viste React affiancate e passaggi di approvazione espliciti affinché gli specialisti di dominio validino sintesi, entità estratte e tag prima della persistenza finale."
+            }
+        },
+        {
+            "title": {
+                "en": "Asynchronous Microservice Orchestration",
+                "it": "Orchestrazione Asincrona a Microservizi"
+            },
+            "detail": {
+                "en": "Isolated heavy document parsing and NLP inference behind asynchronous .NET Core 6 worker boundaries so UI responsiveness remained predictable under batch workloads.",
+                "it": "Isolamento di parsing documentale e inferenza NLP dietro worker asincroni .NET Core 6 per mantenere la UI reattiva anche sotto carichi batch elevati."
+            }
+        }
+    ],
+    "outcomes": [
+        {
+            "en": "Reduced manual cross-document comparison and repetitive drafting overhead across business workflows.",
+            "it": "Riduzione sensibile del lavoro manuale di confronto incrociato e redazione ripetitiva nei flussi operativi."
+        },
+        {
+            "en": "Established an auditable Human-in-the-Loop pattern adopted across subsequent enterprise AI initiatives.",
+            "it": "Consolidamento di un pattern Human-in-the-Loop tracciabile riutilizzato in iniziative AI enterprise successive."
+        },
+        {
+            "en": "Delivered clean separation between React/TypeScript presentation state and .NET Core 6 domain APIs.",
+            "it": "Separazione netta tra stato di presentazione React/TypeScript e API di dominio in .NET Core 6."
+        }
+    ],
+    "stack": [
+        ".NET Core 6",
+        "C#",
+        "React",
+        "TypeScript",
+        "Microsoft Azure",
+        "Azure AI Services",
+        "NLP",
+        "Microservices",
+        "REST APIs"
+    ],
+    "ndaNote": {
+        "en": "Client identity, proprietary datasets, and internal metrics are omitted in compliance with Non-Disclosure Agreements. Focus is strictly on architectural patterns and engineering ownership.",
+        "it": "Identità del cliente, dataset proprietari e metriche interne sono omessi nel rispetto degli accordi di riservatezza (NDA). Il focus è esclusivamente sui pattern architetturali e sul contributo ingegneristico."
+    }
+}
