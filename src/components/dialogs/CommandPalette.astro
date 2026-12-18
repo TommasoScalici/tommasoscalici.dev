@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
 
+import type { Locale } from '../../data/profile';
+
 interface Props {
     lang: string;
     t: Record<string, string>;
@@ -9,6 +11,7 @@ interface Props {
 }
 
 const { lang, t, targetLangUrl } = Astro.props;
+const locale: Locale = lang === 'it' ? 'it' : 'en';
 const prefix = lang === 'en' ? '' : `/${lang}`;
 const homeHref = prefix === '' ? '/' : `${prefix}/`;
 
@@ -17,6 +20,10 @@ const musicReleases = (await getCollection('music')).sort((a, b) => {
     const dateB = b.data.releaseDate ?? b.data.year;
     return dateB.localeCompare(dateA);
 });
+
+const caseStudies = (await getCollection('caseStudies')).sort(
+    (a, b) => a.data.order - b.data.order,
+);
 
 interface PaletteEntry {
     readonly id: string;
@@ -99,7 +106,24 @@ const productEntries: readonly PaletteEntry[] = [
         icon: 'lucide:wallet',
         href: `${prefix}/apps/alnetto/`,
     },
+    {
+        id: 'product-spotify-curator',
+        title: 'Smart Spotify Playlist Curator',
+        subtitle: t['command.product.spotifySub'],
+        keywords: 'spotify playlist curator react gemini ai firebase oauth',
+        icon: 'lucide:sparkles',
+        href: `${prefix}/projects/smart-spotify-curator/`,
+    },
 ];
+
+const caseStudyEntries: readonly PaletteEntry[] = caseStudies.map((entry) => ({
+    id: `case-study-${entry.id}`,
+    title: entry.data.title[locale],
+    subtitle: `${entry.data.timeframe} · ${entry.data.stack.slice(0, 3).join(' · ')}`,
+    keywords: `${entry.data.title.en} ${entry.data.title.it} ${entry.data.stack.join(' ')} case study`,
+    icon: 'lucide:file-code-2',
+    href: `${prefix}/projects/${entry.id}/`,
+}));
 
 const musicEntries: PaletteEntry[] = musicReleases.map((release) => ({
     id: `music-${release.id}`,
@@ -192,6 +216,7 @@ const actionEntries: readonly PaletteEntry[] = [
 const groups = [
     { id: 'pages', label: t['command.group.pages'], items: pageEntries },
     { id: 'products', label: t['command.group.products'], items: productEntries },
+    { id: 'case-studies', label: t['command.group.caseStudies'], items: caseStudyEntries },
     { id: 'music', label: t['command.group.music'], items: musicEntries },
     { id: 'actions', label: t['command.group.actions'], items: actionEntries },
 ] as const;

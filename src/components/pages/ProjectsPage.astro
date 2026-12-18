@@ -20,6 +20,25 @@ const projects = (await getCollection('projects')).sort(
     (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
 );
 
+const caseStudies = (await getCollection('caseStudies')).sort(
+    (a, b) => a.data.order - b.data.order,
+);
+
+const prefix = lang === 'en' ? '' : `/${lang}`;
+
+const getCaseStudyStatusLabel = (status: CollectionEntry<'caseStudies'>['data']['status']) => {
+    switch (status) {
+        case 'live':
+            return t['caseStudies.status.live'];
+        case 'private-beta':
+            return t['caseStudies.status.privateBeta'];
+        case 'open-source':
+            return t['caseStudies.status.openSource'];
+        case 'nda-anonymized':
+            return t['caseStudies.status.ndaAnonymized'];
+    }
+};
+
 type ProjectEntry = CollectionEntry<'projects'>;
 
 const localizedProjects = projects.map((project: ProjectEntry) => {
@@ -72,11 +91,11 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
             </p>
         </div>
 
-        {/* Flagship Products (2-Column Showcase) */}
+        {/* Flagship Products (3-Column Showcase) */}
         <h2 class="text-muted mb-6 font-mono text-xs font-semibold tracking-wider uppercase">
             {t['section.projects.title']}
         </h2>
-        <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {localizedProjects.map((project) => (
                 <ProjectCard
                     project={project}
@@ -87,12 +106,100 @@ const localizedProjects = projects.map((project: ProjectEntry) => {
                         viewDetails: t['card.viewDetails'],
                         statusLive: t['card.live'],
                         statusComingSoon: t['card.comingSoon'],
+                        statusOpenSource: t['card.openSource'],
                     }}
                 />
             ))}
         </div>
 
-        {/* Future Extension Slot: optional `case-studies` Zod collection can mount cleanly here */}
+        {/* Engineering Case Studies */}
+        <div class="border-surface mt-16 border-t pt-12">
+            <div class="mb-8 max-w-3xl">
+                <span class="text-primary mb-2 block font-mono text-xs font-semibold tracking-wider uppercase">
+                    {t['caseStudies.eyebrow']}
+                </span>
+                <h2 class="text-main mb-2 font-sans text-2xl font-bold tracking-tight md:text-3xl">
+                    {t['caseStudies.title']}
+                </h2>
+                <p class="text-muted text-sm leading-relaxed md:text-base">
+                    {t['caseStudies.subtitle']}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {caseStudies.map((entry) => {
+                    const cs = entry.data;
+                    const href = `${prefix}/projects/${entry.id}/`;
+                    const isBeta = cs.status === 'private-beta';
+
+                    return (
+                        <article class="border-surface bg-surface/35 group hover:border-primary/50 flex flex-col justify-between rounded-2xl border p-6 backdrop-blur-xl transition-colors md:p-7">
+                            <div>
+                                <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                                    <span
+                                        class:list={[
+                                            'rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase',
+                                            isBeta
+                                                ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
+                                                : 'border-primary/30 bg-primary/10 text-primary',
+                                        ]}
+                                    >
+                                        {getCaseStudyStatusLabel(cs.status)}
+                                    </span>
+                                    <span class="text-muted font-mono text-xs">{cs.timeframe}</span>
+                                </div>
+
+                                <h3 class="mb-2 font-sans text-xl font-bold tracking-tight">
+                                    <a
+                                        href={href}
+                                        class="text-main group-hover:text-primary transition-colors hover:underline"
+                                    >
+                                        {cs.title[lang]}
+                                    </a>
+                                </h3>
+                                <p class="text-muted mb-4 text-sm leading-relaxed">
+                                    {cs.summary[lang]}
+                                </p>
+
+                                {cs.metrics && cs.metrics.length > 0 && (
+                                    <div class="mb-4 flex flex-wrap gap-2">
+                                        {cs.metrics.map((metric) => (
+                                            <span class="border-primary/25 bg-primary/10 text-primary rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold">
+                                                {metric.value} · {metric.label[lang]}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <div class="mt-auto space-y-4">
+                                <div class="flex flex-wrap gap-1.5">
+                                    {cs.stack.slice(0, 5).map((tech) => (
+                                        <span class="border-glass-border bg-background/60 text-muted rounded-md border px-2 py-0.5 font-mono text-[11px]">
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+
+                                <div class="border-surface border-t pt-4">
+                                    <a
+                                        href={href}
+                                        class="text-primary focus-visible:ring-primary inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-semibold transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none"
+                                    >
+                                        <span>{t['caseStudies.readCaseStudy']}</span>
+                                        <Icon
+                                            name="lucide:arrow-right"
+                                            class="h-3.5 w-3.5"
+                                            aria-hidden="true"
+                                        />
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    );
+                })}
+            </div>
+        </div>
 
         {/* Core Engineering Domains (Single Source of Truth) */}
         <div class="border-surface mt-16 border-t pt-12">

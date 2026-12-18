@@ -1,0 +1,88 @@
+{
+    "order": 2,
+    "title": {
+        "en": "AlNetto — Local-First Financial Engine",
+        "it": "AlNetto — Motore Finanziario Local-First"
+    },
+    "subtitle": {
+        "en": "Modular Dart Pub Workspace monorepo with custom static analysis, integer minor-unit math, and Drift SQLite",
+        "it": "Monorepo modulare Dart Pub Workspace con analisi statica custom, matematica in centesimi interi e Drift SQLite"
+    },
+    "category": "mobile-product",
+    "status": "private-beta",
+    "timeframe": "2025–Present",
+    "role": {
+        "en": "Creator & Sole Product Engineer",
+        "it": "Creatore & Product Engineer Unico"
+    },
+    "summary": {
+        "en": "Architected a privacy-first Android personal finance engine (v1.12.0) structured as a multi-package Dart Pub Workspace with a custom analyzer plugin (alnetto_lints), integer-cents domain arithmetic, Drift SQLite storage, and optional EU GDPR Firebase sync.",
+        "it": "Motore Android privacy-first per la finanza personale (v1.12.0) strutturato come Dart Pub Workspace multi-package con plugin analyzer custom (alnetto_lints), aritmetica di dominio in centesimi interi, persistenza Drift SQLite e sync Firebase UE opzionale."
+    },
+    "challenge": {
+        "en": "Most budgeting apps force users to connect open-banking credentials, rely on floating-point rounding that drifts over 12-month projections, and mix UI state with financial rules. AlNetto was built to compute an exact Safe-to-Spend figure offline without touching bank APIs.",
+        "it": "Gran parte delle app di budgeting richiede credenziali open-banking, usa aritmetica floating-point soggetta ad arrotondamenti sulle proiezioni a 12 mesi e mescola stato UI e regole finanziarie. AlNetto nasce per calcolare offline il valore esatto 'Al Netto per te' senza API bancarie."
+    },
+    "architecture": {
+        "en": "Organized as a Dart Pub Workspace monorepo separating pure domain logic (alnetto_domain), SQLite/Firebase persistence (alnetto_data), reusable tokens/widgets (alnetto_design_system), and a custom static analyzer plugin (alnetto_lints) enforcing architectural boundaries at compile time.",
+        "it": "Organizzato come monorepo Dart Pub Workspace che separa dominio puro (alnetto_domain), persistenza SQLite/Firebase (alnetto_data), token e widget condivisi (alnetto_design_system) e un plugin di analisi statica custom (alnetto_lints) che impone i confini architetturali a compile-time."
+    },
+    "decisions": [
+        {
+            "title": {
+                "en": "Integer Minor-Unit Financial Arithmetic",
+                "it": "Aritmetica Finanziaria in Centesimi Interi"
+            },
+            "detail": {
+                "en": "Represented all monetary amounts in integer cents within alnetto_domain, eliminating IEEE-754 floating-point drift across Accrual ('Spalmato') vs Cashflow ('Cassa Mese') 12-month projections.",
+                "it": "Tutti gli importi sono rappresentati in centesimi interi in alnetto_domain, eliminando qualsiasi deriva floating-point IEEE-754 tra viste Spalmato e Cassa Mese sulle proiezioni a 12 mesi."
+            }
+        },
+        {
+            "title": {
+                "en": "Custom Static Analyzer Plugin (alnetto_lints)",
+                "it": "Plugin Analyzer Statico Custom (alnetto_lints)"
+            },
+            "detail": {
+                "en": "Authored custom Dart lint rules to enforce layer isolation, immutability, and domain invariants automatically inside CI and the IDE.",
+                "it": "Sviluppo di regole lint Dart personalizzate per imporre automaticamente isolamento tra layer, immutabilità e invarianti di dominio in CI e nell’IDE."
+            }
+        },
+        {
+            "title": {
+                "en": "Local-First Drift SQLite + Opt-In EU Cloud",
+                "it": "Local-First Drift SQLite + Cloud UE Opt-In"
+            },
+            "detail": {
+                "en": "Core ledger, Jetpack Glance home-screen widgets, and native XLSX/CSV/JSON exports run 100% locally; EU-region Firebase sync and AI features remain strictly opt-in.",
+                "it": "Ledger principale, widget Jetpack Glance ed export nativi XLSX/CSV/JSON girano al 100% in locale; sync Firebase in regione UE e funzioni AI restano strettamente opt-in."
+            }
+        }
+    ],
+    "outcomes": [
+        {
+            "en": "Zero floating-point discrepancies across multi-pillar Safe-to-Spend calculations and 12-month forecasts.",
+            "it": "Zero discrepanze di arrotondamento tra calcoli 'Al Netto per te' multi-pilastro e proiezioni a 12 mesi."
+        },
+        {
+            "en": "Clean package boundaries enabling fast unit testing of pure Dart financial rules without Flutter widget overhead.",
+            "it": "Confini tra package netti che consentono unit test rapidi sulle regole finanziarie in Dart puro senza dipendenze UI."
+        },
+        {
+            "en": "Currently in Private Beta (v1.12.0) on Google Play internal testing track ahead of public release.",
+            "it": "Attualmente in Private Beta (v1.12.0) su canale di test interno Google Play in preparazione al lancio pubblico."
+        }
+    ],
+    "stack": [
+        "Flutter",
+        "Dart",
+        "Dart Pub Workspace",
+        "Custom Lint Plugin",
+        "Riverpod",
+        "Drift SQLite",
+        "Jetpack Glance",
+        "Firebase (EU)"
+    ],
+    "repoUrl": "https://github.com/TommasoScalici/alnetto",
+    "appPageUrl": "/apps/alnetto/"
+}

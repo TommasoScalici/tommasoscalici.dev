@@ -51,18 +51,18 @@ export const profileIdentity = {
         en: 'Palermo, Italy',
         it: 'Palermo, Italia',
     },
-    jobTitles: ['Senior Software Engineer & Architect', 'Music Producer'],
+    jobTitles: ['Senior Full-Stack & Cloud AI Engineer', 'Software Architect', 'Music Producer'],
     role: {
-        en: 'Senior Software Engineer & Architect · Prog Metal Producer',
-        it: 'Senior Software Engineer & Architect · Prog Metal Producer',
+        en: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
+        it: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
     },
     telemetry: {
-        en: 'Senior Software Engineer & Architect // Prog Metal Producer',
-        it: 'Senior Software Engineer & Architect // Prog Metal Producer',
+        en: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
+        it: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
     },
     summary: {
-        en: 'Senior Software Engineer & Architect specializing in .NET, GCP, Azure, Flutter, TypeScript, and Cloud AI. Away from code, I produce progressive metal.',
-        it: 'Senior Software Engineer & Architect specializzato in .NET, GCP, Azure, Flutter, TypeScript e Cloud AI. Lontano dal codice, produco musica progressive metal.',
+        en: 'Senior Full-Stack & Cloud AI Engineer with 10+ years of software engineering foundations across enterprise .NET/Azure systems, React/TypeScript platforms, and offline-first Flutter products.',
+        it: 'Senior Full-Stack & Cloud AI Engineer con oltre 10 anni di esperienza tra sistemi enterprise .NET/Azure, piattaforme React/TypeScript e prodotti mobile Flutter offline-first.',
     },
     coreStackList:
         '.NET, C#, GCP, Azure, Flutter, Dart, TypeScript, React, Angular, Astro, Tailwind CSS.',
@@ -144,8 +144,8 @@ export const careerSnapshot: readonly CareerMilestone[] = [
             it: 'BC Soft S.r.l. · Full Remote',
         },
         summary: {
-            en: 'React & TypeScript micro-frontends and pnpm monorepos for Tier-1 energy utilities, serverless RESTful backends (Firebase, Google Cloud Run, Azure), cross-platform mobile apps, and EdTech backend systems.',
-            it: 'Micro-frontend React & TypeScript e monorepo pnpm per utility energetiche Tier-1, backend serverless e API REST (Firebase, Google Cloud Run, Azure), app mobile cross-platform e backend EdTech.',
+            en: 'Azure microservices (.NET Core 6 + React/TS) with AI/NLP document intelligence and Human-in-the-Loop review, proprietary TravelTech SaaS platforms, React/TypeScript micro-frontends and pnpm monorepos for Tier-1 energy and rail utilities, and cross-platform mobile apps.',
+            it: 'Microservizi Azure (.NET Core 6 + React/TS) con AI/NLP per document intelligence e revisione Human-in-the-Loop, piattaforme SaaS TravelTech proprietarie, micro-frontend React/TypeScript e monorepo pnpm per utility energetiche e ferroviarie Tier-1, e app mobile cross-platform.',
         },
         accent: 'primary',
     },
@@ -160,8 +160,8 @@ export const careerSnapshot: readonly CareerMilestone[] = [
             it: 'Google Play & Wear OS',
         },
         summary: {
-            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS) and AlNetto (local-first Safe to Spend budgeting engine).',
-            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (pubblicata su Android & Wear OS) e AlNetto (app local-first per spese fisse e "Al Netto per te").',
+            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS, 5.6k+ organic installs) and AlNetto (local-first Safe to Spend budgeting engine in Private Beta).',
+            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (live su Android & Wear OS, oltre 5.6k installazioni organiche) e AlNetto (motore local-first per spese fisse e "Al Netto per te" in Private Beta).',
         },
         accent: 'primary',
     },

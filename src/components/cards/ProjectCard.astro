@@ -12,34 +12,38 @@ interface Props {
         viewDetails?: string;
         statusLive?: string;
         statusComingSoon?: string;
+        statusOpenSource?: string;
     };
 }
 
 const { project, labels } = Astro.props;
 const isExternalDemo = project.demoUrl?.startsWith('http');
-const isComingSoon = project.status === 'coming-soon';
+const status = project.status ?? 'live';
+const isComingSoon = status === 'coming-soon';
+const isOpenSource = status === 'open-source';
 const viewSourceLabel = labels?.viewSource || 'View Source Code';
 const viewPlayStoreLabel = labels?.viewPlayStore || 'View on Google Play';
 const viewDetailsLabel = labels?.viewDetails || 'View details';
 const statusLabel = isComingSoon
     ? labels?.statusComingSoon || 'Coming Soon'
-    : labels?.statusLive || 'Live';
+    : isOpenSource
+      ? labels?.statusOpenSource || 'Open Source'
+      : labels?.statusLive || 'Live';
+const badgeClass = isComingSoon
+    ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
+    : isOpenSource
+      ? 'border-glass-border bg-surface/60 text-main'
+      : 'border-primary/30 bg-primary/10 text-primary';
+const dotClass = isComingSoon ? 'bg-status-soon' : isOpenSource ? 'bg-main' : 'bg-primary';
 ---
 
 <article class="border-surface bg-surface/40 group hover:border-primary/50 relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 backdrop-blur-xl transition-colors duration-300 md:p-8">
     <div class="relative z-10 flex h-full flex-col">
         <div class="mb-6 flex items-center justify-between gap-4">
             <span
-                class={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide uppercase ${
-                    isComingSoon
-                        ? 'border-status-soon/30 bg-status-soon/10 text-status-soon'
-                        : 'border-primary/30 bg-primary/10 text-primary'
-                }`}
+                class={`inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold tracking-wide uppercase ${badgeClass}`}
             >
-                <span
-                    class={`h-1.5 w-1.5 rounded-full ${isComingSoon ? 'bg-status-soon' : 'bg-primary'}`}
-                    aria-hidden="true"
-                ></span>
+                <span class={`h-1.5 w-1.5 rounded-full ${dotClass}`} aria-hidden="true"></span>
                 {statusLabel}
             </span>
 

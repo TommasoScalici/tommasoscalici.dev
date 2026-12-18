@@ -132,6 +132,31 @@ const getRouteNodes = (url: URL, pageMeta?: PageSchemaMeta): Record<string, unkn
     const first = segments[0];
 
     if (first === 'projects') {
+        if (segments[1]) {
+            return [
+                {
+                    '@type': 'TechArticle' as const,
+                    '@id': pageId,
+                    url: pageId,
+                    ...(pageName ? { headline: pageName, name: pageName } : {}),
+                    ...(pageDescription ? { description: pageDescription } : {}),
+                    isPartOf: websiteRef,
+                    author: personRef,
+                },
+                makeBreadcrumbs([
+                    { name: 'Home', item: homeUrl },
+                    {
+                        name: isItalian ? 'Progetti' : 'Projects',
+                        item: `${url.origin}${prefix}/projects/`,
+                    },
+                    {
+                        name: pageName ?? segments[1],
+                        item: pageId,
+                    },
+                ]),
+            ];
+        }
+
         return [
             {
                 '@type': 'CollectionPage' as const,
