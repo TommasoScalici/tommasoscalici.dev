@@ -7,7 +7,7 @@ description: 'Step-by-step instructions to permanently delete your AlNetto accou
 
 If you want to permanently delete your **AlNetto** account, leave the PRO waitlist, or erase your data, follow the instructions below:
 
-### Option 1: In-App Account Deletion (Recommended)
+## Option 1: In-App Account Deletion (Recommended)
 
 1. Open **AlNetto** on your Android device.
 2. Go to **Settings → Account**.
@@ -21,7 +21,7 @@ Upon confirmation (this operation is irreversible; export a manual backup in **J
 - The local Drift (SQLite) database on your device is wiped.
 - All scheduled local reminders are canceled and the Android Home Screen widget is cleared.
 
-### Leaving Only the PRO Waitlist (Without Deleting Your Account)
+## Leaving Only the PRO Waitlist (Without Deleting Your Account)
 
 If you only want to remove yourself from the **AlNetto PRO** waitlist while keeping your account and local data intact:
 
@@ -29,13 +29,13 @@ If you only want to remove yourself from the **AlNetto PRO** waitlist while keep
 2. Tap **"Leave waitlist"**.
 3. Your **`pro_waitlist/{uid}`** entry in `europe-west1` is removed immediately.
 
-### Option 2: Revoke Google Account Access
+## Option 2: Revoke Google Account Access
 
 1. Visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Third-Party Access Settings</a>.
 2. Select **AlNetto**.
 3. Click **Remove Access** / **Delete connection**.
 
-### Option 3: Manual Deletion Request
+## Option 3: Manual Deletion Request
 
 If you no longer have access to the device or app, send an email to <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> from the Google Account address associated with AlNetto requesting account and cloud data deletion.
 

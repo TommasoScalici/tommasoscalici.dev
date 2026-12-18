@@ -5,7 +5,7 @@ description: "Istruzioni dettagliate per l'eliminazione dell'account e di tutti 
 
 Se desideri cancellare il tuo account e tutti i dati cloud associati all'app **Tax Code by Tommaso Scalici**, segui le procedure descritte di seguito:
 
-### Opzione 1: Eliminazione Account Diretta dall'App (Immediata e Automatica)
+## Opzione 1: Eliminazione Account Diretta dall'App (Immediata e Automatica)
 
 1. Apri l'app **Tax Code by Tommaso Scalici** sul tuo dispositivo.
 2. Tocca l'**icona del tuo profilo / avatar** situata nell'angolo in alto a destra della schermata principale.
@@ -18,7 +18,7 @@ A seguito della conferma:
 - Il tuo identificativo utente e **tutte le tessere del Codice Fiscale sincronizzate verranno immediatamente eliminati in modo permanente** da Google Cloud Firestore.
 - L'operazione è istantanea e irreversibile.
 
-### Opzione 2: Revoca delle Autorizzazioni dall'Account Google
+## Opzione 2: Revoca delle Autorizzazioni dall'Account Google
 
 Puoi revocare l'autorizzazione concessa all'app direttamente dalla gestione del tuo account Google:
 
@@ -26,7 +26,7 @@ Puoi revocare l'autorizzazione concessa all'app direttamente dalla gestione del 
 2. Seleziona **Tax Code by Tommaso Scalici**.
 3. Clicca su **"Rimuovi accesso"** o **"Elimina collegamento"**.
 
-### Opzione 3: Richiesta Manuale di Cancellazione
+## Opzione 3: Richiesta Manuale di Cancellazione
 
 Se non hai più accesso all'app o al dispositivo e desideri richiedere la verifica della rimozione di qualsiasi dato cloud associato al tuo profilo, puoi inviare una richiesta via e-mail all'indirizzo <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> dall'indirizzo Google associato all'account.
 

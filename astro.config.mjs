@@ -40,6 +40,13 @@ export default defineConfig({
     site: 'https://tommasoscalici.dev',
     integrations: [
         sitemap({
+            i18n: {
+                defaultLocale: 'en',
+                locales: {
+                    en: 'en',
+                    it: 'it',
+                },
+            },
             filter: (page) => {
                 const pathname = new URL(page).pathname;
                 return !['/prog/', '/lofi/', '/jrpg/', '/it/404/'].includes(pathname);

@@ -26,18 +26,18 @@ const cookieHref = lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`
             class="text-muted hover:text-main focus-visible:ring-primary absolute top-4 right-4 flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
             aria-label={t['aria.close']}
         >
-            <Icon name="lucide:x" class="h-5 w-5" />
+            <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
         </button>
     </form>
 
     <!-- Header -->
     <div class="mb-5 flex flex-col items-center text-center">
         <div class="bg-spotify/15 text-spotify shadow-spotify-glow mb-3 flex h-12 w-12 items-center justify-center rounded-2xl">
-            <Icon name="simple-icons:spotify" class="h-6 w-6" />
+            <Icon name="simple-icons:spotify" class="h-6 w-6" aria-hidden="true" />
         </div>
-        <h3 id="spotify-consent-title" class="text-main text-base font-bold tracking-tight">
+        <h2 id="spotify-consent-title" class="text-main text-base font-bold tracking-tight">
             {t['spotifyConsent.title']}
-        </h3>
+        </h2>
         <p id="spotify-consent-desc" class="text-muted mt-2 text-xs leading-relaxed">
             {t['spotifyConsent.text']}
         </p>
@@ -50,7 +50,7 @@ const cookieHref = lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`
             data-spotify-consent-accept
             class="bg-spotify hover:bg-spotify-hover focus-visible:ring-primary flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold text-black transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
-            <Icon name="simple-icons:spotify" class="h-4 w-4" />
+            <Icon name="simple-icons:spotify" class="h-4 w-4" aria-hidden="true" />
             <span>{t['spotifyConsent.accept']}</span>
         </button>
         <button
