@@ -220,6 +220,27 @@ const getRouteNodes = (url: URL, pageMeta?: PageSchemaMeta): Record<string, unkn
         ];
     }
 
+    if (first === 'cv') {
+        return [
+            {
+                '@type': 'ProfilePage' as const,
+                '@id': pageId,
+                url: pageId,
+                ...(pageName ? { name: pageName } : {}),
+                ...(pageDescription ? { description: pageDescription } : {}),
+                isPartOf: websiteRef,
+                mainEntity: personRef,
+            },
+            makeBreadcrumbs([
+                { name: 'Home', item: homeUrl },
+                {
+                    name: isItalian ? 'Curriculum Vitae' : 'CV',
+                    item: `${url.origin}${prefix}/cv/`,
+                },
+            ]),
+        ];
+    }
+
     if (first === 'uses') {
         return [
             {

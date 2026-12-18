@@ -121,9 +121,18 @@ const directChannels = [
 
         {/* Career Snapshot (4 Milestones) */}
         <div class="border-surface mt-16 border-t pt-12">
-            <h2 class="text-muted mb-8 font-mono text-xs font-semibold tracking-wider uppercase">
-                {t['about.careerTitle']}
-            </h2>
+            <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-muted font-mono text-xs font-semibold tracking-wider uppercase">
+                    {t['about.careerTitle']}
+                </h2>
+                <a
+                    href={lang === 'it' ? '/it/cv/' : '/cv/'}
+                    class="text-primary hover:underline focus-visible:ring-primary inline-flex min-h-9 items-center gap-1.5 font-mono text-xs font-medium focus-visible:ring-2 focus-visible:outline-none"
+                >
+                    <span>{t['about.viewCv']}</span>
+                    <Icon name="lucide:arrow-right" class="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+            </div>
             <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {careerSnapshot.map((milestone) => (
                     <article

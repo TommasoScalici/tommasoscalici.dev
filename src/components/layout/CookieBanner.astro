@@ -14,7 +14,7 @@ const privacyHref = lang === 'en' ? '/privacy-policy/' : `/${lang}/privacy-polic
 const cookieHref = lang === 'en' ? '/cookie-policy/' : `/${lang}/cookie-policy/`;
 ---
 
-<cookie-banner data-lang={lang} class="hidden">
+<cookie-banner data-lang={lang} class="hidden print:hidden">
     <div
         role="region"
         aria-labelledby="cookie-banner-title"

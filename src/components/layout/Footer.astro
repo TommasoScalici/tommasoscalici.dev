@@ -22,6 +22,13 @@ const { lang, t, copyrightDate } = Astro.props;
             </p>
             <nav class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
                 <a
+                    href={lang === 'en' ? '/cv/' : `/${lang}/cv/`}
+                    class="border-surface bg-surface/50 text-main hover:border-primary/50 hover:text-primary rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                    aria-label={t['footer.cv']}
+                >
+                    {t['footer.cv']}
+                </a>
+                <a
                     href={lang === 'en' ? '/uses/' : `/${lang}/uses/`}
                     class="border-surface bg-surface/50 text-main hover:border-primary/50 hover:text-primary rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
                     aria-label={t['footer.uses']}

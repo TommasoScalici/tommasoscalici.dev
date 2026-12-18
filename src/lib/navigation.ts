@@ -31,6 +31,7 @@ export function getActiveNavKey(pathname: string): NavKey | null {
         case 'music':
             return 'music';
         case 'about':
+        case 'cv':
             return 'about';
         case 'uses':
             return 'uses';

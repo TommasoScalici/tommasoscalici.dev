@@ -20,8 +20,8 @@ Engineering-first personal portfolio and public Single Source of Truth (SSOT) fo
 ## Key Capabilities
 
 - **Single Source of Truth (SSOT) & Private Layer:** Strictly typed `src/data/profile.ts` and `src/data/career.ts` modules paired with Zod-validated Content Collections (`projects`, `caseStudies`, `bio`, `music`, `playlists`, `legal`). Sensitive career assets remain isolated in a gitignored `.career-private/` directory.
-- **Hub & Spoke Architecture + Case Studies:** Bento Hub landing page, dedicated Product Showcases (`/apps/taxcode/`, `/apps/alnetto/`), 4 bilingual Engineering Case Studies (`/projects/<slug>/`), About & Credentials, Uses & Gear, Music & Playlists, and a keyboard-first Command Palette (`⌘K` / `Ctrl+K`).
-- **Agent-Ready & Structured Discovery:** Static JSON APIs (`/api/bio.json`, `/api/projects.json`, `/api/music.json`), `/llms.txt`, `/.well-known/` manifests (`openapi.yaml`, `api-catalog.json`, `ai-plugin.json`, `mcp/config.json`), and route-scoped Schema.org JSON-LD (`Person`, `SoftwareApplication`, `TechArticle`, `MusicAlbum`, `FAQPage`, `BreadcrumbList`).
+- **Hub & Spoke Architecture + Case Studies:** Bento Hub landing page, dedicated Product Showcases (`/apps/taxcode/`, `/apps/alnetto/`), 4 bilingual Engineering Case Studies (`/projects/<slug>/`), print-ready single-column CV (`/cv/`, `/it/cv/`), About & Credentials, Uses & Gear, Music & Playlists, and a keyboard-first Command Palette (`⌘K` / `Ctrl+K`).
+- **Agent-Ready & Structured Discovery:** Static JSON APIs (`/api/resume.json`, `/api/bio.json`, `/api/projects.json`, `/api/music.json`), dynamic `/llms.txt`, `/.well-known/` manifests (`openapi.yaml`, `api-catalog.json`, `ai-plugin.json`, `mcp/config.json`), and route-scoped Schema.org JSON-LD (`Person`, `SoftwareApplication`, `TechArticle`, `MusicAlbum`, `FAQPage`, `BreadcrumbList`).
 - **Performance, Accessibility & Privacy:** 100/100/100/100 Google Lighthouse scores, critical CSS inlining, Obsidian Studio Dark/Light themes, bilingual EN (`/`) & IT (`/it/`) routing, and consent-gated analytics.
 
 ---
@@ -32,8 +32,9 @@ Engineering-first personal portfolio and public Single Source of Truth (SSOT) fo
 /
 ├── .career-private/          # Local-only private career layer (gitignored)
 ├── public/
-│   ├── .well-known/          # OpenAPI, API catalog, AI plugin, MCP & security manifests
-│   └── llms.txt              # LLM-friendly site & capability index
+│   └── .well-known/          # OpenAPI, API catalog, AI plugin, MCP & security manifests
+├── scripts/
+│   └── build-cv.ts           # Playwright ATS PDF generator & unpdf text verifier
 ├── src/
 │   ├── assets/               # Optimized portrait, album & playlist artwork
 │   ├── components/           # Astro UI & Native Web Components (cards, dialogs, pages, sections)
@@ -41,8 +42,8 @@ Engineering-first personal portfolio and public Single Source of Truth (SSOT) fo
 │   ├── data/                 # Typed SSOT modules (profile.ts, career.ts, json-ld.ts, uses.ts, etc.)
 │   ├── i18n/                 # EN / IT UI dictionaries
 │   ├── layouts/              # Base & page layouts
-│   ├── lib/                  # Pure utilities (navigation, command-palette, seo, consent, analytics)
-│   ├── pages/                # File-based routes (/projects/[slug], /apps/*, /api/*.json, /it/*)
+│   ├── lib/                  # Pure utilities (resume-builder, llms-builder, navigation, seo, etc.)
+│   ├── pages/                # File-based routes (/cv/, /projects/[slug], /api/*.json, /llms.txt, /it/*)
 │   └── styles/               # Tailwind CSS v4 @theme tokens & Obsidian Studio variables
 └── package.json              # Scripts & dependencies
 ```
@@ -65,6 +66,7 @@ Run from the repository root:
 | `npm run format`        | Format files with Prettier                         |
 | `npm run format:check`  | Verify Prettier formatting                         |
 | `npm test`              | Run the Vitest unit test suite (`vitest run`)      |
+| `npm run cv:build`      | Generate ATS PDF in `.career-private/` & verify    |
 
 ---
 
