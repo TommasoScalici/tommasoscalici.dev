@@ -34,12 +34,12 @@ export const TAX_CODE_CONFIG = {
 export const TAX_CODE_STRINGS = {
     seo: {
         title: {
-            en: 'Tax Code by Tommaso Scalici - Italian Tax Code Calculator & Manager',
-            it: 'Tax Code by Tommaso Scalici - Calcolo e Gestione Codice Fiscale',
+            en: 'Tax Code — Italian Tax Code, Barcode & Scanner Android App',
+            it: 'Tax Code — App Codice Fiscale, Codice a Barre & Scanner',
         },
         description: {
-            en: 'Official home page for Tax Code by Tommaso Scalici: offline Italian Tax Code calculator, AI document scanner, and cross-device sync for Android and Wear OS.',
-            it: 'Home page ufficiale di Tax Code by Tommaso Scalici: calcolo offline del Codice Fiscale, scansione documenti con AI e sincronizzazione cross-device per Android e Wear OS.',
+            en: 'Offline-first Android and Wear OS app to calculate Italian Tax Codes (Codice Fiscale), generate optical Code 39/128 barcodes and QR codes, and scan cards.',
+            it: 'App Android e Wear OS per calcolare il Codice Fiscale offline, generare codice a barre e barra ottica per farmacia e scansionare documenti con Gemini AI.',
         },
     },
     hero: {
@@ -246,5 +246,57 @@ export const TAX_CODE_STRINGS = {
             en: 'For support and inquiries:',
             it: 'Per assistenza e informazioni:',
         },
+    },
+    faq: {
+        sectionTitle: {
+            en: 'Frequently Asked Questions',
+            it: 'Domande Frequenti',
+        },
+        sectionSubtitle: {
+            en: 'Key details on offline calculation, optical barcodes, Gemini AI scanning, and Wear OS.',
+            it: 'Risposte rapide su calcolo offline, codice a barre ottico, scansione Gemini AI e Wear OS.',
+        },
+        items: [
+            {
+                question: {
+                    en: 'How can I generate a Tax Code optical barcode offline on Android?',
+                    it: 'Come posso generare il codice a barre del Codice Fiscale offline su Android?',
+                },
+                answer: {
+                    en: 'Enter your details or an existing Tax Code in Tax Code by Tommaso Scalici: the app calculates or validates it offline using the ministerial algorithm (D.M. 23/12/1976) and renders high-contrast Code 39, Code 128, and QR optical codes ready for pharmacy and clinic laser scanners.',
+                    it: 'Inserisci i dati anagrafici o un Codice Fiscale già noto in Tax Code by Tommaso Scalici: l’app lo calcola o valida offline con l’algoritmo ministeriale (D.M. 23/12/1976) e genera Codice 39, Codice 128 e QR ad alto contrasto pronti per la lettura ottica in farmacia e negli studi medici.',
+                },
+            },
+            {
+                question: {
+                    en: 'Can I use Tax Code without signing in with Google?',
+                    it: 'Posso usare l’app senza accedere con Google?',
+                },
+                answer: {
+                    en: 'Yes. In Guest Mode, Tax Code runs 100% offline using local Hive CE storage on your device without any account. Google Sign-In is completely optional and only used if you want cross-device Cloud Firestore synchronization.',
+                    it: 'Sì. In Modalità Ospite, Tax Code funziona al 100% offline salvando le tessere nello storage locale Hive CE sul dispositivo senza alcun account. Google Sign-In è facoltativo e serve solo per sincronizzare le tessere tra dispositivi via Cloud Firestore.',
+                },
+            },
+            {
+                question: {
+                    en: 'Does the Gemini AI document scanner store my Health Card or ID on a server?',
+                    it: 'Lo scanner documenti con Gemini AI salva Tessera Sanitaria o Carta d’Identità sui server?',
+                },
+                answer: {
+                    en: 'No. Document images sent to the Gemini API on Google Cloud are processed ephemerally solely to extract tax code details and are not retained on any server.',
+                    it: 'No. Le immagini inviate alla Gemini API su Google Cloud vengono elaborate in modo effimero al solo scopo di estrarre i dati del Codice Fiscale, con zero salvataggio su server.',
+                },
+            },
+            {
+                question: {
+                    en: 'What features does the Wear OS smartwatch companion include?',
+                    it: 'Cosa offre la companion app per smartwatch Wear OS?',
+                },
+                answer: {
+                    en: 'The pure-Flutter Wear OS app supports rotary crown navigation, tap-to-toggle 1D barcode / QR views, adaptive round/square layouts, and automatic screen brightness boost for effortless laser scanning from your wrist.',
+                    it: 'La companion app Wear OS in Flutter supporta navigazione con ghiera rotante, passaggio rapido tra codice a barre 1D e QR code, layout adattivi e incremento automatico della luminosità per la lettura ottica direttamente dal polso.',
+                },
+            },
+        ],
     },
 } as const;

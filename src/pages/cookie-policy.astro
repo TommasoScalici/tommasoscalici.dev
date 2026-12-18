@@ -13,6 +13,11 @@ if (!entry) {
 const { Content } = await render(entry);
 ---
 
-<LegalLayout title={entry.data.title} description={entry.data.description} lang="en">
+<LegalLayout
+    title={entry.data.title}
+    seoTitle={`${entry.data.title} | Tommaso Scalici`}
+    description={entry.data.description}
+    lang="en"
+>
     <Content />
 </LegalLayout>

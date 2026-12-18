@@ -14,9 +14,10 @@ interface Props {
     title: string;
     description: string;
     image?: string;
+    faqItems?: readonly { readonly question: string; readonly answer: string }[];
 }
 
-const { title, description, image = '/og-image.png' } = Astro.props;
+const { title, description, image = '/og-image.png', faqItems } = Astro.props;
 
 // 1. Canonical & Hreflang Logic
 const canonicalURL = new URL(normalizePath(Astro.url.pathname), Astro.site);
@@ -55,6 +56,7 @@ const albumImages: Record<string, string> = {
 const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, {
     title,
     description,
+    faqItems,
 });
 
 const isItalian = Astro.currentLocale === 'it' || path === '/it' || path.startsWith('/it/');

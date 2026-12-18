@@ -14,12 +14,12 @@ export const ALNETTO_APP: AppShowcaseData = {
     googleUserPolicyUrl: ALNETTO_CONFIG.googleUserPolicyUrl,
     seo: {
         title: {
-            en: 'AlNetto - Privacy-First Fixed Expenses & Safe to Spend App',
-            it: 'AlNetto - App Spese Fisse, Budget e "Al Netto per te" Privacy-First',
+            en: 'AlNetto — Privacy-First Fixed Expenses & Budget App',
+            it: 'AlNetto — App Spese Fisse, Budget e "Al Netto per te"',
         },
         description: {
-            en: 'AlNetto (v1.12.0) is a local-first, privacy-first Android app for Safe to Spend ("Al Netto") calculations, dual Accrual vs Cashflow views, 12-month cashflow projections, JSON/CSV/XLSX export, and AlNetto PRO Early Access waitlist.',
-            it: 'AlNetto (v1.12.0) è un’app Android local-first e privacy-first per il calcolo "Al Netto per te", doppia vista Spalmato vs Cassa Mese, proiezione flussi a 12 mesi, export JSON/CSV/XLSX e lista d’attesa AlNetto PRO.',
+            en: 'Local-first Android budgeting app for Safe to Spend ("Al Netto"), Accrual vs Cashflow views, 12-month projections, and JSON/CSV/XLSX export—no open banking.',
+            it: 'App Android local-first per spese fisse, budget e "Al Netto per te": viste Spalmato e Cassa Mese, proiezione 12 mesi ed export JSON/CSV/XLSX senza banca.',
         },
     },
     hero: {
@@ -252,6 +252,58 @@ export const ALNETTO_APP: AppShowcaseData = {
                 description: {
                     en: 'In-app account deletion (with re-auth), leaving only the PRO waitlist, wiping local data/reminders/widget, and 30-day email SLA.',
                     it: 'Eliminazione account in-app (con ri-autenticazione), uscita dalla sola lista PRO, pulizia locale/widget e SLA email a 30 giorni.',
+                },
+            },
+        ],
+    },
+    faq: {
+        sectionTitle: {
+            en: 'Frequently Asked Questions',
+            it: 'Domande Frequenti',
+        },
+        sectionSubtitle: {
+            en: 'Key details on local-first storage, Safe to Spend views, exports, and AlNetto PRO.',
+            it: 'Risposte rapide su architettura local-first, viste di budget, export e AlNetto PRO.',
+        },
+        items: [
+            {
+                question: {
+                    en: 'Does AlNetto connect to bank accounts or Open Banking?',
+                    it: 'AlNetto richiede il collegamento al conto bancario o credenziali Open Banking?',
+                },
+                answer: {
+                    en: 'No. AlNetto is a 100% manual, local-first budgeting utility: it never asks for bank credentials, open-banking tokens, or financial aggregators.',
+                    it: 'No. AlNetto è uno strumento di budgeting manuale e local-first al 100%: non richiede mai credenziali bancarie, token PSD2/Open Banking o aggregatori finanziari.',
+                },
+            },
+            {
+                question: {
+                    en: 'What is the difference between Accrual ("Spalmato") and Monthly Cashflow ("Cassa Mese")?',
+                    it: 'Qual è la differenza tra vista Spalmato (Competenza) e Cassa Mese (Liquidità)?',
+                },
+                answer: {
+                    en: 'Accrual ("Spalmato") spreads annual or quarterly expenses across monthly quotas so you see your real recurring run-rate, while Monthly Cashflow ("Cassa Mese") shows exact outgoing cash for each month—helping you calculate your true Safe to Spend ("Al Netto per te") across 8 spending pillars.',
+                    it: 'La vista Spalmato (Competenza) ripartisce le spese annuali o trimestrali in quote mensili per mostrare il costo reale ricorrente, mentre Cassa Mese (Liquidità) evidenzia l’uscita effettiva nel singolo mese per calcolare con precisione il tuo "Al Netto per te" sugli 8 pilastri di spesa.',
+                },
+            },
+            {
+                question: {
+                    en: 'Where is my data stored and which export formats are supported?',
+                    it: 'Dove vengono salvati i dati e quali formati di export sono supportati?',
+                },
+                answer: {
+                    en: 'All records stay in a local Drift (SQLite) database inside Android’s private sandbox (protected by device-level encryption), with Android Auto Backup and device-to-device transfer disabled (allowBackup="false"). You can export unencrypted manual backups in JSON, CSV, or native Excel (.xlsx).',
+                    it: 'I dati restano in un database Drift (SQLite) nella sandbox privata Android (protetta dalla cifratura di sistema del dispositivo), con Android Auto Backup e trasferimento tra dispositivi disattivati (allowBackup="false"). Puoi esportare backup manuali non cifrati in JSON, CSV o Excel nativo (.xlsx).',
+                },
+            },
+            {
+                question: {
+                    en: 'Are EU Cloud Sync and AI features already active in v1.12.0?',
+                    it: 'Sincronizzazione Cloud UE e funzioni AI sono già attive nella v1.12.0?',
+                },
+                answer: {
+                    en: 'In v1.12.0, multi-device EU cloud sync and on-device-sanitized assistive AI belong to the upcoming AlNetto PRO plan. You can join or leave the free Early Access waitlist (pro_waitlist in europe-west1) directly in the app with no active payments or Google Play Billing.',
+                    it: 'Nella v1.12.0 la sincronizzazione cloud UE e le funzioni AI assistive (con sanitizzazione PII on-device) fanno parte del futuro piano AlNetto PRO. Puoi iscriverti o uscire gratuitamente dalla lista d’attesa Early Access (pro_waitlist in europe-west1) direttamente dall’app, senza pagamenti attivi.',
                 },
             },
         ],

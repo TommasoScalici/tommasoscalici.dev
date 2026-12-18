@@ -18,17 +18,26 @@ Senior Software Engineer & Architect specializing in .NET, C#, GCP, Azure, Flutt
 - **Applied Cloud AI**: LLM Integration, Gemini API, Cloud AI, Firebase serverless backends
 - **Music & Production**: Progressive Metal production (hybrid guitar, Guitar Pro, and AI-assisted workflow), soundtrack curation
 
+## Career & Education
+- **2021–Present**: Full Stack Software Engineer at **BC Soft S.r.l.** (Full Remote)
+- **2023–Present**: Indie Product Builder on **Google Play & Wear OS** (*Tax Code*, *AlNetto*)
+- **2017–2022**: B.Sc. in Computer Science (99/110) at **Università degli Studi di Palermo** + Modern Guitar at **Accademia Lizard Palermo**
+- **Mar 2013 – Feb 2015**: Software Developer at **SOGEST S.r.l.** (Palermo)
+
 ## Active Certifications (Microsoft Learn)
 - **Microsoft Certified: Azure AI Engineer Associate** — Active `2025–2027` (Credential ID: `FCF30E9F2685F1A5`)
 - **Microsoft Certified: Azure Developer Associate** — Active `2025–2027` (Credential ID: `5E031DD68FBBEB72`)
 
 ## Featured Projects
-- [Tax Code by Tommaso Scalici](https://tommasoscalici.dev/apps/taxcode/): Published Android and Wear OS application built with Flutter for calculating, verifying, and managing Italian tax codes with offline-first architecture, Gemini AI document scanning, and optional cloud sync.
-- [AlNetto](https://tommasoscalici.dev/apps/alnetto/): Coming soon (v1.12.0 internal testing). Privacy-first, local-first Android app built with Flutter, Riverpod, and Drift SQLite for Safe to Spend ("Al Netto per te") budgeting, Accrual vs Cashflow views, 12-month projections, JSON/CSV/XLSX export, Jetpack Glance widget, and AlNetto PRO (EU cloud sync & AI) free Early Access waitlist.
+- [Tax Code by Tommaso Scalici](https://tommasoscalici.dev/apps/taxcode/) ([IT](https://tommasoscalici.dev/it/apps/taxcode/)): Published Android and Wear OS application built with Flutter for calculating, verifying, and managing Italian tax codes with offline-first architecture, Code 39/128 optical barcodes & QR codes, Gemini AI document scanning, and optional cloud sync.
+- [AlNetto](https://tommasoscalici.dev/apps/alnetto/) ([IT](https://tommasoscalici.dev/it/apps/alnetto/)): Coming soon (v1.12.0 internal testing). Privacy-first, local-first Android app built with Flutter, Riverpod, and Drift SQLite for Safe to Spend ("Al Netto per te") budgeting, Accrual vs Cashflow views, 12-month projections, JSON/CSV/XLSX export, Jetpack Glance widget, and AlNetto PRO (EU cloud sync & AI) free Early Access waitlist.
 
 ## Social & Professional Links
 - [LinkedIn Profile](https://www.linkedin.com/in/tommasoscalici): Professional background, earlier credentials, and enterprise engineering experience.
 - [GitHub Profile](https://github.com/TommasoScalici): Open-source repositories and code projects.
+- [Spotify Artist](https://open.spotify.com/artist/6KswMpmmtp3tUbWF3TjBgD): Official progressive metal discography on Spotify.
+- [YouTube Music](https://music.youtube.com/channel/UC4BMkFEXynC2UUVaav-ICCg): Official music releases and artist channel.
+- [Bandcamp](https://tommasoscalici.bandcamp.com/): Lossless streaming and digital releases.
 - [Instagram Profile](https://www.instagram.com/tommasoscalici91): Personal and music updates.
 - [Email Contact](mailto:contact@tommasoscalici.dev): Direct contact for engineering and music collaborations.
 

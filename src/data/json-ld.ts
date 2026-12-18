@@ -23,9 +23,15 @@ interface MusicJsonRelease {
     tracks?: TrackItem[];
 }
 
+export interface FaqSchemaItem {
+    readonly question: string;
+    readonly answer: string;
+}
+
 export interface PageSchemaMeta {
     readonly title?: string;
     readonly description?: string;
+    readonly faqItems?: readonly FaqSchemaItem[];
 }
 
 const rawReleases: { slug: string; data: MusicJsonRelease }[] = [
@@ -229,7 +235,22 @@ const getRouteNodes = (url: URL, pageMeta?: PageSchemaMeta): Record<string, unkn
             crumbs.push({ name: pageName, item: pageId });
         }
 
-        return [makeBreadcrumbs(crumbs)];
+        const appWebPage =
+            segments.length === 2
+                ? [
+                      {
+                          '@type': 'WebPage' as const,
+                          '@id': pageId,
+                          url: pageId,
+                          ...(pageName ? { name: pageName } : {}),
+                          ...(pageDescription ? { description: pageDescription } : {}),
+                          isPartOf: websiteRef,
+                          mainEntity: { '@id': `${url.origin}/apps/${appSlug}/#app` },
+                      },
+                  ]
+                : [];
+
+        return [...appWebPage, makeBreadcrumbs(crumbs)];
     }
 
     return [];
@@ -240,10 +261,21 @@ const getSoftwareApplicationsSchema = (origin: string) => [
         '@type': 'SoftwareApplication' as const,
         '@id': `${origin}/apps/taxcode/#app`,
         name: 'Tax Code by Tommaso Scalici',
+        description:
+            'Offline-first Android and Wear OS app to calculate, verify, and manage Italian Tax Codes (Codice Fiscale), generate Code 39/128 optical barcodes and QR codes, and scan cards with Gemini AI.',
         url: `${origin}/apps/taxcode/`,
         downloadUrl: 'https://play.google.com/store/apps/details?id=tommasoscalici.taxcode',
+        installUrl: 'https://play.google.com/store/apps/details?id=tommasoscalici.taxcode',
         applicationCategory: 'UtilitiesApplication',
         operatingSystem: 'Android, Wear OS',
+        inLanguage: ['en', 'it'],
+        featureList: [
+            'Offline Italian Tax Code calculation (D.M. 23/12/1976)',
+            'Code 39, Code 128 optical barcodes and QR code generation',
+            'Ephemeral Gemini AI document scanning',
+            'Wear OS smartwatch companion app',
+            'Optional Cloud Firestore sync and anonymous Guest Mode',
+        ],
         author: { '@id': `${origin}/#person` },
         offers: {
             '@type': 'Offer' as const,
@@ -255,9 +287,20 @@ const getSoftwareApplicationsSchema = (origin: string) => [
         '@type': 'SoftwareApplication' as const,
         '@id': `${origin}/apps/alnetto/#app`,
         name: 'AlNetto',
+        softwareVersion: '1.12.0',
+        description:
+            'Privacy-first, local-first Android budgeting app for Safe to Spend ("Al Netto per te") calculations, Accrual vs Monthly Cashflow views, 12-month projections, and JSON/CSV/XLSX export without open-banking credentials.',
         url: `${origin}/apps/alnetto/`,
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Android',
+        inLanguage: ['en', 'it'],
+        featureList: [
+            'Safe to Spend ("Al Netto per te") across 8 spending pillars',
+            'Accrual ("Spalmato") vs Monthly Cashflow ("Cassa Mese") views',
+            '12-month cashflow projection with seasonal peaks and variable bills',
+            'Unencrypted manual JSON, CSV, and native Excel (.xlsx) export',
+            'Android Jetpack Glance Home Screen widget and local reminders',
+        ],
         author: { '@id': `${origin}/#person` },
         offers: {
             '@type': 'Offer' as const,
@@ -304,18 +347,62 @@ const getMusicReleasesSchema = (origin: string, albumImages?: Record<string, str
         };
     });
 
+const getFaqPageNode = (url: URL, faqItems?: readonly FaqSchemaItem[]) => {
+    if (!faqItems || faqItems.length === 0) {
+        return [];
+    }
+
+    return [
+        {
+            '@type': 'FAQPage' as const,
+            '@id': `${url.toString()}#faq`,
+            url: url.toString(),
+            mainEntity: faqItems.map((item) => ({
+                '@type': 'Question' as const,
+                name: item.question,
+                acceptedAnswer: {
+                    '@type': 'Answer' as const,
+                    text: item.answer,
+                },
+            })),
+        },
+    ];
+};
+
 export const getCombinedSchema = (
     url: URL,
     image: string,
     albumImages?: Record<string, string>,
     pageMeta?: PageSchemaMeta,
-) => ({
-    '@context': 'https://schema.org',
-    '@graph': [
-        getWebsiteSchema(url.origin),
-        getIdentitySchema(url, image),
-        ...getRouteNodes(url, pageMeta),
-        ...getSoftwareApplicationsSchema(url.origin),
-        ...getMusicReleasesSchema(url.origin, albumImages),
-    ],
-});
+) => {
+    const cleanPath = url.pathname.replace(/^\/it(?=\/|$)/, '') || '/';
+    const isHome = cleanPath === '/';
+    const isProjects = cleanPath === '/projects/' || cleanPath === '/projects';
+    const isMusic = cleanPath === '/music/' || cleanPath === '/music';
+    const isTaxCode = cleanPath.startsWith('/apps/taxcode');
+    const isAlNetto = cleanPath.startsWith('/apps/alnetto');
+
+    const allApps = getSoftwareApplicationsSchema(url.origin);
+    const scopedApps =
+        isHome || isProjects
+            ? allApps
+            : isTaxCode
+              ? allApps.filter((app) => app.name.startsWith('Tax Code'))
+              : isAlNetto
+                ? allApps.filter((app) => app.name === 'AlNetto')
+                : [];
+
+    const scopedMusic = isHome || isMusic ? getMusicReleasesSchema(url.origin, albumImages) : [];
+
+    return {
+        '@context': 'https://schema.org',
+        '@graph': [
+            getWebsiteSchema(url.origin),
+            getIdentitySchema(url, image),
+            ...getRouteNodes(url, pageMeta),
+            ...scopedApps,
+            ...scopedMusic,
+            ...getFaqPageNode(url, pageMeta?.faqItems),
+        ],
+    };
+};

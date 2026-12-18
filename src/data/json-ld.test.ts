@@ -64,6 +64,8 @@ describe('json-ld', () => {
                 '@graph'
             ] as Record<string, unknown>[];
             expect(homeGraph.some((node) => node['@type'] === 'BreadcrumbList')).toBe(false);
+            expect(homeGraph.some((node) => node['@type'] === 'SoftwareApplication')).toBe(true);
+            expect(homeGraph.some((node) => node['@type'] === 'MusicAlbum')).toBe(true);
 
             const projectsGraph = getCombinedSchema(
                 new URL('https://tommasoscalici.dev/projects/'),
@@ -106,7 +108,22 @@ describe('json-ld', () => {
             const appGraph = getCombinedSchema(
                 new URL('https://tommasoscalici.dev/apps/taxcode/'),
                 image,
+                undefined,
+                {
+                    title: 'Tax Code',
+                    description: 'Tax Code desc',
+                    faqItems: [{ question: 'Q1', answer: 'A1' }],
+                },
             )['@graph'] as Record<string, unknown>[];
+            const appWebPage = appGraph.find((node) => node['@type'] === 'WebPage');
+            expect(appWebPage?.mainEntity).toEqual({
+                '@id': 'https://tommasoscalici.dev/apps/taxcode/#app',
+            });
+            expect(appGraph.some((node) => node['@type'] === 'FAQPage')).toBe(true);
+            expect(appGraph.filter((node) => node['@type'] === 'SoftwareApplication')).toHaveLength(
+                1,
+            );
+            expect(appGraph.some((node) => node['@type'] === 'MusicAlbum')).toBe(false);
             const appCrumbs = appGraph.find((node) => node['@type'] === 'BreadcrumbList') as {
                 itemListElement: { name: string }[];
             };
@@ -115,10 +132,22 @@ describe('json-ld', () => {
                 'Projects',
                 'Tax Code by Tommaso Scalici',
             ]);
+
+            const privacyGraph = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/privacy-policy/'),
+                image,
+            )['@graph'] as Record<string, unknown>[];
+            expect(privacyGraph.some((node) => node['@type'] === 'SoftwareApplication')).toBe(
+                false,
+            );
+            expect(privacyGraph.some((node) => node['@type'] === 'MusicAlbum')).toBe(false);
         });
 
-        it('should include flagship SoftwareApplication nodes linked to person', () => {
-            const schema = getCombinedSchema(url, image);
+        it('should include flagship SoftwareApplication nodes linked to person on projects route', () => {
+            const schema = getCombinedSchema(
+                new URL('https://tommasoscalici.dev/projects/'),
+                image,
+            );
             const graph = schema['@graph'] as Record<string, unknown>[];
             const appNodes = graph.filter((node) => node['@type'] === 'SoftwareApplication');
 
@@ -127,6 +156,7 @@ describe('json-ld', () => {
             const taxCode = appNodes.find((app) => app.name === 'Tax Code by Tommaso Scalici');
             expect(taxCode).toBeDefined();
             expect(taxCode?.url).toBe('https://tommasoscalici.dev/apps/taxcode/');
+            expect(Array.isArray(taxCode?.featureList)).toBe(true);
             expect((taxCode?.author as Record<string, string>)['@id']).toBe(
                 'https://tommasoscalici.dev/#person',
             );
@@ -134,18 +164,20 @@ describe('json-ld', () => {
             const alNetto = appNodes.find((app) => app.name === 'AlNetto');
             expect(alNetto).toBeDefined();
             expect(alNetto?.url).toBe('https://tommasoscalici.dev/apps/alnetto/');
+            expect(alNetto?.softwareVersion).toBe('1.12.0');
             expect((alNetto?.author as Record<string, string>)['@id']).toBe(
                 'https://tommasoscalici.dev/#person',
             );
         });
 
-        it('should include music releases and resolve cover images without broken paths', () => {
+        it('should include music releases on music route and resolve cover images without broken paths', () => {
+            const musicUrl = new URL('https://tommasoscalici.dev/music/');
             const albumImages = {
                 sinestesie: 'https://tommasoscalici.dev/_astro/sinestesie.hash.webp',
                 'the-milky-way-trajectory': 'https://tommasoscalici.dev/_astro/milkyway.hash.webp',
             };
 
-            const schemaWithImages = getCombinedSchema(url, image, albumImages);
+            const schemaWithImages = getCombinedSchema(musicUrl, image, albumImages);
             const graphWithImages = schemaWithImages['@graph'] as Record<string, unknown>[];
             const musicNodes = graphWithImages.filter((node) => node['@type'] === 'MusicAlbum');
 
@@ -194,7 +226,7 @@ describe('json-ld', () => {
             ]);
             expect(milkyWay?.albumReleaseType).toBe('https://schema.org/AlbumRelease');
 
-            const schemaWithoutImages = getCombinedSchema(url, image);
+            const schemaWithoutImages = getCombinedSchema(musicUrl, image);
             const graphWithoutImages = schemaWithoutImages['@graph'] as Record<string, unknown>[];
             const musicWithoutImages = graphWithoutImages.filter(
                 (node) => node['@type'] === 'MusicAlbum',

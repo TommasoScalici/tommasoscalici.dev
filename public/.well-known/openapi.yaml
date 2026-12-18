@@ -107,8 +107,14 @@ components:
                             type: string
                         year:
                             type: string
+                        releaseDate:
+                            type: string
+                            format: date
                         genre:
                             type: string
+                        coverImage:
+                            type: string
+                            format: uri
                         type:
                             type: string
                             enum: [Album, EP, Single]
@@ -127,6 +133,14 @@ components:
                                 amazon: { type: string, format: uri }
                                 youtube: { type: string, format: uri }
                                 bandcamp: { type: string, format: uri }
+                        tracks:
+                            type: array
+                            items:
+                                type: object
+                                properties:
+                                    name: { type: string }
+                                    duration: { type: string }
+                                    isrcCode: { type: string }
         CollectionEntryBio:
             type: object
             properties:
