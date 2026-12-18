@@ -258,3 +258,39 @@
 @utility zoom-in-95 {
     animation: zoom-in-95 0.3s ease-out forwards;
 }
+
+@media print {
+    @page {
+        size: A4;
+        margin: 10mm 12mm;
+    }
+
+    html,
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 9.5pt !important;
+        line-height: 1.38 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-shadow: none !important;
+        text-shadow: none !important;
+        backdrop-filter: none !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    a {
+        color: #0f172a !important;
+        text-decoration: none !important;
+    }
+
+    .cv-section-break {
+        break-inside: avoid;
+    }
+}

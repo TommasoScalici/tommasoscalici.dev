@@ -131,6 +131,15 @@ describe('json-ld', () => {
                 '@id': 'https://tommasoscalici.dev/#person',
             });
 
+            const cvGraph = getCombinedSchema(new URL('https://tommasoscalici.dev/cv/'), image)[
+                '@graph'
+            ] as Record<string, unknown>[];
+            expect(cvGraph.some((node) => node['@type'] === 'ProfilePage')).toBe(true);
+            const cvCrumbs = cvGraph.find((node) => node['@type'] === 'BreadcrumbList') as {
+                itemListElement: { name: string }[];
+            };
+            expect(cvCrumbs.itemListElement.map((i) => i.name)).toEqual(['Home', 'CV']);
+
             const usesGraph = getCombinedSchema(new URL('https://tommasoscalici.dev/uses/'), image)[
                 '@graph'
             ] as Record<string, unknown>[];

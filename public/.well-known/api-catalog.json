@@ -15,7 +15,12 @@
         {
             "path": "/projects/",
             "method": "GET",
-            "description": "Software products and core engineering domains (/it/projects/ in Italian)."
+            "description": "Software products, 4 bilingual engineering case studies (/projects/<slug>/), and core engineering domains (/it/projects/ in Italian)."
+        },
+        {
+            "path": "/cv/",
+            "method": "GET",
+            "description": "Single-column, print-ready ATS resume (/it/cv/ in Italian)."
         },
         {
             "path": "/music/",
@@ -56,6 +61,11 @@
             "path": "/api/bio.json",
             "method": "GET",
             "description": "JSON data for biography and role information."
+        },
+        {
+            "path": "/api/resume.json",
+            "method": "GET",
+            "description": "JSON-Resume-compatible structured curriculum vitae derived from the Single Source of Truth."
         },
         {
             "path": "/llms.txt",

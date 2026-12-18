@@ -1,0 +1,349 @@
+---
+import { Icon } from 'astro-icon/components';
+
+import {
+    cvProfileMeta,
+    detailedExperiences,
+    educationEntries,
+    secondaryCredentials,
+    selectedProducts,
+    skillGroups,
+} from '../../data/career';
+import { activeCertifications, type Locale, profileIdentity } from '../../data/profile';
+import { ui } from '../../i18n/ui';
+import Layout from '../../layouts/Layout.astro';
+
+interface Props {
+    lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const homeHref = prefix === '' ? '/' : `${prefix}/`;
+
+const formatPeriod = (startDate: string, endDate: string): string => {
+    const formatYm = (ym: string): string => {
+        if (ym === 'Present') {
+            return t['cv.present'];
+        }
+        const [year, month] = ym.split('-');
+        if (!year || !month) return ym;
+        const monthIndex = parseInt(month, 10) - 1;
+        const monthsEn = [
+            'Jan',
+            'Feb',
+            'Mar',
+            'Apr',
+            'May',
+            'Jun',
+            'Jul',
+            'Aug',
+            'Sep',
+            'Oct',
+            'Nov',
+            'Dec',
+        ];
+        const monthsIt = [
+            'Gen',
+            'Feb',
+            'Mar',
+            'Apr',
+            'Mag',
+            'Giu',
+            'Lug',
+            'Ago',
+            'Set',
+            'Ott',
+            'Nov',
+            'Dic',
+        ];
+        const label = (lang === 'it' ? monthsIt : monthsEn)[monthIndex];
+        return label ? `${label} ${year}` : ym;
+    };
+
+    if (startDate === '2021-01' && endDate === 'Present') {
+        return `2021 – ${t['cv.present']}`;
+    }
+
+    return `${formatYm(startDate)} – ${formatYm(endDate)}`;
+};
+
+const splitBulletLead = (text: string): { lead: string; rest: string } => {
+    const colonIdx = text.indexOf(':');
+    if (colonIdx > 0 && colonIdx < 80) {
+        return {
+            lead: text.slice(0, colonIdx + 1),
+            rest: text.slice(colonIdx + 1),
+        };
+    }
+    return { lead: '', rest: text };
+};
+---
+
+<Layout title={t['cv.seoTitle']} description={t['cv.seoDesc']} lang={lang}>
+    <div class="mx-auto max-w-4xl px-6 py-10 md:py-14 print:max-w-none print:p-0">
+        {/* Screen-only Action Toolbar */}
+        <div class="border-surface bg-surface/35 mb-8 flex flex-col justify-between gap-4 rounded-2xl border p-4 backdrop-blur-xl sm:flex-row sm:items-center print:hidden">
+            <div>
+                <a
+                    href={homeHref}
+                    class="text-muted hover:text-primary mb-1 inline-flex items-center gap-1.5 font-mono text-xs transition-colors"
+                >
+                    <Icon name="lucide:arrow-left" class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t['404.backHome']}</span>
+                </a>
+                <p class="text-muted text-xs">{t['cv.publicNotice']}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <a
+                    href="/api/resume.json"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="border-surface bg-background/60 text-main hover:border-primary/50 hover:text-primary inline-flex min-h-10 items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs font-medium transition-colors"
+                >
+                    <Icon name="lucide:braces" class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t['cv.jsonCta']}</span>
+                </a>
+                <button
+                    type="button"
+                    data-cv-print
+                    class="bg-primary text-inverse inline-flex min-h-10 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all hover:brightness-110"
+                >
+                    <Icon name="lucide:printer" class="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{t['cv.printCta']}</span>
+                </button>
+            </div>
+        </div>
+
+        {/* ATS Single-Column Resume Sheet */}
+        <article class="border-surface bg-surface/25 rounded-2xl border p-6 backdrop-blur-xl sm:p-10 print:rounded-none print:border-0 print:bg-transparent print:p-0">
+            {/* Header */}
+            <header class="border-surface mb-5 border-b pb-4 print:mb-3 print:border-slate-300 print:pb-2.5">
+                <h1 class="text-main font-sans text-2xl font-extrabold tracking-tight uppercase sm:text-3xl print:text-[18pt] print:leading-tight">
+                    {profileIdentity.name.toUpperCase()}
+                </h1>
+                <p class="text-primary mt-0.5 font-sans text-sm font-bold sm:text-base print:text-[10.5pt] print:text-slate-800">
+                    {cvProfileMeta.targetRole[lang]}
+                </p>
+                <p
+                    data-cv-contact-line
+                    class="text-muted mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs print:mt-1 print:text-[8.5pt] print:text-slate-700"
+                >
+                    <span data-cv-location>{cvProfileMeta.locationLine[lang]}</span>
+                    <span aria-hidden="true" data-cv-phone-sep class="hidden">
+                        ·
+                    </span>
+                    <span data-cv-phone class="hidden"></span>
+                    <span aria-hidden="true">·</span>
+                    <a href="mailto:contact@tommasoscalici.dev" class="hover:text-primary">
+                        contact@tommasoscalici.dev
+                    </a>
+                </p>
+                <p class="text-muted mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs print:mt-0.5 print:text-[8.5pt] print:text-slate-700">
+                    <a
+                        href="https://github.com/TommasoScalici"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:text-primary"
+                    >
+                        github.com/TommasoScalici
+                    </a>
+                    <span aria-hidden="true">·</span>
+                    <a
+                        href={profileIdentity.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hover:text-primary"
+                    >
+                        linkedin.com/in/tommasoscalici
+                    </a>
+                    <span aria-hidden="true">·</span>
+                    <a href="https://tommasoscalici.dev" class="hover:text-primary">
+                        tommasoscalici.dev
+                    </a>
+                </p>
+            </header>
+
+            {/* 1. Summary */}
+            <section data-cv-section="summary" class="mb-5 print:mb-3">
+                <h2 class="text-primary border-surface mb-2 border-b pb-1 font-mono text-xs font-bold tracking-wider uppercase print:mb-1 print:border-slate-300 print:text-[9.5pt] print:text-slate-900">
+                    {t['cv.section.summary']}
+                </h2>
+                <p
+                    data-cv-summary
+                    class="text-muted text-sm leading-relaxed print:text-[9pt] print:leading-snug print:text-slate-800"
+                >
+                    {cvProfileMeta.summary[lang]}
+                </p>
+            </section>
+
+            {/* 2. Experience */}
+            <section data-cv-section="experience" class="mb-5 print:mb-3">
+                <h2 class="text-primary border-surface mb-3 border-b pb-1 font-mono text-xs font-bold tracking-wider uppercase print:mb-1.5 print:border-slate-300 print:text-[9.5pt] print:text-slate-900">
+                    {t['cv.section.experience']}
+                </h2>
+                <div class="space-y-4 print:space-y-2.5">
+                    {detailedExperiences.map((exp) => (
+                        <div class="cv-section-break">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h3 class="text-main font-sans text-sm font-bold sm:text-base print:text-[10pt]">
+                                    {exp.role[lang]} — {exp.company} ({exp.location[lang]})
+                                </h3>
+                                <span class="text-muted font-mono text-xs print:text-[8.5pt] print:text-slate-700">
+                                    {formatPeriod(exp.startDate, exp.endDate)}
+                                </span>
+                            </div>
+                            <ul class="mt-1.5 list-disc space-y-1 pl-4 print:mt-1 print:space-y-0.5">
+                                {exp.highlights.map((bullet) => {
+                                    const { lead, rest } = splitBulletLead(bullet.text[lang]);
+                                    return (
+                                        <li
+                                            data-bullet-id={bullet.id}
+                                            class="text-muted text-xs leading-relaxed sm:text-sm print:text-[8.8pt] print:leading-snug print:text-slate-800"
+                                        >
+                                            {lead && (
+                                                <strong class="text-main font-semibold print:text-slate-950">
+                                                    {lead}
+                                                </strong>
+                                            )}
+                                            {rest}
+                                        </li>
+                                    );
+                                })}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            {/* 3. Selected Engineering Products */}
+            <section data-cv-section="products" class="mb-5 print:mb-3">
+                <h2 class="text-primary border-surface mb-3 border-b pb-1 font-mono text-xs font-bold tracking-wider uppercase print:mb-1.5 print:border-slate-300 print:text-[9.5pt] print:text-slate-900">
+                    {t['cv.section.products']}
+                </h2>
+                <ul class="space-y-2.5 print:space-y-1.5">
+                    {selectedProducts.map((product) => {
+                        const statusLabel =
+                            product.status === 'live'
+                                ? 'Live on Google Play'
+                                : product.status === 'private-beta'
+                                  ? 'Private Beta'
+                                  : 'Open Source';
+                        const metricsLine = product.metrics
+                            ? product.metrics.map((m) => `${m.value} ${m.label[lang]}`).join(', ')
+                            : '';
+                        return (
+                            <li class="cv-section-break text-xs leading-relaxed sm:text-sm print:text-[8.8pt] print:leading-snug">
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <span class="text-main font-semibold print:text-slate-950">
+                                        {product.name} — {product.tagline[lang]} ({product.platform}
+                                        , {statusLabel} {product.version})
+                                    </span>
+                                    <div class="flex items-center gap-2 font-mono text-[11px] print:text-[8pt]">
+                                        {product.repoUrl && (
+                                            <a
+                                                href={product.repoUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="text-primary hover:underline print:text-slate-700"
+                                            >
+                                                {product.repoUrl.replace('https://', '')}
+                                            </a>
+                                        )}
+                                        <a
+                                            href={`${prefix}/projects/${product.caseStudySlug}/`}
+                                            class="text-muted hover:text-primary underline print:hidden"
+                                        >
+                                            {t['cv.caseStudyLink']}
+                                        </a>
+                                    </div>
+                                </div>
+                                <p class="text-muted mt-0.5 print:text-slate-800">
+                                    {product.summary[lang]}
+                                    {metricsLine ? ` (${metricsLine}).` : ''}
+                                </p>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </section>
+
+            {/* 4. Certifications & Education */}
+            <section
+                data-cv-section="certifications-education"
+                class="cv-section-break mb-5 print:mb-3"
+            >
+                <h2 class="text-primary border-surface mb-2 border-b pb-1 font-mono text-xs font-bold tracking-wider uppercase print:mb-1 print:border-slate-300 print:text-[9.5pt] print:text-slate-900">
+                    {t['cv.section.certificationsEducation']}
+                </h2>
+                <ul class="list-disc space-y-1 pl-4 text-xs leading-relaxed sm:text-sm print:space-y-0.5 print:text-[8.8pt] print:leading-snug">
+                    {activeCertifications.map((cert) => (
+                        <li class="text-muted print:text-slate-800">
+                            <strong class="text-main font-semibold print:text-slate-950">
+                                {cert.title}
+                            </strong>{' '}
+                            — {cert.issuer} ({cert.activeWindow} · {t['cv.credentialId']}:{' '}
+                            {cert.credentialId})
+                        </li>
+                    ))}
+                    {secondaryCredentials.map((cred) => (
+                        <li class="text-muted print:text-slate-800">
+                            <strong class="text-main font-semibold print:text-slate-950">
+                                {cred.title}
+                            </strong>{' '}
+                            — {cred.issuer} ({cred.issuedDate})
+                        </li>
+                    ))}
+                    {educationEntries.map((edu) => (
+                        <li class="text-muted print:text-slate-800">
+                            <strong class="text-main font-semibold print:text-slate-950">
+                                {edu.degree[lang]} ({edu.grade})
+                            </strong>{' '}
+                            — {edu.institution[lang]} ({edu.period})
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            {/* 5. Technical Skills */}
+            <section data-cv-section="skills" class="cv-section-break">
+                <h2 class="text-primary border-surface mb-2 border-b pb-1 font-mono text-xs font-bold tracking-wider uppercase print:mb-1 print:border-slate-300 print:text-[9.5pt] print:text-slate-900">
+                    {t['cv.section.skills']}
+                </h2>
+                <ul class="space-y-1 text-xs leading-relaxed sm:text-sm print:space-y-0.5 print:text-[8.8pt] print:leading-snug">
+                    {skillGroups.map((group) => (
+                        <li class="text-muted print:text-slate-800">
+                            <strong class="text-main font-semibold print:text-slate-950">
+                                {group.label[lang]}:
+                            </strong>{' '}
+                            {group.items.join(', ')}
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </article>
+    </div>
+</Layout>
+
+<script>
+    const initCvPrint = () => {
+        const buttons = document.querySelectorAll<HTMLButtonElement>(
+            '[data-cv-print]:not([data-initialized])',
+        );
+        for (const btn of buttons) {
+            btn.setAttribute('data-initialized', 'true');
+            btn.addEventListener('click', () => {
+                window.print();
+            });
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initCvPrint);
+    } else {
+        initCvPrint();
+    }
+    document.addEventListener('astro:page-load', initCvPrint);
+</script>

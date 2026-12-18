@@ -31,6 +31,12 @@
                 "name": "Biography Data",
                 "mimeType": "application/json",
                 "documentation": "https://tommasoscalici.dev/.well-known/openapi.yaml"
+            },
+            {
+                "uri": "https://tommasoscalici.dev/api/resume.json",
+                "name": "Resume Data",
+                "mimeType": "application/json",
+                "documentation": "https://tommasoscalici.dev/.well-known/openapi.yaml"
             }
         ]
     }

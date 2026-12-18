@@ -1,7 +1,7 @@
 openapi: 3.0.0
 info:
     title: Tommaso Scalici Portfolio API
-    description: API providing structured data about Tommaso Scalici's projects, music, and professional bio.
+    description: API providing structured data about Tommaso Scalici's resume, engineering case studies, projects, music, and professional bio.
     version: 1.0.0
     contact:
         name: Tommaso Scalici
@@ -53,6 +53,18 @@ paths:
                                 type: array
                                 items:
                                     $ref: '#/components/schemas/CollectionEntryBio'
+    /api/resume.json:
+        get:
+            operationId: getResume
+            summary: Get structured ATS resume
+            description: Returns a JSON-Resume-compatible representation of Tommaso Scalici's experience, products, certifications, education, and technical skills.
+            responses:
+                '200':
+                    description: Structured resume payload
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ResumePayload'
 components:
     schemas:
         MultilingualString:
@@ -84,7 +96,7 @@ components:
                             type: boolean
                         status:
                             type: string
-                            enum: [live, coming-soon]
+                            enum: [live, coming-soon, open-source]
                         order:
                             type: integer
                         repoUrl:
@@ -156,3 +168,31 @@ components:
                         description: { type: string }
                         paragraph1: { type: string }
                         paragraph2: { type: string }
+        ResumePayload:
+            type: object
+            properties:
+                basics:
+                    type: object
+                    properties:
+                        name: { type: string }
+                        label: { type: string }
+                        email: { type: string, format: email }
+                        url: { type: string, format: uri }
+                        summary: { type: string }
+                work:
+                    type: array
+                    items: { type: object }
+                projects:
+                    type: array
+                    items: { type: object }
+                education:
+                    type: array
+                    items: { type: object }
+                certificates:
+                    type: array
+                    items: { type: object }
+                skills:
+                    type: array
+                    items: { type: object }
+                meta:
+                    type: object

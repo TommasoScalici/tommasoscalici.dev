@@ -24,6 +24,8 @@ describe('getActiveNavKey', () => {
         expect(getActiveNavKey('/it/music/')).toBe('music');
         expect(getActiveNavKey('/about/')).toBe('about');
         expect(getActiveNavKey('/it/about/')).toBe('about');
+        expect(getActiveNavKey('/cv/')).toBe('about');
+        expect(getActiveNavKey('/it/cv/')).toBe('about');
         expect(getActiveNavKey('/uses/')).toBe('uses');
         expect(getActiveNavKey('/it/uses/')).toBe('uses');
     });

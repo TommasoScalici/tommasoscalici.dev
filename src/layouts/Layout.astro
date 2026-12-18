@@ -24,7 +24,7 @@ interface Props {
 
 const {
     title,
-    description = 'Senior Software Engineer & Architect · Prog Metal Producer',
+    description = 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
     lang = defaultLang,
     hideBottomNav = false,
     faqItems,
@@ -131,6 +131,12 @@ const copyrightDate = new Date().getFullYear().toString();
         <link
             rel="alternate"
             type="application/json"
+            href="/api/resume.json"
+            title="Resume Data (JSON)"
+        />
+        <link
+            rel="alternate"
+            type="application/json"
             href="/api/projects.json"
             title="Projects Data (JSON)"
         />
@@ -154,37 +160,44 @@ const copyrightDate = new Date().getFullYear().toString();
     <div class="bg-background text-main selection:bg-primary selection:text-inverse font-sans antialiased">
         <a
             href="#main-content"
-            class="focus:bg-background focus:text-primary sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            class="focus:bg-background focus:text-primary sr-only print:hidden focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         >
             {t['nav.skipToContent']}
         </a>
-        <Header
-            lang={lang}
-            t={t}
-            navItems={desktopNavItems}
-            activeNavKey={activeNavKey}
-            targetLangUrl={targetLangUrl}
-            hasBottomNav={hasBottomNav}
-        />
+        <div class="print:hidden">
+            <Header
+                lang={lang}
+                t={t}
+                navItems={desktopNavItems}
+                activeNavKey={activeNavKey}
+                targetLangUrl={targetLangUrl}
+                hasBottomNav={hasBottomNav}
+            />
+        </div>
 
-        <main id="main-content" class="relative min-h-screen overflow-hidden pt-20">
-            <div class="bg-primary/5 pointer-events-none fixed top-0 left-1/4 -z-10 h-96 w-96 rounded-full blur-[128px]"></div>
-            <div class="bg-secondary/5 pointer-events-none fixed right-1/4 bottom-0 -z-10 h-96 w-96 rounded-full blur-[128px]"></div>
+        <main
+            id="main-content"
+            class="relative min-h-screen overflow-hidden pt-20 print:min-h-0 print:overflow-visible print:pt-0"
+        >
+            <div class="bg-primary/5 pointer-events-none fixed top-0 left-1/4 -z-10 h-96 w-96 rounded-full blur-[128px] print:hidden"></div>
+            <div class="bg-secondary/5 pointer-events-none fixed right-1/4 bottom-0 -z-10 h-96 w-96 rounded-full blur-[128px] print:hidden"></div>
 
             <slot />
         </main>
 
-        <div class:list={[{ 'pb-20 lg:pb-0': hasBottomNav }]}>
+        <div class:list={['print:hidden', { 'pb-20 lg:pb-0': hasBottomNav }]}>
             <Footer lang={lang} t={t} copyrightDate={copyrightDate} />
         </div>
         {hasBottomNav && (
-            <MobileBottomNav
-                lang={lang}
-                t={t}
-                navItems={mobileNavItems}
-                activeNavKey={activeNavKey}
-                targetLangUrl={targetLangUrl}
-            />
+            <div class="print:hidden">
+                <MobileBottomNav
+                    lang={lang}
+                    t={t}
+                    navItems={mobileNavItems}
+                    activeNavKey={activeNavKey}
+                    targetLangUrl={targetLangUrl}
+                />
+            </div>
         )}
         <CommandPalette lang={lang} t={t} targetLangUrl={targetLangUrl} />
         <ContactDialog t={t} />

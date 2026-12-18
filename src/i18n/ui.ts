@@ -9,6 +9,7 @@ export const ui = {
     en: {
         'nav.home': 'Home',
         'nav.about': 'About',
+        'nav.cv': 'CV',
         'nav.projects': 'Projects',
         'nav.music': 'Music',
         'nav.uses': 'Uses',
@@ -34,6 +35,7 @@ export const ui = {
         'card.live': 'Live',
         'card.openSource': 'Open Source',
         'footer.uses': 'Uses',
+        'footer.cv': 'CV',
         'uses.sponsoredDisclosure':
             'Tools for independent artists and playlist curators. Some links below include referral codes that help support independent music production at no extra cost.',
         'uses.referralBadge': 'Referral',
@@ -42,6 +44,7 @@ export const ui = {
         'hero.telemetry':
             'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
         'hero.viewProjects': 'View Projects',
+        'hero.viewCv': 'View CV',
         'hero.listenMusic': 'Listen to Music',
         'contact.title': 'Get in Touch',
         'contact.subtitle':
@@ -113,6 +116,23 @@ export const ui = {
         'about.contactTitle': 'Direct Contact',
         'about.contactSubtitle':
             'Open to senior engineering discussions, architectural advisory, and progressive metal collaborations.',
+        'about.viewCv': 'View Full CV',
+        'cv.seoTitle': 'Curriculum Vitae | Tommaso Scalici',
+        'cv.seoDesc':
+            'ATS-friendly single-column Curriculum Vitae of Tommaso Scalici — Senior Full-Stack & Cloud AI Engineer (.NET, TypeScript, React, Flutter, Azure, GCP).',
+        'cv.eyebrow': 'Curriculum Vitae · ATS Single-Column',
+        'cv.printCta': 'Print / Save PDF',
+        'cv.jsonCta': 'Resume JSON',
+        'cv.publicNotice':
+            'Public web edition — private phone number is omitted and injected only in local ATS PDF builds.',
+        'cv.section.summary': 'Summary',
+        'cv.section.experience': 'Experience',
+        'cv.section.products': 'Selected Engineering Products (Independent)',
+        'cv.section.certificationsEducation': 'Certifications & Education',
+        'cv.section.skills': 'Technical Skills',
+        'cv.present': 'Present',
+        'cv.credentialId': 'Credential ID',
+        'cv.caseStudyLink': 'Case Study',
         'section.music.title': 'Discography',
         'section.music.subtitle':
             'Independent progressive metal albums and EPs built through a hybrid guitar and AI-assisted workflow.',
@@ -192,6 +212,7 @@ export const ui = {
     it: {
         'nav.home': 'Home',
         'nav.about': 'Chi Sono',
+        'nav.cv': 'CV',
         'nav.projects': 'Progetti',
         'nav.music': 'Musica',
         'nav.uses': 'Strumentazione',
@@ -217,6 +238,7 @@ export const ui = {
         'card.live': 'Pubblicata',
         'card.openSource': 'Open Source',
         'footer.uses': 'Strumentazione',
+        'footer.cv': 'CV',
         'uses.sponsoredDisclosure':
             'Strumenti per artisti indipendenti e curatori di playlist. Alcuni link qui sotto includono codici referral che supportano la produzione musicale indipendente senza costi aggiuntivi.',
         'uses.referralBadge': 'Referral',
@@ -225,6 +247,7 @@ export const ui = {
         'hero.telemetry':
             'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
         'hero.viewProjects': 'Vedi Progetti',
+        'hero.viewCv': 'Vedi CV',
         'hero.listenMusic': 'Ascolta Musica',
         'contact.title': 'Contatti',
         'contact.subtitle':
@@ -296,6 +319,23 @@ export const ui = {
         'about.contactTitle': 'Contatto Diretto',
         'about.contactSubtitle':
             'Disponibile per confronti su architettura software, consulenza senior e collaborazioni musicali.',
+        'about.viewCv': 'Vedi CV Completo',
+        'cv.seoTitle': 'Curriculum Vitae | Tommaso Scalici',
+        'cv.seoDesc':
+            'Curriculum Vitae a colonna singola ATS-friendly di Tommaso Scalici — Senior Full-Stack & Cloud AI Engineer (.NET, TypeScript, React, Flutter, Azure, GCP).',
+        'cv.eyebrow': 'Curriculum Vitae · Colonna Singola ATS',
+        'cv.printCta': 'Stampa / Salva PDF',
+        'cv.jsonCta': 'Resume JSON',
+        'cv.publicNotice':
+            'Edizione web pubblica — il numero di telefono privato è omesso e viene iniettato solo nei build PDF ATS locali.',
+        'cv.section.summary': 'Profilo',
+        'cv.section.experience': 'Esperienza Professionale',
+        'cv.section.products': 'Prodotti Selezionati (Indipendenti)',
+        'cv.section.certificationsEducation': 'Certificazioni e Formazione',
+        'cv.section.skills': 'Competenze Tecniche',
+        'cv.present': 'Presente',
+        'cv.credentialId': 'ID Credenziale',
+        'cv.caseStudyLink': 'Case Study',
         'section.music.title': 'Discografia',
         'section.music.subtitle':
             'Album ed EP progressive metal indipendenti nati da un workflow ibrido tra chitarra e produzione AI-assisted.',
