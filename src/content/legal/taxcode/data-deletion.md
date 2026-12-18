@@ -5,7 +5,7 @@ description: 'Step-by-step instructions on how to delete your account and all as
 
 If you wish to delete your account and all associated data from **Tax Code by Tommaso Scalici**, please follow the instructions below:
 
-### Option 1: In-App Account Deletion (Immediate & Automated)
+## Option 1: In-App Account Deletion (Immediate & Automated)
 
 1. Open the **Tax Code by Tommaso Scalici** app on your Android device.
 2. Tap on your **Profile Picture / Avatar** in the top-right corner of the app bar.
@@ -18,7 +18,7 @@ Upon confirmation:
 - Your user profile and **all synchronized Tax Code records are immediately and permanently erased** from Google Cloud Firestore.
 - This process is immediate and irreversible.
 
-### Option 2: Revoking Google Account Permissions
+## Option 2: Revoking Google Account Permissions
 
 You can also revoke the app's authorization to access your Google identity directly from your Google Account:
 
@@ -26,7 +26,7 @@ You can also revoke the app's authorization to access your Google identity direc
 2. Select **Tax Code by Tommaso Scalici**.
 3. Click **"Remove Access"** / **"Delete connection"**.
 
-### Option 3: Manual Deletion Request
+## Option 3: Manual Deletion Request
 
 If you no longer have access to the app or device and would like us to verify the removal of your cloud data, you can email us directly at <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> from the Google Account email associated with the app.
 

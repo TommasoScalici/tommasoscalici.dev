@@ -7,7 +7,7 @@ description: 'Istruzioni passo-passo per eliminare definitivamente il tuo accoun
 
 Se desideri eliminare definitivamente il tuo account **AlNetto**, uscire dalla lista d’attesa PRO o rimuovere i tuoi dati, segui le istruzioni qui sotto:
 
-### Opzione 1: Cancellazione Account dall’App (Consigliata)
+## Opzione 1: Cancellazione Account dall’App (Consigliata)
 
 1. Apri **AlNetto** sul tuo dispositivo Android.
 2. Vai su **Impostazioni → Account**.
@@ -21,7 +21,7 @@ Al termine della conferma (l’operazione è irreversibile; esegui prima un expo
 - Il database SQLite locale sul dispositivo viene azzerato.
 - Tutti i promemoria locali programmati vengono cancellati e il widget della Schermata Home viene svuotato.
 
-### Uscire solo dalla lista d’attesa PRO (senza eliminare l’account)
+## Uscire solo dalla lista d’attesa PRO (senza eliminare l’account)
 
 Se desideri soltanto annullare l’iscrizione alla lista d’attesa **AlNetto PRO** mantenendo intatti account e dati locali:
 
@@ -29,13 +29,13 @@ Se desideri soltanto annullare l’iscrizione alla lista d’attesa **AlNetto PR
 2. Tocca **"Annulla iscrizione alla lista d’attesa"**.
 3. Il record **`pro_waitlist/{uid}`** su `europe-west1` viene rimosso immediatamente.
 
-### Opzione 2: Revoca Permessi Account Google
+## Opzione 2: Revoca Permessi Account Google
 
 1. Visita la pagina <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Permessi di Terze Parti Account Google</a>.
 2. Seleziona **AlNetto**.
 3. Clicca su **Rimuovi accesso** / **Elimina collegamento**.
 
-### Opzione 3: Richiesta Manuale via Email
+## Opzione 3: Richiesta Manuale via Email
 
 Se non hai più accesso al dispositivo o all’app, scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> dall’indirizzo Google associato ad AlNetto chiedendo la rimozione definitiva dell’account e dei dati cloud.
 

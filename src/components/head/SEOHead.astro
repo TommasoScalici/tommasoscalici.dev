@@ -56,6 +56,11 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
     title,
     description,
 });
+
+const isItalian = Astro.currentLocale === 'it' || path === '/it' || path.startsWith('/it/');
+const ogLocale = isItalian ? 'it_IT' : 'en_US';
+const ogLocaleAlternate = isItalian ? ['en_US'] : ['it_IT'];
+const isProfilePage = path === '/about/' || path === '/it/about/';
 ---
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(combinedSchema)}></script>
@@ -66,7 +71,7 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
     openGraph={{
         basic: {
             title,
-            type: 'website',
+            type: isProfilePage ? 'profile' : 'website',
             image: ogImageUrl,
         },
         image: {
@@ -75,12 +80,18 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
             width: 1200,
             height: 630,
         },
-        optional: { locale: Astro.currentLocale === 'it' ? 'it_IT' : 'en_US' },
+        optional: {
+            locale: ogLocale,
+            localeAlternate: ogLocaleAlternate,
+            siteName: 'Tommaso Scalici',
+            description,
+        },
     }}
     twitter={{
         creator: '@Tommaso_Scalici',
         card: 'summary_large_image',
         image: ogImageUrl,
+        imageAlt: title,
     }}
     extend={{
         link: [
@@ -99,6 +110,12 @@ const combinedSchema = getCombinedSchema(canonicalURL, profileUrl, albumImages, 
                 content: 'width=device-width, initial-scale=1',
             },
             { name: 'generator', content: Astro.generator },
+            ...(isProfilePage
+                ? [
+                      { property: 'profile:first_name', content: 'Tommaso' },
+                      { property: 'profile:last_name', content: 'Scalici' },
+                  ]
+                : []),
         ],
     }}
 />

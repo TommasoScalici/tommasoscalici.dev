@@ -70,15 +70,15 @@ const isScrollable = scrollable || (!hasTracks && links.length > 5);
             class="text-muted hover:text-main focus-visible:ring-primary absolute top-4 right-4 flex min-h-10 min-w-10 items-center justify-center rounded-lg transition-colors focus-visible:ring-2 focus-visible:outline-none"
             aria-label={closeLabel}
         >
-            <Icon name="lucide:x" class="h-5 w-5" />
+            <Icon name="lucide:x" class="h-5 w-5" aria-hidden="true" />
         </button>
     </form>
 
     <!-- Header -->
     <div class="mb-5 pr-8">
-        <h3 id={titleId} class="text-main font-sans text-lg font-bold tracking-tight">
+        <h2 id={titleId} class="text-main font-sans text-lg font-bold tracking-tight">
             {title}
-        </h3>
+        </h2>
         {subtitle && <p class="text-muted mt-1 font-mono text-xs">{subtitle}</p>}
     </div>
 
@@ -99,7 +99,11 @@ const isScrollable = scrollable || (!hasTracks && links.length > 5);
                 class={`border-surface bg-surface/40 hover:bg-surface/80 group flex min-h-11 w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 transition-colors ${link.hoverBorder}`}
             >
                 <span class={`text-muted transition-colors ${link.color}`}>
-                    <Icon name={iconMapping[link.icon] || 'lucide:link'} class="h-5 w-5" />
+                    <Icon
+                        name={iconMapping[link.icon] || 'lucide:link'}
+                        class="h-5 w-5"
+                        aria-hidden="true"
+                    />
                 </span>
                 <span class="text-muted group-hover:text-main text-sm font-medium">
                     {link.label}
@@ -111,9 +115,9 @@ const isScrollable = scrollable || (!hasTracks && links.length > 5);
     <!-- Tracklist -->
     {hasTracks && (
         <div class="border-surface mt-6 border-t pt-5">
-            <h4 class="text-muted mb-3 font-mono text-[11px] font-semibold tracking-wider uppercase">
+            <h3 class="text-muted mb-3 font-mono text-[11px] font-semibold tracking-wider uppercase">
                 {tracklistLabel}
-            </h4>
+            </h3>
             <ol class="custom-scrollbar max-h-56 space-y-2 overflow-y-auto pr-1">
                 {tracks.map((track, idx) => {
                     const duration = formatTrackDuration(track.duration);

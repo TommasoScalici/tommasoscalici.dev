@@ -51,9 +51,9 @@ const {
         <slot name="head" />
     </head>
     <body class="bg-background text-main antialiased">
+        <slot />
+
         {!hideCookieBanner && <CookieBanner lang={lang} hasBottomNav={hasBottomNav} />}
         <ConsentManager />
-
-        <slot />
     </body>
 </html>

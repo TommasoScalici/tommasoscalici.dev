@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# Explicitly allow AI bots
+# Explicitly allow AI crawlers & live search bots
 User-agent: Amazonbot
 Allow: /
 
@@ -17,7 +17,16 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Google-Extended
@@ -27,6 +36,15 @@ User-agent: GPTBot
 Allow: /
 
 User-agent: meta-externalagent
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://tommasoscalici.dev/sitemap-index.xml

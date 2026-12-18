@@ -51,6 +51,7 @@
   Access-Control-Allow-Methods: GET, HEAD, OPTIONS
 /llms.txt
   Access-Control-Allow-Origin: *
+  Content-Type: text/plain; charset=utf-8
 
 # Cache other static assets for 1 week
 /*.webp
@@ -60,6 +61,8 @@
 /*.jpg
   Cache-Control: public, max-age=604800
 /*.ico
+  Cache-Control: public, max-age=604800
+/*.svg
   Cache-Control: public, max-age=604800
 
 # Cache hashed static assets (JS, CSS) for 1 year (immutable)

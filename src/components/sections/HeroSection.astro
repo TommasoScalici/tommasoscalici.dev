@@ -78,13 +78,13 @@ const quickLinks = [
                         class="bg-primary text-inverse focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-110 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
                         <span>{t['hero.viewProjects']}</span>
-                        <Icon name="lucide:arrow-right" class="h-4 w-4" />
+                        <Icon name="lucide:arrow-right" class="h-4 w-4" aria-hidden="true" />
                     </a>
                     <a
                         href={`${prefix}/music/`}
                         class="border-surface bg-surface/50 text-main hover:border-secondary/60 hover:text-secondary focus-visible:ring-secondary inline-flex min-h-11 items-center gap-2 rounded-xl border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
-                        <Icon name="lucide:disc-3" class="h-4 w-4" />
+                        <Icon name="lucide:disc-3" class="h-4 w-4" aria-hidden="true" />
                         <span>{t['hero.listenMusic']}</span>
                     </a>
                 </div>
@@ -100,7 +100,7 @@ const quickLinks = [
                             title={item.label}
                             class="border-surface bg-surface/30 text-muted hover:border-primary/50 hover:text-primary focus-visible:ring-primary flex min-h-11 min-w-11 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
-                            <Icon name={item.icon} class="h-4.5 w-4.5" />
+                            <Icon name={item.icon} class="h-4.5 w-4.5" aria-hidden="true" />
                         </a>
                     ))}
                     <button
@@ -110,7 +110,7 @@ const quickLinks = [
                         title={t['nav.contact']}
                         class="border-surface bg-surface/30 text-muted hover:border-primary/50 hover:text-primary focus-visible:ring-primary flex min-h-11 min-w-11 items-center justify-center rounded-xl border transition-colors focus-visible:ring-2 focus-visible:outline-none"
                     >
-                        <Icon name="lucide:mail" class="h-4.5 w-4.5" />
+                        <Icon name="lucide:mail" class="h-4.5 w-4.5" aria-hidden="true" />
                     </button>
                 </div>
             </div>
