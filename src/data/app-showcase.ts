@@ -22,6 +22,11 @@ export interface AppShowcaseLegalLink {
     readonly description: LocalizedText;
 }
 
+export interface AppShowcaseFaqItem {
+    readonly question: LocalizedText;
+    readonly answer: LocalizedText;
+}
+
 export interface AppShowcaseData {
     readonly slug: string;
     readonly status: 'live' | 'coming-soon';
@@ -76,6 +81,11 @@ export interface AppShowcaseData {
             readonly text: LocalizedText;
         }[];
         readonly feedbackPrefix: LocalizedText;
+    };
+    readonly faq?: {
+        readonly sectionTitle: LocalizedText;
+        readonly sectionSubtitle: LocalizedText;
+        readonly items: readonly AppShowcaseFaqItem[];
     };
     readonly contact: {
         readonly developerLabel: LocalizedText;

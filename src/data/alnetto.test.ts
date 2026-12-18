@@ -32,7 +32,12 @@ describe('alnetto data configuration', () => {
 
     it('provides complete bilingual SEO, feature, accessibility, and legal definitions', () => {
         expect(ALNETTO_APP.seo.title.en).not.toBe(ALNETTO_APP.seo.title.it);
+        expect(ALNETTO_APP.seo.title.en.length).toBeLessThanOrEqual(65);
+        expect(ALNETTO_APP.seo.title.it.length).toBeLessThanOrEqual(65);
+        expect(ALNETTO_APP.seo.description.en.length).toBeLessThanOrEqual(160);
+        expect(ALNETTO_APP.seo.description.it.length).toBeLessThanOrEqual(160);
         expect(ALNETTO_APP.features.items.length).toBe(6);
+        expect(ALNETTO_APP.faq?.items.length).toBeGreaterThanOrEqual(3);
         expect(ALNETTO_APP.legal.links.length).toBe(3);
         expect(ALNETTO_APP.accessibility?.items.length).toBeGreaterThanOrEqual(3);
 

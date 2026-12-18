@@ -24,9 +24,13 @@ const description = getLocalized(app.seo.description);
 const basePath = lang === 'it' ? `/it/apps/${app.slug}` : `/apps/${app.slug}`;
 const backHref = lang === 'it' ? '/it/projects/' : '/projects/';
 const isComingSoon = app.status === 'coming-soon';
+const faqItems = app.faq?.items.map((item) => ({
+    question: getLocalized(item.question),
+    answer: getLocalized(item.answer),
+}));
 ---
 
-<Layout title={title} description={description} lang={lang}>
+<Layout title={title} description={description} lang={lang} faqItems={faqItems}>
     <!-- Breadcrumb -->
     <div class="mx-auto max-w-5xl px-6 pt-10">
         <a
@@ -252,6 +256,39 @@ const isComingSoon = app.status === 'coming-soon';
                         </a>
                         .
                     </p>
+                </div>
+            </div>
+        </section>
+    )}
+
+    {app.faq && (
+        <section class="relative px-6 py-8 md:py-12">
+            <div class="mx-auto max-w-4xl">
+                <div class="mb-8 text-center">
+                    <h2 class="text-main font-sans text-2xl font-bold tracking-tight md:text-3xl">
+                        {getLocalized(app.faq.sectionTitle)}
+                    </h2>
+                    <p class="text-muted mt-2 text-sm md:text-base">
+                        {getLocalized(app.faq.sectionSubtitle)}
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    {app.faq.items.map((item) => (
+                        <details class="border-surface bg-surface/40 group rounded-2xl border p-5 backdrop-blur-xl transition-colors open:border-primary/40">
+                            <summary class="text-main hover:text-primary focus-visible:ring-primary flex cursor-pointer list-none items-center justify-between gap-4 font-sans text-base font-bold transition-colors focus-visible:rounded-lg focus-visible:ring-2 focus-visible:outline-none">
+                                <span>{getLocalized(item.question)}</span>
+                                <Icon
+                                    name="lucide:chevron-down"
+                                    class="text-muted h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                                    aria-hidden="true"
+                                />
+                            </summary>
+                            <p class="text-muted mt-3 text-sm leading-relaxed">
+                                {getLocalized(item.answer)}
+                            </p>
+                        </details>
+                    ))}
                 </div>
             </div>
         </section>

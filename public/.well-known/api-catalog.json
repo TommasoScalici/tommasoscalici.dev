@@ -5,12 +5,42 @@
         {
             "path": "/",
             "method": "GET",
-            "description": "Home page with hero section and overview."
+            "description": "Home page with hero section and studio bento hub."
         },
         {
             "path": "/it/",
             "method": "GET",
             "description": "Pagina iniziale in italiano."
+        },
+        {
+            "path": "/projects/",
+            "method": "GET",
+            "description": "Software products and core engineering domains (/it/projects/ in Italian)."
+        },
+        {
+            "path": "/music/",
+            "method": "GET",
+            "description": "Progressive metal discography, concept notes, and curated playlists (/it/music/ in Italian)."
+        },
+        {
+            "path": "/about/",
+            "method": "GET",
+            "description": "Career snapshot, active Microsoft Azure certifications, and principles (/it/about/ in Italian)."
+        },
+        {
+            "path": "/uses/",
+            "method": "GET",
+            "description": "Development stack, agentic AI tools, 7-string guitar, and studio gear (/it/uses/ in Italian)."
+        },
+        {
+            "path": "/apps/taxcode/",
+            "method": "GET",
+            "description": "Tax Code by Tommaso Scalici Android & Wear OS product page and legal docs (/it/apps/taxcode/ in Italian)."
+        },
+        {
+            "path": "/apps/alnetto/",
+            "method": "GET",
+            "description": "AlNetto v1.12.0 privacy-first Android budgeting app page and legal docs (/it/apps/alnetto/ in Italian)."
         },
         {
             "path": "/api/projects.json",
@@ -20,7 +50,7 @@
         {
             "path": "/api/music.json",
             "method": "GET",
-            "description": "JSON data for musical releases."
+            "description": "JSON data for musical releases including resolved cover URLs and track ISRCs."
         },
         {
             "path": "/api/bio.json",

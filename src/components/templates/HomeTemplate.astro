@@ -18,7 +18,10 @@ if (!bioEntry) {
 }
 
 const bio = bioEntry.data;
-const pageTitle = 'Tommaso Scalici | Software Engineer, Architect & Music Producer';
+const pageTitle =
+    lang === 'it'
+        ? 'Tommaso Scalici | Software Engineer, Architect & Producer'
+        : 'Tommaso Scalici | Software Engineer, Architect & Music Producer';
 ---
 
 <Layout title={pageTitle} description={bio.description} lang={lang}>

@@ -15,9 +15,14 @@ describe('taxcode data configuration', () => {
         expect(TAX_CODE_STRINGS.seo.title.en).toBeTruthy();
         expect(TAX_CODE_STRINGS.seo.title.it).toBeTruthy();
         expect(TAX_CODE_STRINGS.seo.title.en).not.toBe(TAX_CODE_STRINGS.seo.title.it);
+        expect(TAX_CODE_STRINGS.seo.title.en.length).toBeLessThanOrEqual(65);
+        expect(TAX_CODE_STRINGS.seo.title.it.length).toBeLessThanOrEqual(65);
 
         expect(TAX_CODE_STRINGS.seo.description.en).toBeTruthy();
         expect(TAX_CODE_STRINGS.seo.description.it).toBeTruthy();
+        expect(TAX_CODE_STRINGS.seo.description.en.length).toBeLessThanOrEqual(160);
+        expect(TAX_CODE_STRINGS.seo.description.it.length).toBeLessThanOrEqual(160);
+        expect(TAX_CODE_STRINGS.faq.items.length).toBeGreaterThanOrEqual(3);
 
         expect(TAX_CODE_STRINGS.hero.appNamePrefix).toBe('Tax Code');
         expect(TAX_CODE_STRINGS.hero.appNameSuffix).toBe('by Tommaso Scalici');

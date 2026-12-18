@@ -19,6 +19,7 @@ interface Props {
     description?: string;
     lang?: string;
     hideBottomNav?: boolean;
+    faqItems?: readonly { readonly question: string; readonly answer: string }[];
 }
 
 const {
@@ -26,6 +27,7 @@ const {
     description = 'Senior Software Engineer & Architect · Prog Metal Producer',
     lang = defaultLang,
     hideBottomNav = false,
+    faqItems,
 } = Astro.props;
 
 const t = lang in ui ? ui[lang as keyof typeof ui] : ui[defaultLang];
@@ -145,7 +147,7 @@ const copyrightDate = new Date().getFullYear().toString();
             title="API Specification (OpenAPI)"
         />
         <link rel="help" href="/llms.txt" title="LLM Documentation" />
-        <SEOHead title={title} description={description} />
+        <SEOHead title={title} description={description} faqItems={faqItems} />
         <ClientRouter />
     </Fragment>
 
