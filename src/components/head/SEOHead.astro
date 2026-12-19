@@ -8,6 +8,7 @@ import sinestesieCover from '../../assets/album_covers/sinestesie.webp';
 import theMilkyWayCover from '../../assets/album_covers/the-milky-way-trajectory.webp';
 import profileImage from '../../assets/profile.webp';
 import { getCombinedSchema } from '../../data/json-ld';
+import { getVersionedOgImagePath } from '../../lib/og';
 import { getLocalizedUrl, normalizePath } from '../../lib/seo';
 
 interface Props {
@@ -43,7 +44,8 @@ const [
 
 const siteUrl = site.toString();
 const profileUrl = new URL(optimizedProfile.src, siteUrl).toString();
-const ogImageUrl = new URL(image, siteUrl).toString();
+const versionedImage = getVersionedOgImagePath(image);
+const ogImageUrl = new URL(versionedImage, siteUrl).toString();
 
 const albumImages: Record<string, string> = {
     'the-milky-way-trajectory': new URL(optimizedMilkyWay.src, siteUrl).toString(),

@@ -33,6 +33,7 @@
         "cv:build": "node scripts/build-cv.ts",
         "linkedin:pack": "node scripts/build-linkedin-pack.ts",
         "github:drift": "node scripts/check-github-drift.ts",
+        "og:build": "node scripts/build-og-image.ts",
         "prepare": "husky",
         "preview:deploy": "npm run build && npx wrangler pages deploy dist",
         "preview:local": "npx wrangler pages dev dist"
