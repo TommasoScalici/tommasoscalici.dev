@@ -34,7 +34,9 @@ Engineering-first personal portfolio and public Single Source of Truth (SSOT) fo
 ├── public/
 │   └── .well-known/          # OpenAPI, API catalog, AI plugin, MCP & security manifests
 ├── scripts/
-│   └── build-cv.ts           # Playwright ATS PDF generator & unpdf text verifier
+│   ├── build-cv.ts           # Playwright ATS PDF generator & unpdf text verifier
+│   ├── build-linkedin-pack.ts # LinkedIn PDF audit & character-verified sync pack
+│   └── check-github-drift.ts # Drift checker against GitHub profile README
 ├── src/
 │   ├── assets/               # Optimized portrait, album & playlist artwork
 │   ├── components/           # Astro UI & Native Web Components (cards, dialogs, pages, sections)
@@ -67,6 +69,8 @@ Run from the repository root:
 | `npm run format:check`  | Verify Prettier formatting                         |
 | `npm test`              | Run the Vitest unit test suite (`vitest run`)      |
 | `npm run cv:build`      | Generate ATS PDF in `.career-private/` & verify    |
+| `npm run linkedin:pack` | Generate LinkedIn sync pack & audit PDF export     |
+| `npm run github:drift`  | Check GitHub profile README drift against SSOT     |
 
 ---
 
