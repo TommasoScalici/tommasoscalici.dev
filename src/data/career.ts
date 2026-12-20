@@ -1,3 +1,4 @@
+import { brandIdentity } from './brand';
 import type { LocalizedText } from './profile';
 
 export interface CareerBullet {
@@ -76,8 +77,8 @@ export interface CvProfileMeta {
 
 export const cvProfileMeta: CvProfileMeta = {
     targetRole: {
-        en: 'Senior Full-Stack & Cloud AI Engineer',
-        it: 'Senior Full-Stack & Cloud AI Engineer',
+        en: brandIdentity.primaryRole,
+        it: brandIdentity.primaryRole,
     },
     locationLine: {
         en: 'Palermo, Italy (Open to Full-Remote EU)',
