@@ -71,6 +71,7 @@ Run from the repository root:
 | `npm run cv:build`      | Generate ATS PDF in `.career-private/` & verify    |
 | `npm run linkedin:pack` | Generate LinkedIn sync pack & audit PDF export     |
 | `npm run github:drift`  | Check GitHub profile README drift against SSOT     |
+| `npm run og:build`      | Regenerate `public/og-image.png` from Brand SSOT   |
 
 ---
 

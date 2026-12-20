@@ -1,3 +1,5 @@
+import { brandIdentity } from './brand';
+
 export type Locale = 'en' | 'it';
 
 export interface LocalizedText {
@@ -44,21 +46,23 @@ export interface MusicConceptNote {
     readonly summary: LocalizedText;
 }
 
+const canonicalRoleLine = `${brandIdentity.primaryRole} · ${brandIdentity.stackLine.replaceAll(' · ', ', ')}`;
+
 export const profileIdentity = {
-    name: 'Tommaso Scalici',
+    name: brandIdentity.name,
     worksFor: 'BC Soft S.r.l.',
     location: {
         en: 'Palermo, Italy',
         it: 'Palermo, Italia',
     },
-    jobTitles: ['Senior Full-Stack & Cloud AI Engineer', 'Software Architect', 'Music Producer'],
+    jobTitles: [brandIdentity.primaryRole, 'Software Architect', 'Music Producer'],
     role: {
-        en: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
-        it: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
+        en: canonicalRoleLine,
+        it: canonicalRoleLine,
     },
     telemetry: {
-        en: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
-        it: 'Senior Full-Stack & Cloud AI Engineer · .NET, TypeScript, Flutter, GCP & Azure',
+        en: canonicalRoleLine,
+        it: canonicalRoleLine,
     },
     summary: {
         en: 'Senior Full-Stack & Cloud AI Engineer with 10+ years of software engineering foundations across enterprise .NET/Azure systems, React/TypeScript platforms, and offline-first Flutter products.',
