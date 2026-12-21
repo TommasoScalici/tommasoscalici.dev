@@ -14,10 +14,10 @@ AlNetto è progettata secondo un’architettura **local-first e privacy-by-desig
 ## 1. Titolare del Trattamento e Informazioni sull’App
 
 - **Nome Applicazione:** AlNetto
-- **Home Page Applicazione:** <a href="https://tommasoscalici.dev/it/apps/alnetto/">https://tommasoscalici.dev/it/apps/alnetto/</a>
+- **Home Page Applicazione:** [https://tommasoscalici.dev/it/apps/alnetto/](https://tommasoscalici.dev/it/apps/alnetto/)
 - **Sviluppatore / Titolare:** Tommaso Scalici
-- **Sito Web:** <a href="https://tommasoscalici.dev/it/" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev/it/</a>
-- **Email Supporto e Privacy:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
+- **Sito Web:** [https://tommasoscalici.dev/it/](https://tommasoscalici.dev/it/)
+- **Email Supporto e Privacy:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 <hr class="my-8 border-surface" />
 
@@ -61,7 +61,7 @@ Se scegli di iscriverti alla lista d’attesa gratuita **AlNetto PRO** dall’in
 
 ### Conformità Google API Services User Data Policy
 
-> **L’uso e il trasferimento verso qualsiasi altra app da parte di AlNetto delle informazioni ricevute dalle API di Google rispettano la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, inclusi i requisiti di utilizzo limitato (Limited Use).**
+> **L’uso e il trasferimento verso qualsiasi altra app da parte di AlNetto delle informazioni ricevute dalle API di Google rispettano la [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), inclusi i requisiti di utilizzo limitato (Limited Use).**
 
 ### Nessuna Commercializzazione, Profilazione o Addestramento AI
 
@@ -95,8 +95,8 @@ Al primo avvio (anche in **Modalità Ospite**), AlNetto mostra la **schermata di
 
 - **Dati cloud:** Conservati in `europe-west1` solo finché l’account o l’iscrizione alla lista d’attesa PRO restano attivi.
 - **Cancellazione in-app e uscita dalla lista d’attesa:** Puoi rimuovere `pro_waitlist/{uid}` immediatamente dal pannello **AlNetto PRO** (**"Annulla iscrizione alla lista d’attesa"**) senza eliminare l’account, oppure eliminare definitivamente account, `users/{uid}`, `pro_waitlist/{uid}` e dati locali da **Impostazioni → Account → Elimina Account**.
-- **Guida completa:** Consulta la pagina <a href="/it/apps/alnetto/data-deletion/">Cancellazione Dati</a>.
-- **Revoca accesso Google:** Gestisci le autorizzazioni in qualsiasi momento su <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Permessi Account Google</a>.
+- **Guida completa:** Consulta la pagina [Cancellazione Dati](/it/apps/alnetto/data-deletion/).
+- **Revoca accesso Google:** Gestisci le autorizzazioni in qualsiasi momento su [Permessi Account Google](https://myaccount.google.com/permissions).
 
 <hr class="my-8 border-surface" />
 
@@ -104,10 +104,10 @@ Al primo avvio (anche in **Modalità Ospite**), AlNetto mostra la **schermata di
 
 Ai sensi del Regolamento (UE) 2016/679 (GDPR), hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione, portabilità, revoca del consenso in qualsiasi momento e reclamo all’autorità di controllo competente (es. _Garante per la protezione dei dati personali_).
 
-Per esercitare i tuoi diritti scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+Per esercitare i tuoi diritti scrivi a [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev).
 
 <hr class="my-8 border-surface" />
 
 ## 8. Modifiche alla Presente Informativa
 
-Questa informativa potrà essere aggiornata con l’evoluzione di AlNetto. Eventuali modifiche saranno pubblicate in questa pagina con la data aggiornata. Per licenza e condizioni d’uso consulta i <a href="/it/apps/alnetto/terms-of-service/">Termini di Servizio</a>.
+Questa informativa potrà essere aggiornata con l’evoluzione di AlNetto. Eventuali modifiche saranno pubblicate in questa pagina con la data aggiornata. Per licenza e condizioni d’uso consulta i [Termini di Servizio](/it/apps/alnetto/terms-of-service/).

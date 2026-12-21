@@ -31,7 +31,7 @@ AlNetto is a personal utility for manually tracking recurring fixed expenses, va
 - **Guest Mode:** Core features operate completely offline using a local Drift (SQLite) database stored inside Android's private app sandbox (with `allowBackup="false"`), without requiring an account.
 - **AlNetto PRO (Coming Soon / Free Waitlist):** In **v1.12.0**, multi-device EU cloud synchronization and assistive AI features belong to **AlNetto PRO**, currently in Early Access via a **free waitlist** with **no active in-app purchases or Google Play Billing**.
 - **Optional Google Sign-In:** Joining the AlNetto PRO waitlist—and future cloud synchronization—requires signing in with a Google Account. You are responsible for keeping your Google Account credentials secure.
-- **Data Removal:** You may leave the PRO waitlist anytime from the **AlNetto PRO** panel inside the App, or permanently delete your account, cloud records, and local data by following our <a href="/apps/alnetto/data-deletion/">Data Deletion Instructions</a>.
+- **Data Removal:** You may leave the PRO waitlist anytime from the **AlNetto PRO** panel inside the App, or permanently delete your account, cloud records, and local data by following our [Data Deletion Instructions](/apps/alnetto/data-deletion/).
 
 <hr class="my-8 border-surface" />
 
@@ -53,12 +53,12 @@ THE APP IS PROVIDED **"AS IS"** AND **"AS AVAILABLE"**, WITHOUT WARRANTIES OF AN
 
 ## 6. Privacy & Governing Law
 
-Your use of AlNetto is also governed by our <a href="/apps/alnetto/privacy-policy/">Privacy Policy</a>. These Terms are governed by the laws of **Italy and the European Union**.
+Your use of AlNetto is also governed by our [Privacy Policy](/apps/alnetto/privacy-policy/). These Terms are governed by the laws of **Italy and the European Union**.
 
 <hr class="my-8 border-surface" />
 
 ## 7. Contact
 
 - **Developer:** Tommaso Scalici
-- **Email:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
-- **Website:** <a href="https://tommasoscalici.dev" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev</a>
+- **Email:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
+- **Website:** [https://tommasoscalici.dev](https://tommasoscalici.dev)

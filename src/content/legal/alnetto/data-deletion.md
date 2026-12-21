@@ -31,13 +31,13 @@ If you only want to remove yourself from the **AlNetto PRO** waitlist while keep
 
 ## Option 2: Revoke Google Account Access
 
-1. Visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Third-Party Access Settings</a>.
+1. Visit [Google Account Third-Party Access Settings](https://myaccount.google.com/permissions).
 2. Select **AlNetto**.
 3. Click **Remove Access** / **Delete connection**.
 
 ## Option 3: Manual Deletion Request
 
-If you no longer have access to the device or app, send an email to <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> from the Google Account address associated with AlNetto requesting account and cloud data deletion.
+If you no longer have access to the device or app, send an email to [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev) from the Google Account address associated with AlNetto requesting account and cloud data deletion.
 
 Your request will be fulfilled within **30 days** of receipt pursuant to **Art. 12(3) GDPR**.
 

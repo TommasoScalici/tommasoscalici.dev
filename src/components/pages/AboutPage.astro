@@ -260,11 +260,17 @@ const directChannels = [
                             aria-label={t['aria.copyEmail']}
                             class="border-surface bg-background text-main hover:border-primary/60 hover:text-primary focus-visible:ring-primary inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-xs font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                         >
-                            <Icon name="lucide:copy" class="h-3.5 w-3.5" data-about-copy-icon />
+                            <Icon
+                                name="lucide:copy"
+                                class="h-3.5 w-3.5"
+                                data-about-copy-icon
+                                aria-hidden="true"
+                            />
                             <Icon
                                 name="lucide:check"
                                 class="hidden h-3.5 w-3.5"
                                 data-about-copied-icon
+                                aria-hidden="true"
                             />
                             <span data-about-copy-label>{t['contact.copyEmail']}</span>
                         </button>

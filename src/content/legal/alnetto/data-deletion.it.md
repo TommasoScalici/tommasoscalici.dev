@@ -31,13 +31,13 @@ Se desideri soltanto annullare l’iscrizione alla lista d’attesa **AlNetto PR
 
 ## Opzione 2: Revoca Permessi Account Google
 
-1. Visita la pagina <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Permessi di Terze Parti Account Google</a>.
+1. Visita la pagina [Permessi di Terze Parti Account Google](https://myaccount.google.com/permissions).
 2. Seleziona **AlNetto**.
 3. Clicca su **Rimuovi accesso** / **Elimina collegamento**.
 
 ## Opzione 3: Richiesta Manuale via Email
 
-Se non hai più accesso al dispositivo o all’app, scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> dall’indirizzo Google associato ad AlNetto chiedendo la rimozione definitiva dell’account e dei dati cloud.
+Se non hai più accesso al dispositivo o all’app, scrivi a [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev) dall’indirizzo Google associato ad AlNetto chiedendo la rimozione definitiva dell’account e dei dati cloud.
 
 La richiesta verrà evasa entro **30 giorni** dalla ricezione ai sensi dell’**Art. 12(3) GDPR**.
 

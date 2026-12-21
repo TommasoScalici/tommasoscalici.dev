@@ -43,4 +43,4 @@ Queste tecnologie **non** vengono mai caricate sul portfolio principale, su `/us
 
 ## 6. Contatti
 
-Per domande su cookie o privacy scrivi a <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>. Consulta anche la <a href="/it/privacy-policy/">Informativa sulla Privacy</a>.
+Per domande su cookie o privacy scrivi a [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev). Consulta anche la [Informativa sulla Privacy](/it/privacy-policy/).

@@ -11,7 +11,7 @@ This Privacy Policy describes how personal data is processed when you visit **to
 
 **Tommaso Scalici**  
 Palermo, Italy  
-Email: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
+Email: [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 ## 2. Hosting, Security & Cookieless Analytics
 
@@ -44,7 +44,7 @@ Some service providers (Cloudflare Inc., Google LLC, Meta Platforms Inc., TikTok
 
 You can modify or withdraw your consent at any time via the **Cookie Preferences** button in the footer or the cookie icon in the header. When consent is revoked, optional scripts stop immediately and any previously set analytics/marketing cookies (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) and `sessionStorage.traffic_origin` are cleared automatically.
 
-For full details on storage keys and cookies, see the <a href="/cookie-policy/">Cookie Policy</a>.
+For full details on storage keys and cookies, see the [Cookie Policy](/cookie-policy/).
 
 ## 8. Third-Party External Links
 
@@ -58,6 +58,6 @@ Under the GDPR, you have the right to:
 - Restrict or object to processing.
 - Request data portability.
 - Withdraw consent at any time without affecting the lawfulness of prior processing.
-- Lodge a complaint with a supervisory authority, including the Italian Data Protection Authority (_Garante per la protezione dei dati personali_, <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">garanteprivacy.it</a>).
+- Lodge a complaint with a supervisory authority, including the Italian Data Protection Authority (_Garante per la protezione dei dati personali_, [garanteprivacy.it](https://www.garanteprivacy.it)).
 
-To exercise your rights, contact <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+To exercise your rights, contact [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev).

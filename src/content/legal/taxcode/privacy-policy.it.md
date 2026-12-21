@@ -14,10 +14,10 @@ La tutela della privacy e la sicurezza delle informazioni costituiscono un princ
 ## 1. Dati del Titolare e Informazioni sull'Applicazione
 
 - **Nome dell'Applicazione:** Tax Code by Tommaso Scalici
-- **Home Page dell'Applicazione:** <a href="https://tommasoscalici.dev/it/apps/taxcode/">https://tommasoscalici.dev/it/apps/taxcode/</a>
+- **Home Page dell'Applicazione:** [https://tommasoscalici.dev/it/apps/taxcode/](https://tommasoscalici.dev/it/apps/taxcode/)
 - **Sviluppatore / Titolare del Trattamento:** Tommaso Scalici
-- **Sito Web dello Sviluppatore:** <a href="https://tommasoscalici.dev/it/" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev/it/</a>
-- **E-mail di Assistenza e Contatto:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
+- **Sito Web dello Sviluppatore:** [https://tommasoscalici.dev/it/](https://tommasoscalici.dev/it/)
+- **E-mail di Assistenza e Contatto:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 <hr class="my-8 border-surface" />
 
@@ -46,7 +46,7 @@ Quando l'utente sceglie esplicitamente di accedere con il proprio account Google
 
 ### Dichiarazione di Conformità alla Google API Services User Data Policy
 
-> **L'utilizzo e il trasferimento da parte di Tax Code by Tommaso Scalici a qualsiasi altra app delle informazioni ricevute dalle API di Google sono conformi alla <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, inclusi i requisiti di Utilizzo Limitato (_Limited Use_).**
+> **L'utilizzo e il trasferimento da parte di Tax Code by Tommaso Scalici a qualsiasi altra app delle informazioni ricevute dalle API di Google sono conformi alla [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), inclusi i requisiti di Utilizzo Limitato (_Limited Use_).**
 
 ### Divieto di Vendita, Profilazione e Pubblicità
 
@@ -105,8 +105,8 @@ Garantiamo all'utente il pieno controllo sui propri dati:
 
 - **Periodo di Conservazione:** I dati sincronizzati rimangono su Cloud Firestore solo per la durata di attività dell'account.
 - **Eliminazione Account In-App e Cancellazione a Cascata (Server-Side):** L'utente può eliminare definitivamente il proprio account e tutti i dati cloud associati in qualsiasi momento direttamente dall'App tramite il percorso **Impostazioni → Elimina Account**. Questa operazione attiva automaticamente un trigger server-side sicuro gestito tramite Firebase Cloud Functions, che distrugge in modo irreversibile ed a cascata il record dell'utente e tutte le relative sottocollezioni di tessere salvate su Cloud Firestore.
-- **Guida Web alla Cancellazione Dati:** Per maggiori dettagli o richieste di assistenza, è possibile consultare la pagina dedicata <a href="/it/apps/taxcode/data-deletion/">Istruzioni per la Cancellazione dei Dati</a>.
-- **Revoca delle Autorizzazioni Google:** È possibile revocare l'accesso dell'App al proprio account Google in qualunque momento tramite la pagina <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Autorizzazioni Account Google</a>.
+- **Guida Web alla Cancellazione Dati:** Per maggiori dettagli o richieste di assistenza, è possibile consultare la pagina dedicata [Istruzioni per la Cancellazione dei Dati](/it/apps/taxcode/data-deletion/).
+- **Revoca delle Autorizzazioni Google:** È possibile revocare l'accesso dell'App al proprio account Google in qualunque momento tramite la pagina [Autorizzazioni Account Google](https://myaccount.google.com/permissions).
 
 <hr class="my-8 border-surface" />
 
@@ -119,7 +119,7 @@ In conformità alla normativa applicabile sulla protezione dei dati, l'utente ha
 - Richiedere la portabilità dei dati.
 - Proporre reclamo all'autorità di controllo competente (Garante per la protezione dei dati personali).
 
-Per esercitare i propri diritti, è possibile contattare il Titolare all'indirizzo e-mail: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+Per esercitare i propri diritti, è possibile contattare il Titolare all'indirizzo e-mail: [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev).
 
 <hr class="my-8 border-surface" />
 
@@ -131,4 +131,4 @@ La presente Informativa sulla Privacy può essere aggiornata periodicamente per 
 
 ## 8. Disclaimer e Assenza di Affiliazione Governativa
 
-**Tax Code by Tommaso Scalici è uno strumento indipendente di terze parti e non è affiliato, sponsorizzato, approvato o rappresentativo dell'Agenzia delle Entrate, del Ministero dell'Economia e delle Finanze o di alcuna istituzione governativa.** Per i termini d'uso completi, consulta i nostri <a href="/it/apps/taxcode/terms-of-service/">Termini di Servizio</a>.
+**Tax Code by Tommaso Scalici è uno strumento indipendente di terze parti e non è affiliato, sponsorizzato, approvato o rappresentativo dell'Agenzia delle Entrate, del Ministero dell'Economia e delle Finanze o di alcuna istituzione governativa.** Per i termini d'uso completi, consulta i nostri [Termini di Servizio](/it/apps/taxcode/terms-of-service/).
