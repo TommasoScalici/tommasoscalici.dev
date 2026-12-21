@@ -31,7 +31,7 @@ AlNetto è uno strumento personale per registrare manualmente spese fisse ricorr
 - **Modalità Ospite:** Le funzionalità principali operano completamente offline su database locale Drift (SQLite) nella sandbox privata Android (con `allowBackup="false"`), senza richiedere alcun account.
 - **AlNetto PRO (In arrivo / Lista d’attesa gratuita):** Nella **v1.12.0**, la sincronizzazione cloud multi-dispositivo UE e le funzioni AI assistive fanno parte del piano **AlNetto PRO**, attualmente in Early Access tramite **lista d’attesa gratuita**, senza acquisti in-app attivi né Google Play Billing.
 - **Google Sign-In facoltativo:** L’iscrizione alla lista d’attesa AlNetto PRO e la futura sincronizzazione cloud richiedono l’accesso con un Account Google. Sei responsabile della sicurezza delle tue credenziali.
-- **Rimozione dati:** Puoi uscire dalla lista d’attesa in qualsiasi momento dal pannello **AlNetto PRO** nell’App, oppure eliminare definitivamente account, dati cloud e dati locali seguendo le istruzioni alla pagina <a href="/it/apps/alnetto/data-deletion/">Cancellazione Dati</a>.
+- **Rimozione dati:** Puoi uscire dalla lista d’attesa in qualsiasi momento dal pannello **AlNetto PRO** nell’App, oppure eliminare definitivamente account, dati cloud e dati locali seguendo le istruzioni alla pagina [Cancellazione Dati](/it/apps/alnetto/data-deletion/).
 
 <hr class="my-8 border-surface" />
 
@@ -53,12 +53,12 @@ L’APP È FORNITA **"COSÌ COM’È"** E **"SECONDO DISPONIBILITÀ"**, SENZA GA
 
 ## 6. Privacy e Legge Applicabile
 
-L’utilizzo di AlNetto è regolato anche dalla nostra <a href="/it/apps/alnetto/privacy-policy/">Informativa sulla Privacy</a>. I presenti Termini sono disciplinati dalle leggi **italiane e dell’Unione Europea**.
+L’utilizzo di AlNetto è regolato anche dalla nostra [Informativa sulla Privacy](/it/apps/alnetto/privacy-policy/). I presenti Termini sono disciplinati dalle leggi **italiane e dell’Unione Europea**.
 
 <hr class="my-8 border-surface" />
 
 ## 7. Contatti
 
 - **Sviluppatore:** Tommaso Scalici
-- **Email:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
-- **Sito Web:** <a href="https://tommasoscalici.dev/it/" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev/it/</a>
+- **Email:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
+- **Sito Web:** [https://tommasoscalici.dev/it/](https://tommasoscalici.dev/it/)

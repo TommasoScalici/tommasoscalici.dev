@@ -14,10 +14,10 @@ We are deeply committed to user privacy and data security. The App is designed o
 ## 1. Data Controller & Application Information
 
 - **Application Name:** Tax Code by Tommaso Scalici
-- **Application Home Page:** <a href="https://tommasoscalici.dev/apps/taxcode/">https://tommasoscalici.dev/apps/taxcode/</a>
+- **Application Home Page:** [https://tommasoscalici.dev/apps/taxcode/](https://tommasoscalici.dev/apps/taxcode/)
 - **Developer / Data Controller:** Tommaso Scalici
-- **Developer Website:** <a href="https://tommasoscalici.dev" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev</a>
-- **Support & Inquiries Email:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
+- **Developer Website:** [https://tommasoscalici.dev](https://tommasoscalici.dev)
+- **Support & Inquiries Email:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 <hr class="my-8 border-surface" />
 
@@ -46,7 +46,7 @@ When you explicitly choose to sign in with your Google Account, the App requests
 
 ### Google API Services User Data Policy Disclosure
 
-> **Tax Code by Tommaso Scalici's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.**
+> **Tax Code by Tommaso Scalici's use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.**
 
 ### No Commercialization, Profiling, or Advertising
 
@@ -105,8 +105,8 @@ We believe in complete data ownership and user control:
 
 - **Data Retention Period:** Your synchronized data is retained in Cloud Firestore only for as long as your account remains active.
 - **In-App Account Deletion & Cascading Server-Side Deletion:** You can permanently delete your account and all associated cloud data at any time directly within the app under **Settings → Delete Account**. This action automatically invokes a secure server-side trigger (Firebase Cloud Functions) that irreversibly deletes your user record and all associated subcollections of saved cards in Google Cloud Firestore in a cascading manner.
-- **Web Data Deletion Guide:** For step-by-step instructions or deletion requests, please refer to our dedicated <a href="/apps/taxcode/data-deletion/">Data Deletion Instructions</a> page.
-- **Revoking Google Permissions:** You can revoke the App's access to your Google Account at any time through your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions Settings</a>.
+- **Web Data Deletion Guide:** For step-by-step instructions or deletion requests, please refer to our dedicated [Data Deletion Instructions](/apps/taxcode/data-deletion/) page.
+- **Revoking Google Permissions:** You can revoke the App's access to your Google Account at any time through your [Google Account Permissions Settings](https://myaccount.google.com/permissions).
 
 <hr class="my-8 border-surface" />
 
@@ -119,7 +119,7 @@ Under applicable data protection laws, you have the right to:
 - Request data portability.
 - Lodge a complaint with a supervisory authority (such as the Italian _Garante per la protezione dei dati personali_ or your local EU authority).
 
-To exercise any of these rights, contact us directly at <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+To exercise any of these rights, contact us directly at [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev).
 
 <hr class="my-8 border-surface" />
 
@@ -131,4 +131,4 @@ We may update this Privacy Policy periodically to reflect changes in our practic
 
 ## 8. Disclaimer
 
-**Tax Code by Tommaso Scalici is an independent third-party tool and is not affiliated with, endorsed by, or representative of the Italian Revenue Agency (_Agenzia delle Entrate_) or any government body.** For further legal terms, please read our <a href="/apps/taxcode/terms-of-service/">Terms of Service</a>.
+**Tax Code by Tommaso Scalici is an independent third-party tool and is not affiliated with, endorsed by, or representative of the Italian Revenue Agency (_Agenzia delle Entrate_) or any government body.** For further legal terms, please read our [Terms of Service](/apps/taxcode/terms-of-service/).

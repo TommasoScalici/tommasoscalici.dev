@@ -29,7 +29,7 @@ Il Codice Fiscale calcolato dall'App è generato esclusivamente sulla base dell'
 Nel rispetto dei presenti Termini:
 
 - Lo sviluppatore concede all'utente una licenza d'uso personale, non esclusiva, non trasferibile e revocabile per utilizzare l'App sui propri dispositivi compatibili a fini personali o professionali.
-- I componenti open-source del codice sono distribuiti secondo i termini della licenza indicata nel <a href="https://github.com/TommasoScalici/tax_code_flutter" target="_blank" rel="noopener noreferrer">repository GitHub</a> (Licenza MIT).
+- I componenti open-source del codice sono distribuiti secondo i termini della licenza indicata nel [repository GitHub](https://github.com/TommasoScalici/tax_code_flutter) (Licenza MIT).
 - Tutti i marchi, loghi, asset grafici, identità visiva ("Tax Code by Tommaso Scalici") e le interfacce utente proprietarie rimangono di esclusiva proprietà intellettuale di Tommaso Scalici.
 
 <hr class="my-8 border-surface" />
@@ -50,7 +50,7 @@ Nell'utilizzo dell'App, l'utente si impegna a **non**:
 - **Modalità Ospite (Pure Guest Mode):** L'utente può utilizzare l'App e usufruire del calcolo e della memorizzazione locale operando al 100% in locale, senza dover creare un account né inviare token di autenticazione o dati a Firebase.
 - **Requisiti per Funzionalità Avanzate (Accesso con Google):** Funzionalità avanzate quali la **Scansione Documenti Intelligente (OCR AI)** e la **Sincronizzazione Cloud** multi-dispositivo (Android e Wear OS) richiedono l'autenticazione tramite Account Google (Google OAuth 2.0). L'utente è responsabile della riservatezza e della sicurezza delle credenziali del proprio account Google.
 - **Riconciliazione dei Dati:** In caso di passaggio dalla Modalità Ospite all'accesso con Account Google, i codici fiscali salvati localmente sul dispositivo vengono riconciliati e trasferiti in modo sicuro, automatico e non distruttivo all'interno del database cloud privato dell'utente.
-- **Cancellazione Account e Dati:** È possibile interrompere l'utilizzo della sincronizzazione ed eliminare definitivamente il proprio account e tutti i dati cloud in qualsiasi momento tramite il pulsante in-app (**Impostazioni → Elimina Account**) o consultando le nostre <a href="/it/apps/taxcode/data-deletion/">Istruzioni per la Cancellazione dei Dati</a>.
+- **Cancellazione Account e Dati:** È possibile interrompere l'utilizzo della sincronizzazione ed eliminare definitivamente il proprio account e tutti i dati cloud in qualsiasi momento tramite il pulsante in-app (**Impostazioni → Elimina Account**) o consultando le nostre [Istruzioni per la Cancellazione dei Dati](/it/apps/taxcode/data-deletion/).
 
 <hr class="my-8 border-surface" />
 
@@ -88,7 +88,7 @@ NELLA MISURA MASSIMA CONSENTITA DALLA LEGGE APPLICABILE, IN NESSUN CASO TOMMASO 
 
 ## 8. Informativa sulla Privacy
 
-L'utilizzo dell'App è regolato anche dalla nostra <a href="/it/apps/taxcode/privacy-policy/">Informativa sulla Privacy</a>, che descrive dettagliatamente il trattamento e la protezione dei dati in conformità alla Google API Services User Data Policy e al GDPR.
+L'utilizzo dell'App è regolato anche dalla nostra [Informativa sulla Privacy](/it/apps/taxcode/privacy-policy/), che descrive dettagliatamente il trattamento e la protezione dei dati in conformità alla Google API Services User Data Policy e al GDPR.
 
 <hr class="my-8 border-surface" />
 
@@ -103,5 +103,5 @@ I presenti Termini di Servizio sono regolati e interpretati in conformità alla 
 Per domande, chiarimenti o comunicazioni riguardanti i presenti Termini di Servizio, è possibile contattare:
 
 - **Sviluppatore:** Tommaso Scalici
-- **E-mail:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
-- **Sito Web:** <a href="https://tommasoscalici.dev/it/" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev/it/</a>
+- **E-mail:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
+- **Sito Web:** [https://tommasoscalici.dev/it/](https://tommasoscalici.dev/it/)

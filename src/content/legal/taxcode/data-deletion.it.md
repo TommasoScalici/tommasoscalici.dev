@@ -22,13 +22,13 @@ A seguito della conferma:
 
 Puoi revocare l'autorizzazione concessa all'app direttamente dalla gestione del tuo account Google:
 
-1. Visita la pagina <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Autorizzazioni dell'Account Google</a>.
+1. Visita la pagina [Autorizzazioni dell'Account Google](https://myaccount.google.com/permissions).
 2. Seleziona **Tax Code by Tommaso Scalici**.
 3. Clicca su **"Rimuovi accesso"** o **"Elimina collegamento"**.
 
 ## Opzione 3: Richiesta Manuale di Cancellazione
 
-Se non hai più accesso all'app o al dispositivo e desideri richiedere la verifica della rimozione di qualsiasi dato cloud associato al tuo profilo, puoi inviare una richiesta via e-mail all'indirizzo <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a> dall'indirizzo Google associato all'account.
+Se non hai più accesso all'app o al dispositivo e desideri richiedere la verifica della rimozione di qualsiasi dato cloud associato al tuo profilo, puoi inviare una richiesta via e-mail all'indirizzo [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev) dall'indirizzo Google associato all'account.
 
 <div class="not-prose border-primary/30 bg-primary/10 text-main mt-8 rounded-xl border p-4 text-sm leading-relaxed">
     <strong>Nota per la Modalità Ospite / Dati Locali:</strong> Se utilizzi l'app in Modalità Ospite senza accesso Google, tutti i dati sono conservati unicamente nella memoria del dispositivo. Per cancellare i dati locali è sufficiente eliminare le singole tessere dall'app oppure disinstallare l'applicazione dal dispositivo.

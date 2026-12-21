@@ -43,4 +43,4 @@ These technologies are **never** loaded on the main portfolio, `/uses/`, or `/ap
 
 ## 6. Contact
 
-For questions about cookies or privacy, email <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>. See also the <a href="/privacy-policy/">Privacy Policy</a>.
+For questions about cookies or privacy, email [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev). See also the [Privacy Policy](/privacy-policy/).

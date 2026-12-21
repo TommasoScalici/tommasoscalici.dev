@@ -14,10 +14,10 @@ AlNetto is built on a **local-first and privacy-by-design** architecture: all fi
 ## 1. Data Controller & Application Information
 
 - **Application Name:** AlNetto
-- **Application Home Page:** <a href="https://tommasoscalici.dev/apps/alnetto/">https://tommasoscalici.dev/apps/alnetto/</a>
+- **Application Home Page:** [https://tommasoscalici.dev/apps/alnetto/](https://tommasoscalici.dev/apps/alnetto/)
 - **Developer / Data Controller:** Tommaso Scalici
-- **Developer Website:** <a href="https://tommasoscalici.dev" target="_blank" rel="noopener noreferrer">https://tommasoscalici.dev</a>
-- **Support & Privacy Email:** <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>
+- **Developer Website:** [https://tommasoscalici.dev](https://tommasoscalici.dev)
+- **Support & Privacy Email:** [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 <hr class="my-8 border-surface" />
 
@@ -61,7 +61,7 @@ If you choose to join the free **AlNetto PRO** Early Access waitlist from inside
 
 ### Google API Services User Data Policy Disclosure
 
-> **AlNetto's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.**
+> **AlNetto's use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.**
 
 ### No Commercialization, Profiling, or AI Training
 
@@ -95,8 +95,8 @@ On first launch (including in **Guest Mode**), AlNetto displays a **GDPR consent
 
 - **Cloud data:** Retained in `europe-west1` only for as long as your account or PRO waitlist registration remains active.
 - **In-app deletion & waitlist removal:** You can leave the waitlist immediately from the **AlNetto PRO** panel (**"Leave waitlist"**) without deleting your account, or permanently delete your account, `users/{uid}`, `pro_waitlist/{uid}`, and local device data directly from **Settings → Account → Delete Account**.
-- **Detailed guide:** Follow our <a href="/apps/alnetto/data-deletion/">Data Deletion Instructions</a> page.
-- **Revoking Google access:** Manage permissions anytime at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>.
+- **Detailed guide:** Follow our [Data Deletion Instructions](/apps/alnetto/data-deletion/) page.
+- **Revoking Google access:** Manage permissions anytime at [Google Account Permissions](https://myaccount.google.com/permissions).
 
 <hr class="my-8 border-surface" />
 
@@ -104,10 +104,10 @@ On first launch (including in **Guest Mode**), AlNetto displays a **GDPR consent
 
 Under Regulation (EU) 2016/679 (GDPR), you have the right to access, rectify, erase, restrict, object to processing, request portability, withdraw consent at any time, and lodge a complaint with a supervisory authority (such as the Italian _Garante per la protezione dei dati personali_).
 
-To exercise these rights, email <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a>.
+To exercise these rights, email [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev).
 
 <hr class="my-8 border-surface" />
 
 ## 8. Changes to This Policy
 
-This Privacy Policy may be updated as AlNetto evolves. Any changes will be published here with an updated revision date. For license and usage terms, see our <a href="/apps/alnetto/terms-of-service/">Terms of Service</a>.
+This Privacy Policy may be updated as AlNetto evolves. Any changes will be published here with an updated revision date. For license and usage terms, see our [Terms of Service](/apps/alnetto/terms-of-service/).

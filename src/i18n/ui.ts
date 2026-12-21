@@ -378,7 +378,7 @@ export const ui = {
         'aria.openContact': 'Apri finestra contatti',
         'aria.openCommandPalette': 'Apri command palette',
         'aria.mobileNav': 'Navigazione mobile',
-        'aria.moreMenu': 'Altre opzioni di navigazione',
+        'aria.moreMenu': 'Altro: opzioni di navigazione',
         'command.trigger': 'Cerca e Comandi',
         'command.placeholder': 'Cerca pagine, prodotti, musica o azioni...',
         'command.empty': 'Nessun risultato trovato.',
