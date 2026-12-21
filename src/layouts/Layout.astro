@@ -180,8 +180,8 @@ const copyrightDate = new Date().getFullYear().toString();
             id="main-content"
             class="relative min-h-screen overflow-hidden pt-20 print:min-h-0 print:overflow-visible print:pt-0"
         >
-            <div class="bg-primary/5 pointer-events-none fixed top-0 left-1/4 -z-10 h-96 w-96 rounded-full blur-[128px] print:hidden"></div>
-            <div class="bg-secondary/5 pointer-events-none fixed right-1/4 bottom-0 -z-10 h-96 w-96 rounded-full blur-[128px] print:hidden"></div>
+            <div class="ambient-orb-primary pointer-events-none fixed -top-24 left-1/4 -z-10 h-[36rem] w-[36rem] rounded-full print:hidden"></div>
+            <div class="ambient-orb-secondary pointer-events-none fixed right-1/4 -bottom-24 -z-10 h-[36rem] w-[36rem] rounded-full print:hidden"></div>
 
             <slot />
         </main>
@@ -203,54 +203,4 @@ const copyrightDate = new Date().getFullYear().toString();
         <CommandPalette lang={lang} t={t} targetLangUrl={targetLangUrl} />
         <ContactDialog t={t} />
     </div>
-
-    <script>
-        const decodeHexEmail = (hex: string): string => {
-            let email = '';
-            const r = parseInt(hex.substring(0, 2), 16);
-            for (let n = 2; n < hex.length; n += 2) {
-                email += String.fromCharCode(parseInt(hex.slice(n, n + 2), 16) ^ r);
-            }
-            return email;
-        };
-
-        const decodeCloudflareEmails = () => {
-            const elements = document.querySelectorAll<HTMLElement>('[data-cfemail]');
-            for (const el of elements) {
-                const encoded = el.getAttribute('data-cfemail');
-                if (!encoded) continue;
-                try {
-                    const email = decodeHexEmail(encoded);
-                    el.textContent = email;
-                    if (el instanceof HTMLAnchorElement) {
-                        el.href = `mailto:${email}`;
-                    } else if (el.parentElement instanceof HTMLAnchorElement) {
-                        el.parentElement.href = `mailto:${email}`;
-                    }
-                    el.removeAttribute('data-cfemail');
-                } catch {
-                    // Ignore decoding error
-                }
-            }
-
-            const cfLinks = document.querySelectorAll<HTMLAnchorElement>(
-                'a[href^="/cdn-cgi/l/email-protection#"]',
-            );
-            for (const link of cfLinks) {
-                const hash = link.href.split('#')[1];
-                if (!hash) continue;
-                try {
-                    const email = decodeHexEmail(hash);
-                    link.href = `mailto:${email}`;
-                    if (link.textContent?.includes('[email protected]')) {
-                        link.textContent = email;
-                    }
-                } catch {
-                    // Ignore decoding error
-                }
-            }
-        };
-
-        document.addEventListener('astro:page-load', decodeCloudflareEmails);
-    </script>
 </BaseLayout>

@@ -3,7 +3,7 @@ title: 'Informativa sulla Privacy'
 description: 'Informativa sulla Privacy ai sensi dell’Art. 13 GDPR per tommasoscalici.dev: finalità, basi giuridiche, conservazione e diritti.'
 ---
 
-Ultimo aggiornamento: 13 Dicembre 2026
+Ultimo aggiornamento: 21 Dicembre 2026
 
 La presente informativa descrive come vengono trattati i dati personali su **tommasoscalici.dev** ai sensi del Regolamento (UE) 2016/679 (**GDPR**).
 
@@ -17,7 +17,6 @@ Email: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a
 
 - **Cloudflare Pages e Sicurezza Edge:** Il sito è ospitato su Cloudflare Pages. I metadati tecnici di connessione (es. indirizzo IP, parametri TLS, user agent) vengono trattati per erogare le pagine in sicurezza, mitigare attacchi DDoS e applicare regole firewall.
 - **Cloudflare Web Analytics (RUM):** Attivo come strumento di misurazione aggregata e privacy-first. **Non** installa cookie di profilazione, non utilizza fingerprinting e non traccia gli utenti tra siti terzi.
-- **Proxy First-Party (`/metrics`):** Quando il consenso analitico è concesso, le richieste GA4 possono transitare dal proxy first-party su Cloudflare.
 
 ## 3. Strumenti Analitici e Marketing Facoltativi (Solo Opt-In)
 

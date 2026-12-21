@@ -220,6 +220,22 @@
         box-shadow: var(--hero-portrait-ring);
     }
 
+    .ambient-orb-primary {
+        background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--theme-primary) 10%, transparent) 0%,
+            transparent 70%
+        );
+    }
+
+    .ambient-orb-secondary {
+        background: radial-gradient(
+            circle,
+            color-mix(in srgb, var(--theme-secondary) 10%, transparent) 0%,
+            transparent 70%
+        );
+    }
+
     body {
         @apply bg-background text-main font-sans antialiased transition-colors duration-300;
         font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

@@ -57,14 +57,17 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
         build: {
-            sourcemap: true,
+            sourcemap: false,
         },
+    },
+    prefetch: {
+        defaultStrategy: 'viewport',
     },
     trailingSlash: 'always',
     output: 'static',
     build: {
         format: 'directory',
-        inlineStylesheets: 'always',
+        inlineStylesheets: 'auto',
     },
     i18n: {
         defaultLocale: 'en',

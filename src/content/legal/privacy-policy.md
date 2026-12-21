@@ -3,7 +3,7 @@ title: 'Privacy Policy'
 description: 'GDPR Art. 13 Privacy Policy for tommasoscalici.dev detailing data processing, legal bases, retention, and user rights.'
 ---
 
-Last updated: December 13, 2026
+Last updated: December 21, 2026
 
 This Privacy Policy describes how personal data is processed when you visit **tommasoscalici.dev** in accordance with Regulation (EU) 2016/679 (**GDPR**).
 
@@ -17,7 +17,6 @@ Email: <a href="mailto:contact@tommasoscalici.dev">contact@tommasoscalici.dev</a
 
 - **Cloudflare Pages & Edge Security:** The website is hosted on Cloudflare Pages. Technical connection metadata (such as IP address, TLS handshake data, and user agent) is processed to deliver pages securely, mitigate DDoS attacks, and enforce firewall rules.
 - **Cloudflare Web Analytics (RUM):** Enabled as an aggregate, privacy-first measurement tool. It **does not** set profiling cookies, does not use browser fingerprinting, and does not track users across third-party sites.
-- **First-Party Metrics Proxy (`/metrics`):** When optional analytics consent is granted, GA4 requests may be routed through the site's Cloudflare proxy endpoint.
 
 ## 3. Optional Analytics & Marketing Tools (Opt-In Only)
 

@@ -19,6 +19,8 @@ const isUsesActive = activeNavKey === 'uses';
 <mobile-bottom-nav class="lg:hidden">
     <nav
         aria-label={t['aria.mobileNav']}
+        transition:name="mobile-bottom-nav"
+        transition:animate="none"
         class="border-glass-border bg-background/90 fixed right-3 bottom-3 left-3 z-40 mx-auto grid max-w-md grid-cols-5 items-center gap-1 rounded-2xl border px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl"
     >
         {navItems.map((item) => {
@@ -31,9 +33,12 @@ const isUsesActive = activeNavKey === 'uses';
             return (
                 <a
                     href={item.href}
+                    data-astro-prefetch="load"
+                    data-nav-link
+                    data-nav-accent={item.accent}
                     aria-current={isActive ? 'page' : undefined}
                     class:list={[
-                        'focus-visible:ring-primary flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                        'focus-visible:ring-primary flex min-h-12 touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-[color,background-color,transform] duration-150 focus-visible:ring-2 focus-visible:outline-none active:scale-95',
                         isActive ? activeClass : 'text-muted hover:text-main',
                     ]}
                 >
@@ -50,7 +55,7 @@ const isUsesActive = activeNavKey === 'uses';
             aria-controls="mobile-more-dialog"
             aria-label={t['aria.moreMenu']}
             class:list={[
-                'focus-visible:ring-primary flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-primary flex min-h-12 touch-manipulation flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-[color,background-color,transform] duration-150 focus-visible:ring-2 focus-visible:outline-none active:scale-95',
                 isUsesActive ? 'bg-primary/15 text-primary' : 'text-muted hover:text-main',
             ]}
         >
@@ -154,38 +159,104 @@ const isUsesActive = activeNavKey === 'uses';
     class MobileBottomNav extends HTMLElement {
         #dialog: HTMLDialogElement | null = null;
         #moreTrigger: HTMLButtonElement | null = null;
+        #navLinks: HTMLAnchorElement[] = [];
+        #abortController: AbortController | null = null;
 
         connectedCallback() {
+            this.#abortController?.abort();
+            this.#abortController = new AbortController();
+            const { signal } = this.#abortController;
+
             this.#dialog = this.querySelector<HTMLDialogElement>('#mobile-more-dialog');
             this.#moreTrigger = this.querySelector<HTMLButtonElement>('[data-more-trigger]');
+            this.#navLinks = Array.from(
+                this.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'),
+            );
 
-            this.#moreTrigger?.addEventListener('click', this.#handleOpen);
-            this.#dialog?.addEventListener('click', this.#handleBackdropClick);
+            for (const link of this.#navLinks) {
+                link.addEventListener('click', this.#handleNavClick, { signal });
+            }
 
-            this.querySelector('[data-more-link]')?.addEventListener('click', this.#handleClose);
+            this.#moreTrigger?.addEventListener('click', this.#handleOpen, { signal });
+            this.#dialog?.addEventListener('click', this.#handleBackdropClick, { signal });
+
+            this.querySelector('[data-more-link]')?.addEventListener('click', this.#handleClose, {
+                signal,
+            });
             this.querySelector('[data-more-command]')?.addEventListener(
                 'click',
                 this.#handleCommand,
+                { signal },
             );
             this.querySelector('[data-more-contact]')?.addEventListener(
                 'click',
                 this.#handleContact,
+                { signal },
             );
             this.querySelector('[data-more-cookies]')?.addEventListener(
                 'click',
                 this.#handleCookies,
+                { signal },
             );
-            this.querySelector('[data-more-theme]')?.addEventListener('click', this.#handleTheme);
+            this.querySelector('[data-more-theme]')?.addEventListener('click', this.#handleTheme, {
+                signal,
+            });
             this.querySelector<HTMLAnchorElement>('[data-lang-switch]')?.addEventListener(
                 'click',
                 this.#handleLangSwitch,
+                { signal },
             );
         }
 
         disconnectedCallback() {
-            this.#moreTrigger?.removeEventListener('click', this.#handleOpen);
-            this.#dialog?.removeEventListener('click', this.#handleBackdropClick);
+            this.#abortController?.abort();
+            this.#abortController = null;
         }
+
+        #normalizePath = (path: string): string => {
+            const stripped = path.replace(/\/+$/, '');
+            return stripped === '' ? '/' : stripped;
+        };
+
+        #handleNavClick = (e: MouseEvent) => {
+            const link = e.currentTarget as HTMLAnchorElement;
+            const targetPath = this.#normalizePath(new URL(link.href).pathname);
+            const currentPath = this.#normalizePath(window.location.pathname);
+
+            if (link.getAttribute('aria-current') === 'page' || targetPath === currentPath) {
+                e.preventDefault();
+                if (window.scrollY > 0) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                return;
+            }
+
+            // Optimistic active-state feedback on tap before Astro ClientRouter finishes swapping
+            for (const item of this.#navLinks) {
+                item.removeAttribute('aria-current');
+                item.classList.remove(
+                    'bg-primary/15',
+                    'text-primary',
+                    'bg-secondary/15',
+                    'text-secondary',
+                );
+                item.classList.add('text-muted', 'hover:text-main');
+            }
+
+            if (this.#moreTrigger) {
+                this.#moreTrigger.classList.remove('bg-primary/15', 'text-primary');
+                this.#moreTrigger.classList.add('text-muted', 'hover:text-main');
+            }
+
+            const isSecondary = link.getAttribute('data-nav-accent') === 'secondary';
+            link.setAttribute('aria-current', 'page');
+            link.classList.remove('text-muted', 'hover:text-main');
+            if (isSecondary) {
+                link.classList.add('bg-secondary/15', 'text-secondary');
+            } else {
+                link.classList.add('bg-primary/15', 'text-primary');
+            }
+        };
 
         #handleOpen = () => {
             if (this.#dialog && !this.#dialog.open) {

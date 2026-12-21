@@ -110,21 +110,11 @@
 
         gtag('js', new Date());
 
-        var isLocalhost = Boolean(
-            window.location.hostname === 'localhost' ||
-            window.location.hostname === '127.0.0.1' ||
-            window.location.hostname.endsWith('.local'),
-        );
-
         var gtagConfig = {
             allow_google_signals: false,
             allow_ad_personalization_signals: false,
             restricted_data_processing: true,
         };
-
-        if (!isLocalhost) {
-            gtagConfig.transport_url = window.location.origin + '/metrics';
-        }
 
         gtag('config', gaId, gtagConfig);
 
@@ -209,14 +199,17 @@
             return fbLoadPromise;
         };
 
-        if (!initialPrefs.marketing) {
-            fbq('consent', 'revoke');
-            fbq('set', 'autoConfig', false, fbPixelId);
-            fbq('init', fbPixelId);
-        } else {
-            fbq('consent', 'grant');
-            fbq('set', 'autoConfig', false, fbPixelId);
-            fbq('init', fbPixelId);
+        window.__fbPixelInitialized = false;
+        window.__initFbPixel = function () {
+            if (window.__fbPixelInitialized) return;
+            window.__fbPixelInitialized = true;
+            window.fbq('consent', 'grant');
+            window.fbq('set', 'autoConfig', false, fbPixelId);
+            window.fbq('init', fbPixelId);
+        };
+
+        if (initialPrefs.marketing) {
+            window.__initFbPixel();
             fbq('track', 'PageView');
 
             scheduleSDKLoad(function () {
