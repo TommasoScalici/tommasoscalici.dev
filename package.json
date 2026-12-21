@@ -32,6 +32,7 @@
         "test:watch": "vitest",
         "cv:build": "node scripts/build-cv.ts",
         "linkedin:pack": "node scripts/build-linkedin-pack.ts",
+        "linkedin:banner": "node scripts/build-linkedin-banner.ts",
         "github:drift": "node scripts/check-github-drift.ts",
         "og:build": "node scripts/build-og-image.ts",
         "prepare": "husky",

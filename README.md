@@ -56,22 +56,23 @@ Engineering-first personal portfolio and public Single Source of Truth (SSOT) fo
 
 Run from the repository root:
 
-| Command                 | Action                                             |
-| :---------------------- | :------------------------------------------------- |
-| `npm install`           | Install dependencies                               |
-| `npm run dev`           | Start local dev server at `localhost:4321`         |
-| `npm run build`         | Build production static site to `./dist/`          |
-| `npm run preview:local` | Preview `./dist/` locally with Cloudflare Wrangler |
-| `npm run check`         | Run `astro check` (Astro + TypeScript diagnostics) |
-| `npm run lint`          | Run ESLint across the repository                   |
-| `npm run lint:fix`      | Auto-fix ESLint issues                             |
-| `npm run format`        | Format files with Prettier                         |
-| `npm run format:check`  | Verify Prettier formatting                         |
-| `npm test`              | Run the Vitest unit test suite (`vitest run`)      |
-| `npm run cv:build`      | Generate ATS PDF in `.career-private/` & verify    |
-| `npm run linkedin:pack` | Generate LinkedIn sync pack & audit PDF export     |
-| `npm run github:drift`  | Check GitHub profile README drift against SSOT     |
-| `npm run og:build`      | Regenerate `public/og-image.png` from Brand SSOT   |
+| Command                   | Action                                              |
+| :------------------------ | :-------------------------------------------------- |
+| `npm install`             | Install dependencies                                |
+| `npm run dev`             | Start local dev server at `localhost:4321`          |
+| `npm run build`           | Build production static site to `./dist/`           |
+| `npm run preview:local`   | Preview `./dist/` locally with Cloudflare Wrangler  |
+| `npm run check`           | Run `astro check` (Astro + TypeScript diagnostics)  |
+| `npm run lint`            | Run ESLint across the repository                    |
+| `npm run lint:fix`        | Auto-fix ESLint issues                              |
+| `npm run format`          | Format files with Prettier                          |
+| `npm run format:check`    | Verify Prettier formatting                          |
+| `npm test`                | Run the Vitest unit test suite (`vitest run`)       |
+| `npm run cv:build`        | Generate ATS PDF in `.career-private/` & verify     |
+| `npm run linkedin:pack`   | Generate LinkedIn sync pack & audit PDF export      |
+| `npm run linkedin:banner` | Generate `1584x396` LinkedIn banner from Brand SSOT |
+| `npm run github:drift`    | Check GitHub profile README drift against SSOT      |
+| `npm run og:build`        | Regenerate `public/og-image.png` from Brand SSOT    |
 
 ---
 
