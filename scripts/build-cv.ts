@@ -254,12 +254,40 @@ async function main(): Promise<void> {
                 }
 
                 if (override?.selectedBulletIds && override.selectedBulletIds.length > 0) {
-                    const allowed = new Set(override.selectedBulletIds);
-                    const bullets = document.querySelectorAll<HTMLLIElement>('[data-bullet-id]');
+                    const orderMap = new Map(
+                        override.selectedBulletIds.map((id, index) => [id, index]),
+                    );
+                    const bullets = Array.from(
+                        document.querySelectorAll<HTMLLIElement>('[data-bullet-id]'),
+                    );
+                    const parentLists = new Set<HTMLUListElement>();
+
                     for (const bullet of bullets) {
                         const id = bullet.getAttribute('data-bullet-id') ?? '';
-                        if (!allowed.has(id)) {
+                        if (!orderMap.has(id)) {
                             bullet.remove();
+                        } else if (bullet.parentElement instanceof HTMLUListElement) {
+                            parentLists.add(bullet.parentElement);
+                        }
+                    }
+
+                    for (const list of parentLists) {
+                        const items = Array.from(list.children).filter(
+                            (child): child is HTMLLIElement =>
+                                child instanceof HTMLLIElement &&
+                                child.hasAttribute('data-bullet-id'),
+                        );
+                        items.sort((a, b) => {
+                            const orderA =
+                                orderMap.get(a.getAttribute('data-bullet-id') ?? '') ??
+                                Number.MAX_SAFE_INTEGER;
+                            const orderB =
+                                orderMap.get(b.getAttribute('data-bullet-id') ?? '') ??
+                                Number.MAX_SAFE_INTEGER;
+                            return orderA - orderB;
+                        });
+                        for (const item of items) {
+                            list.append(item);
                         }
                     }
                 }
