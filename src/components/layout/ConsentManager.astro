@@ -55,12 +55,16 @@
 
             if (typeof window.fbq === 'function') {
                 if (prefs.marketing && window.__trafficOrigin !== 'tiktok') {
-                    window.fbq('consent', 'grant');
+                    if (typeof window.__initFbPixel === 'function') {
+                        window.__initFbPixel();
+                    } else {
+                        window.fbq('consent', 'grant');
+                    }
                     if (typeof window.__loadFbPixel === 'function') {
                         window.__loadFbPixel();
                     }
                     if (isUpdate) window.fbq('track', 'PageView');
-                } else {
+                } else if (window.__fbPixelInitialized) {
                     window.fbq('consent', 'revoke');
                 }
             }

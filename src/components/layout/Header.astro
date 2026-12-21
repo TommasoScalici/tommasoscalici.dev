@@ -19,7 +19,11 @@ const homeHref = lang === 'en' ? '/' : `/${lang}/`;
 ---
 
 <site-header>
-    <header class="pointer-events-none fixed top-0 right-0 left-0 z-50 px-4 pt-3 lg:pt-4">
+    <header
+        transition:name="site-header"
+        transition:animate="none"
+        class="pointer-events-none fixed top-0 right-0 left-0 z-50 px-4 pt-3 lg:pt-4"
+    >
         <div class="border-glass-border bg-background/80 shadow-glass-light pointer-events-auto mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 rounded-full border px-3.5 backdrop-blur-xl lg:px-4 dark:shadow-2xl">
             <a
                 href={homeHref}

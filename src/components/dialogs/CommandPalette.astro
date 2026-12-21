@@ -449,8 +449,6 @@ const groups = [
                     this.#activeIndex = 0;
                 }
             }
-
-            this.#applyFilter('');
         }
 
         disconnectedCallback() {
@@ -583,7 +581,9 @@ const groups = [
 
                 if (isActive) {
                     this.#input?.setAttribute('aria-activedescendant', item.id);
-                    item.scrollIntoView({ block: 'nearest' });
+                    if (this.#dialog?.open) {
+                        item.scrollIntoView({ block: 'nearest' });
+                    }
                 }
             }
 
