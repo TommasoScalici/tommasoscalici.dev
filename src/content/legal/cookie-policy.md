@@ -3,7 +3,7 @@ title: 'Cookie Policy'
 description: 'Details on technical localStorage/sessionStorage keys, cookieless analytics, and optional opt-in cookies on tommasoscalici.dev.'
 ---
 
-Last updated: December 13, 2026
+Last updated: December 22, 2026
 
 This Cookie Policy explains how **tommasoscalici.dev** uses browser storage (`localStorage` / `sessionStorage`), cookieless analytics, and optional cookies.
 

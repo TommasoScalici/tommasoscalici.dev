@@ -333,7 +333,6 @@ const getSoftwareApplicationsSchema = (origin: string) => [
         '@type': 'SoftwareApplication' as const,
         '@id': `${origin}/apps/alnetto/#app`,
         name: 'AlNetto',
-        softwareVersion: '1.12.0',
         description:
             'Privacy-first, local-first Android budgeting app for Safe to Spend ("Al Netto per te") calculations, Accrual vs Monthly Cashflow views, 12-month projections, and JSON/CSV/XLSX export without open-banking credentials.',
         url: `${origin}/apps/alnetto/`,
@@ -347,7 +346,7 @@ const getSoftwareApplicationsSchema = (origin: string) => [
             'Accrual ("Spalmato") vs Monthly Cashflow ("Cassa Mese") views',
             '12-month cashflow projection with seasonal peaks and variable bills',
             'Unencrypted manual JSON, CSV, and native Excel (.xlsx) export',
-            'Android Jetpack Glance Home Screen widget and local reminders',
+            'Android Home Screen widget and local reminders',
         ],
         author: { '@id': `${origin}/#person` },
         offers: {

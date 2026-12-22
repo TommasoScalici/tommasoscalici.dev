@@ -32,7 +32,6 @@ export interface ResumeProjectEntry {
     readonly tagline: string;
     readonly platform: string;
     readonly status: string;
-    readonly version: string;
     readonly summary: string;
     readonly metrics?: readonly { readonly value: string; readonly label: string }[];
     readonly stack: readonly string[];
@@ -151,7 +150,6 @@ export function buildResumePayload(siteOrigin: string): ResumePayload {
             tagline: product.tagline.en,
             platform: product.platform,
             status: product.status,
-            version: product.version,
             summary: product.summary.en,
             ...(product.metrics
                 ? {

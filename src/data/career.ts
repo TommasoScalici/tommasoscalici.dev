@@ -53,7 +53,6 @@ export interface SelectedProductEntry {
     readonly tagline: LocalizedText;
     readonly platform: string;
     readonly status: 'live' | 'private-beta' | 'open-source';
-    readonly version: string;
     readonly summary: LocalizedText;
     readonly metrics?: readonly SelectedProductMetric[];
     readonly stack: readonly string[];
@@ -217,7 +216,6 @@ export const selectedProducts: readonly SelectedProductEntry[] = [
         },
         platform: 'Android',
         status: 'live',
-        version: 'v1.12.0',
         summary: {
             en: 'Architected a modular Dart Pub Workspace monorepo (alnetto_domain, alnetto_data, alnetto_design_system) with a custom static analyzer plugin (alnetto_lints), integer minor-unit financial math, Drift SQLite persistence, and optional EU GDPR-compliant Firebase sync.',
             it: 'Monorepo modulare Dart Pub Workspace (alnetto_domain, alnetto_data, alnetto_design_system) con plugin di analisi statica custom (alnetto_lints), aritmetica finanziaria in centesimi interi, persistenza Drift SQLite e sync Firebase UE opzionale conforme al GDPR.',
@@ -236,10 +234,9 @@ export const selectedProducts: readonly SelectedProductEntry[] = [
         },
         platform: 'Android & Wear OS',
         status: 'live',
-        version: 'v2.0.1',
         summary: {
-            en: 'Built an offline-first Flutter + Pure Flutter Wear OS companion app featuring Google Vertex AI Gemini Flash document scanning via Firebase Cloud Functions (Node 24), unified CI/CD, and automated .arb localization tooling.',
-            it: 'App Flutter offline-first con companion Pure Flutter per Wear OS, scansione documenti con Google Vertex AI Gemini Flash tramite Firebase Cloud Functions (Node 24), CI/CD unificata e tooling automatico per localizzazione .arb.',
+            en: 'Built an offline-first Flutter + Pure Flutter Wear OS companion app featuring Google Vertex AI Gemini Flash document scanning via Firebase Cloud Functions, unified CI/CD, and automated .arb localization tooling.',
+            it: 'App Flutter offline-first con companion Pure Flutter per Wear OS, scansione documenti con Google Vertex AI Gemini Flash tramite Firebase Cloud Functions, CI/CD unificata e tooling automatico per localizzazione .arb.',
         },
         metrics: [
             {
@@ -267,14 +264,13 @@ export const selectedProducts: readonly SelectedProductEntry[] = [
             en: 'Deterministic AI Orchestration Utility',
             it: 'Utility di Orchestrazione AI Deterministica',
         },
-        platform: 'Web (React 19 + Firebase)',
+        platform: 'Web (React + Firebase)',
         status: 'open-source',
-        version: 'v1.15.1',
         summary: {
-            en: 'Engineered a React 19 + Firebase Cloud Functions Gen 2 app using @google/genai structured outputs (Gemini 3.8 Flash with 3.5 Flash-Lite fallback), deterministic diff-based playlist mutations with dry-run preview, and server-side OAuth 2.0 CSRF boundaries.',
-            it: 'Applicazione React 19 + Firebase Cloud Functions Gen 2 con output strutturati @google/genai (fallback dual-model Gemini 3.8 Flash / 3.5 Flash-Lite), mutazioni deterministiche diff-based con anteprima Dry-Run e confini OAuth 2.0 CSRF server-side.',
+            en: 'Engineered a React + Firebase Cloud Functions app using @google/genai structured outputs with dual-model Gemini Flash / Flash-Lite fallback, deterministic diff-based playlist mutations with dry-run preview, and server-side OAuth 2.0 CSRF protection.',
+            it: 'Applicazione React + Firebase Cloud Functions con output strutturati @google/genai, fallback dual-model tra Gemini Flash e Flash-Lite, mutazioni deterministiche diff-based con anteprima Dry-Run e protezione OAuth 2.0 CSRF gestita lato server.',
         },
-        stack: ['React 19', 'TypeScript', 'Gemini API', 'Firebase Functions Gen 2', 'OAuth 2.0'],
+        stack: ['React', 'TypeScript', 'Gemini API', 'Firebase Functions', 'OAuth 2.0'],
         repoUrl: 'https://github.com/TommasoScalici/smart-spotify-playlist-curator',
         caseStudySlug: 'smart-spotify-curator',
     },

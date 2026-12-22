@@ -3,7 +3,7 @@ title: 'Tax Code by Tommaso Scalici - Termini di Servizio'
 description: "Termini di Servizio e condizioni d'uso per l'applicazione Tax Code by Tommaso Scalici."
 ---
 
-<p class="text-sm text-muted">Ultimo aggiornamento: 6 Novembre 2026</p>
+<p class="text-sm text-muted">Ultimo aggiornamento: 22 Dicembre 2026</p>
 
 Benvenuti in **Tax Code by Tommaso Scalici** (l'"App"), sviluppata e gestita da **Tommaso Scalici** ("Sviluppatore", "noi", "nostro").
 
@@ -47,7 +47,7 @@ Nell'utilizzo dell'App, l'utente si impegna a **non**:
 
 ## 4. Account Utente, Modalità Ospite e Sincronizzazione Cloud
 
-- **Modalità Ospite (Pure Guest Mode):** L'utente può utilizzare l'App e usufruire del calcolo e della memorizzazione locale operando al 100% in locale, senza dover creare un account né inviare token di autenticazione o dati a Firebase.
+- **Modalità Ospite:** L'utente può utilizzare l'App e usufruire del calcolo e della memorizzazione locale operando al 100% in locale, senza dover creare un account né inviare dati a server esterni.
 - **Requisiti per Funzionalità Avanzate (Accesso con Google):** Funzionalità avanzate quali la **Scansione Documenti Intelligente (OCR AI)** e la **Sincronizzazione Cloud** multi-dispositivo (Android e Wear OS) richiedono l'autenticazione tramite Account Google (Google OAuth 2.0). L'utente è responsabile della riservatezza e della sicurezza delle credenziali del proprio account Google.
 - **Riconciliazione dei Dati:** In caso di passaggio dalla Modalità Ospite all'accesso con Account Google, i codici fiscali salvati localmente sul dispositivo vengono riconciliati e trasferiti in modo sicuro, automatico e non distruttivo all'interno del database cloud privato dell'utente.
 - **Cancellazione Account e Dati:** È possibile interrompere l'utilizzo della sincronizzazione ed eliminare definitivamente il proprio account e tutti i dati cloud in qualsiasi momento tramite il pulsante in-app (**Impostazioni → Elimina Account**) o consultando le nostre [Istruzioni per la Cancellazione dei Dati](/it/apps/taxcode/data-deletion/).

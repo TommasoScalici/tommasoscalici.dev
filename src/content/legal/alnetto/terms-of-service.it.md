@@ -3,9 +3,9 @@ title: 'AlNetto - Termini di Servizio'
 description: 'Termini di Servizio, licenza GNU GPL v3.0, condizioni lista d’attesa AlNetto PRO, diritti sul marchio e disclaimer di utilizzo per AlNetto.'
 ---
 
-<p class="text-sm text-muted">Ultimo aggiornamento: 16 Dicembre 2026</p>
+<p class="text-sm text-muted">Ultimo aggiornamento: 22 Dicembre 2026</p>
 
-Benvenuto in **AlNetto** ("l’App", v1.12.0), sviluppata e mantenuta da **Tommaso Scalici** ("Sviluppatore"). Installando o utilizzando l’App accetti i presenti Termini di Servizio.
+Benvenuto in **AlNetto** ("l’App"), sviluppata e mantenuta da **Tommaso Scalici** ("Sviluppatore"). Installando o utilizzando l’App accetti i presenti Termini di Servizio.
 
 <hr class="my-8 border-surface" />
 
@@ -28,8 +28,8 @@ AlNetto è uno strumento personale per registrare manualmente spese fisse ricorr
 
 ## 3. Modalità Ospite, Account e AlNetto PRO
 
-- **Modalità Ospite:** Le funzionalità principali operano completamente offline su database locale Drift (SQLite) nella sandbox privata Android (con `allowBackup="false"`), senza richiedere alcun account.
-- **AlNetto PRO (In arrivo / Lista d’attesa gratuita):** Nella **v1.12.0**, la sincronizzazione cloud multi-dispositivo UE e le funzioni AI assistive fanno parte del piano **AlNetto PRO**, attualmente in Early Access tramite **lista d’attesa gratuita**, senza acquisti in-app attivi né Google Play Billing.
+- **Modalità Ospite:** Le funzionalità principali operano completamente offline su un database locale nell’area privata dell’app su Android (con backup automatici su cloud disattivati), senza richiedere alcun account.
+- **AlNetto PRO (In arrivo / Lista d’attesa gratuita):** La sincronizzazione cloud multi-dispositivo UE e le funzioni AI assistive fanno parte del piano **AlNetto PRO**, attualmente in Early Access tramite **lista d’attesa gratuita**, senza acquisti in-app attivi né Google Play Billing.
 - **Google Sign-In facoltativo:** L’iscrizione alla lista d’attesa AlNetto PRO e la futura sincronizzazione cloud richiedono l’accesso con un Account Google. Sei responsabile della sicurezza delle tue credenziali.
 - **Rimozione dati:** Puoi uscire dalla lista d’attesa in qualsiasi momento dal pannello **AlNetto PRO** nell’App, oppure eliminare definitivamente account, dati cloud e dati locali seguendo le istruzioni alla pagina [Cancellazione Dati](/it/apps/alnetto/data-deletion/).
 

@@ -3,7 +3,7 @@ title: 'Politica sui Cookie'
 description: 'Dettagli su chiavi tecniche localStorage/sessionStorage, analytics cookieless e cookie facoltativi opt-in su tommasoscalici.dev.'
 ---
 
-Ultimo aggiornamento: 13 Dicembre 2026
+Ultimo aggiornamento: 22 Dicembre 2026
 
 La presente Cookie Policy spiega come **tommasoscalici.dev** utilizza l’archiviazione locale del browser (`localStorage` / `sessionStorage`), gli analytics cookieless e i cookie facoltativi.
 

@@ -3,7 +3,7 @@ title: 'Tax Code by Tommaso Scalici - Terms of Service'
 description: 'Terms of Service and legal conditions for using the Tax Code by Tommaso Scalici application.'
 ---
 
-<p class="text-sm text-muted">Last updated: November 6, 2026</p>
+<p class="text-sm text-muted">Last updated: December 22, 2026</p>
 
 Welcome to **Tax Code by Tommaso Scalici** (the "App"), developed and maintained by **Tommaso Scalici** ("Developer", "we", "us", or "our").
 
@@ -47,7 +47,7 @@ When using the App, you agree **not** to:
 
 ## 4. User Accounts, Guest Mode, and Cloud Synchronization
 
-- **Guest Mode (Pure Guest Mode):** You may use all core calculation and local storage features 100% locally without creating an account or transmitting authentication tokens to Firebase. All data remains exclusively on your device.
+- **Guest Mode:** You may use all core calculation and local storage features 100% locally without creating an account or sending data to external servers. All data remains exclusively on your device.
 - **Requirements for Advanced Features (Google Sign-In):** Advanced features, including **Smart Document Scanning (AI OCR)** and multi-device **Cloud Synchronization** (Android & Wear OS), require authentication using a Google Account (Google OAuth 2.0). You are responsible for safeguarding the security and access credentials of your Google Account.
 - **Data Reconciliation:** When transitioning from Guest Mode to sign-in with a Google Account, tax codes saved locally on your device are securely, automatically, and non-destructively reconciled and transferred to your private cloud database.
 - **Account Termination & Data Removal:** You may stop using the cloud synchronization service and delete your account and all associated cloud data at any time via the in-app deletion button (**Settings → Delete Account**) or by consulting our [Data Deletion Instructions](/apps/taxcode/data-deletion/).

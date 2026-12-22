@@ -58,10 +58,14 @@ describe('taxcode data configuration', () => {
         }
     });
 
-    it('TAX_CODE_STRINGS avoids GEAP terminology and closes OAuth scope parentheses in Italian', () => {
+    it('TAX_CODE_STRINGS avoids GEAP terminology and internal implementation jargon', () => {
         const serialized = JSON.stringify(TAX_CODE_STRINGS);
         expect(serialized).not.toMatch(/\bgeap\b/i);
         expect(serialized).not.toMatch(/Gemini Enterprise Agent Platform/i);
-        expect(TAX_CODE_STRINGS.oauth.p2Part2.it.startsWith(')')).toBe(true);
+        expect(serialized).not.toMatch(/\bopenid\b/i);
+        expect(serialized).not.toMatch(/Hive CE/i);
+        expect(serialized).not.toMatch(/Flutter 3\./i);
+        expect(TAX_CODE_STRINGS.oauth.p2Text.en.trim().length).toBeGreaterThan(0);
+        expect(TAX_CODE_STRINGS.oauth.p2Text.it.trim().length).toBeGreaterThan(0);
     });
 });

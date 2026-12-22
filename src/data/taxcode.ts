@@ -46,7 +46,7 @@ export const TAX_CODE_STRINGS = {
         badges: {
             android: 'Android',
             wearOs: 'Wear OS',
-            flutter: 'Flutter 3.50+',
+            flutter: 'Flutter',
             offlineFirst: 'Offline-First',
         },
         appNamePrefix: 'Tax Code',
@@ -119,7 +119,7 @@ export const TAX_CODE_STRINGS = {
                 },
                 description: {
                     en: 'Dedicated smartwatch companion featuring smooth rotary crown navigation, tap-to-toggle 1D/2D optical codes, adaptive layouts, and automatic screen brightness boost for laser scanners.',
-                    it: 'App per smartwatch con scorrimento fluido tramite ghiera rotante (rotary input), gesture swipe-to-dismiss, commutazione rapida codice a barre/QR e incremento automatico della luminosità.',
+                    it: 'App per smartwatch con scorrimento fluido tramite ghiera rotante, gesture rapide, passaggio immediato tra codice a barre e QR e incremento automatico della luminosità.',
                 },
             },
             {
@@ -129,8 +129,8 @@ export const TAX_CODE_STRINGS = {
                     it: 'Sincronizzazione Cloud e Modalità Ospite',
                 },
                 description: {
-                    en: 'Use 100% anonymously in offline Guest Mode with Hive CE local storage, or sign in with Google to synchronize your cards seamlessly across your phone and smartwatch via Cloud Firestore.',
-                    it: 'Utilizzabile in modo 100% anonimo in Modalità Ospite con storage locale Hive CE, oppure con Google Sign-In per sincronizzare le tessere tra smartphone e smartwatch tramite Cloud Firestore.',
+                    en: 'Use 100% anonymously in offline Guest Mode with local on-device storage, or sign in with Google to synchronize your cards seamlessly across your phone and smartwatch.',
+                    it: 'Utilizzabile in modo 100% anonimo in Modalità Ospite con archiviazione locale sul dispositivo, oppure con Google Sign-In per sincronizzare le tessere tra smartphone e smartwatch.',
                 },
             },
             {
@@ -167,13 +167,9 @@ export const TAX_CODE_STRINGS = {
             en: 'Cross-Device Synchronization:',
             it: 'Sincronizzazione Multi-Dispositivo:',
         },
-        p2Part1: {
-            en: 'When you choose to sign in with Google, the app accesses basic profile scopes (',
-            it: "Se scegli di accedere con Google, l'app richiede gli ambiti di profilo base (",
-        },
-        p2Part2: {
-            en: ') through Firebase Authentication. This is used strictly to authenticate your session and securely synchronize your saved tax code records across your Android and Wear OS devices via Cloud Firestore.',
-            it: ') tramite Firebase Authentication. Tali informazioni servono unicamente ad autenticare la sessione e sincronizzare in sicurezza le tue tessere su Google Cloud Firestore tra smartphone Android e smartwatch Wear OS.',
+        p2Text: {
+            en: 'When you choose to sign in with Google, the app only accesses your basic Google account details (name, email address, and profile picture). This is used strictly to verify your identity and securely synchronize your saved tax code cards across your Android and Wear OS devices.',
+            it: 'Se scegli di accedere con Google, l’app utilizza solo i dati base del tuo account (nome, indirizzo email e immagine del profilo). Queste informazioni servono unicamente ad autenticare la tua sessione e sincronizzare in sicurezza le tue tessere tra smartphone Android e smartwatch Wear OS.',
         },
         p3Label: {
             en: 'Zero Commercialization & Limited Use:',
@@ -273,8 +269,8 @@ export const TAX_CODE_STRINGS = {
                     it: 'Posso usare l’app senza accedere con Google?',
                 },
                 answer: {
-                    en: 'Yes. In Guest Mode, Tax Code runs 100% offline using local Hive CE storage on your device without any account. Google Sign-In is completely optional and only used if you want cross-device Cloud Firestore synchronization.',
-                    it: 'Sì. In Modalità Ospite, Tax Code funziona al 100% offline salvando le tessere nello storage locale Hive CE sul dispositivo senza alcun account. Google Sign-In è facoltativo e serve solo per sincronizzare le tessere tra dispositivi via Cloud Firestore.',
+                    en: 'Yes. In Guest Mode, Tax Code runs 100% offline using local storage on your device without any account. Google Sign-In is completely optional and only used if you want cross-device cloud synchronization or AI document scanning.',
+                    it: 'Sì. In Modalità Ospite, Tax Code funziona al 100% offline salvando le tessere nella memoria locale del dispositivo senza alcun account. Google Sign-In è facoltativo e serve solo per sincronizzare le tessere tra dispositivi o usare la scansione documenti con AI.',
                 },
             },
             {

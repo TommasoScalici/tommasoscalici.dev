@@ -3,7 +3,7 @@ title: 'Privacy Policy'
 description: 'GDPR Art. 13 Privacy Policy for tommasoscalici.dev detailing data processing, legal bases, retention, and user rights.'
 ---
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 This Privacy Policy describes how personal data is processed when you visit **tommasoscalici.dev** in accordance with Regulation (EU) 2016/679 (**GDPR**).
 
@@ -20,7 +20,7 @@ Email: [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 ## 3. Optional Analytics & Marketing Tools (Opt-In Only)
 
-All non-essential tracking tools are **disabled by default** and never trigger pre-consent network connections (`preconnect` / `dns-prefetch` are omitted):
+All non-essential tracking tools are **disabled by default** and never initiate connections to third-party services before you grant consent:
 
 - **Google Analytics 4 (GA4):** Loaded **only** if you explicitly grant **Analytics** consent. Configured with Google Signals disabled, ad personalization disabled, and restricted data processing enabled.
 - **Meta Pixel (Facebook) & TikTok Pixel:** Loaded **exclusively** on dedicated Spotify playlist landing pages (`/prog`, `/lofi`, `/jrpg`) and **only** if you explicitly grant **Marketing** consent. They are completely disabled on the main portfolio, `/uses/`, and `/apps/*` pages.
@@ -42,7 +42,7 @@ Some service providers (Cloudflare Inc., Google LLC, Meta Platforms Inc., TikTok
 
 ## 7. Consent Withdrawal & Cookie Management (Art. 7(3))
 
-You can modify or withdraw your consent at any time via the **Cookie Preferences** button in the footer or the cookie icon in the header. When consent is revoked, optional scripts stop immediately and any previously set analytics/marketing cookies (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) and `sessionStorage.traffic_origin` are cleared automatically.
+You can modify or withdraw your consent at any time via the **Cookie Preferences** button in the footer or the cookie icon in the header. When consent is revoked, optional scripts stop immediately and any previously set analytics/marketing cookies (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) and related session attribution data are cleared automatically.
 
 For full details on storage keys and cookies, see the [Cookie Policy](/cookie-policy/).
 

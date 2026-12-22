@@ -3,6 +3,8 @@ title: 'Tax Code by Tommaso Scalici - Istruzioni per la Cancellazione dei Dati'
 description: "Istruzioni dettagliate per l'eliminazione dell'account e di tutti i dati sincronizzati per l'app Tax Code by Tommaso Scalici."
 ---
 
+<p class="text-sm text-muted">Ultimo aggiornamento: 22 Dicembre 2026</p>
+
 Se desideri cancellare il tuo account e tutti i dati cloud associati all'app **Tax Code by Tommaso Scalici**, segui le procedure descritte di seguito:
 
 ## Opzione 1: Eliminazione Account Diretta dall'App (Immediata e Automatica)

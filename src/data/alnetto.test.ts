@@ -61,21 +61,32 @@ describe('alnetto data configuration', () => {
         }
     });
 
-    it('enforces v1.12.0 truthfulness guardrails (never claims SQLCipher or AES-256, documents .xlsx and pro_waitlist)', () => {
+    it('enforces truthfulness and plain-language guardrails (never claims SQLCipher/AES-256, avoids hardcoded versions/internal DB paths, documents .xlsx and waitlist)', () => {
         const serializedApp = JSON.stringify(ALNETTO_APP);
         expect(serializedApp).not.toMatch(/sqlcipher/i);
         expect(serializedApp).not.toMatch(/aes-?256/i);
+        expect(serializedApp).not.toMatch(/\bv1\.\d+/i);
+        expect(serializedApp).not.toMatch(/pro_waitlist/i);
+        expect(serializedApp).not.toMatch(/users\/\{uid\}/i);
+        expect(serializedApp).not.toMatch(/allowBackup=/i);
+        expect(serializedApp).not.toMatch(/europe-west1/i);
         expect(serializedApp).toContain('.xlsx');
-        expect(serializedApp).toContain('pro_waitlist');
+        expect(serializedApp).toMatch(/waitlist/i);
 
         for (const relPath of legalFiles) {
             const content = readFileSync(resolve(process.cwd(), relPath), 'utf8');
             expect(content).not.toMatch(/sqlcipher/i);
             expect(content).not.toMatch(/aes-?256/i);
+            expect(content).not.toMatch(/\bv1\.\d+/i);
+            expect(content).not.toMatch(/pro_waitlist/i);
+            expect(content).not.toMatch(/users\/\{uid\}/i);
+            expect(content).not.toMatch(/allowBackup=/i);
+            expect(content).not.toMatch(/request\.auth\.uid/i);
+            expect(content).not.toMatch(/europe-west1/i);
             expect(content).toMatch(/2026/);
             if (!relPath.includes('terms-of-service')) {
                 expect(content).toContain('.xlsx');
-                expect(content).toContain('pro_waitlist');
+                expect(content).toMatch(/waitlist|lista d’attesa/i);
             }
         }
     });
