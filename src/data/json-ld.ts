@@ -337,6 +337,8 @@ const getSoftwareApplicationsSchema = (origin: string) => [
         description:
             'Privacy-first, local-first Android budgeting app for Safe to Spend ("Al Netto per te") calculations, Accrual vs Monthly Cashflow views, 12-month projections, and JSON/CSV/XLSX export without open-banking credentials.',
         url: `${origin}/apps/alnetto/`,
+        downloadUrl: 'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
+        installUrl: 'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
         applicationCategory: 'FinanceApplication',
         operatingSystem: 'Android',
         inLanguage: ['en', 'it'],

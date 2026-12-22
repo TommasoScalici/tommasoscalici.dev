@@ -9,7 +9,7 @@
         "it": "Monorepo modulare Dart Pub Workspace con analisi statica custom, matematica in centesimi interi e Drift SQLite"
     },
     "category": "mobile-product",
-    "status": "private-beta",
+    "status": "live",
     "timeframe": "2025–Present",
     "role": {
         "en": "Creator & Sole Product Engineer",
@@ -44,8 +44,8 @@
                 "it": "Plugin Analyzer Statico Custom (alnetto_lints)"
             },
             "detail": {
-                "en": "Authored custom Dart lint rules to enforce layer isolation, immutability, and domain invariants automatically inside CI and the IDE.",
-                "it": "Sviluppo di regole lint Dart personalizzate per imporre automaticamente isolamento tra layer, immutabilità e invarianti di dominio in CI e nell’IDE."
+                "en": "Authored 23 custom Dart AST lint rules (including domain_purity_guard, no_double_for_money, and no_mutable_controller_state) to enforce layer isolation, immutability, design tokens, and domain invariants automatically inside CI and the IDE.",
+                "it": "Sviluppo di 23 regole lint AST Dart personalizzate (tra cui domain_purity_guard, no_double_for_money e no_mutable_controller_state) per imporre automaticamente isolamento tra layer, immutabilità, design token e invarianti di dominio in CI e nell’IDE."
             }
         },
         {
@@ -69,8 +69,8 @@
             "it": "Confini tra package netti che consentono unit test rapidi sulle regole finanziarie in Dart puro senza dipendenze UI."
         },
         {
-            "en": "Currently in Private Beta (v1.12.0) on Google Play internal testing track ahead of public release.",
-            "it": "Attualmente in Private Beta (v1.12.0) su canale di test interno Google Play in preparazione al lancio pubblico."
+            "en": "Published live on Google Play (v1.12.0) with automated WCAG 2.1 AA accessibility checks across all 10 screens and 200% text-scaling smoke tests in CI.",
+            "it": "Pubblicata live su Google Play (v1.12.0) con verifiche automatiche di accessibilità WCAG 2.1 AA su tutte le 10 schermate e smoke test di scaling testo al 200% in CI."
         }
     ],
     "stack": [
@@ -84,5 +84,6 @@
         "Firebase (EU)"
     ],
     "repoUrl": "https://github.com/TommasoScalici/alnetto",
+    "liveUrl": "https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto",
     "appPageUrl": "/apps/alnetto/"
 }

@@ -205,6 +205,12 @@ describe('json-ld', () => {
             const alNetto = appNodes.find((app) => app.name === 'AlNetto');
             expect(alNetto).toBeDefined();
             expect(alNetto?.url).toBe('https://tommasoscalici.dev/apps/alnetto/');
+            expect(alNetto?.downloadUrl).toBe(
+                'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
+            );
+            expect(alNetto?.installUrl).toBe(
+                'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
+            );
             expect(alNetto?.softwareVersion).toBe('1.12.0');
             expect((alNetto?.author as Record<string, string>)['@id']).toBe(
                 'https://tommasoscalici.dev/#person',
