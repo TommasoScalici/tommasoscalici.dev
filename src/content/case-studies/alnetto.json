@@ -16,8 +16,8 @@
         "it": "Creatore & Product Engineer Unico"
     },
     "summary": {
-        "en": "Architected a privacy-first Android personal finance engine (v1.12.0) structured as a multi-package Dart Pub Workspace with a custom analyzer plugin (alnetto_lints), integer-cents domain arithmetic, Drift SQLite storage, and optional EU GDPR Firebase sync.",
-        "it": "Motore Android privacy-first per la finanza personale (v1.12.0) strutturato come Dart Pub Workspace multi-package con plugin analyzer custom (alnetto_lints), aritmetica di dominio in centesimi interi, persistenza Drift SQLite e sync Firebase UE opzionale."
+        "en": "Architected a privacy-first Android personal finance engine structured as a multi-package Dart Pub Workspace with a custom analyzer plugin (alnetto_lints), integer-cents domain arithmetic, Drift SQLite storage, and optional EU GDPR Firebase sync.",
+        "it": "Motore Android privacy-first per la finanza personale strutturato come Dart Pub Workspace multi-package con plugin analyzer custom (alnetto_lints), aritmetica di dominio in centesimi interi, persistenza Drift SQLite e sync Firebase UE opzionale."
     },
     "challenge": {
         "en": "Most budgeting apps force users to connect open-banking credentials, rely on floating-point rounding that drifts over 12-month projections, and mix UI state with financial rules. AlNetto was built to compute an exact Safe-to-Spend figure offline without touching bank APIs.",
@@ -44,8 +44,8 @@
                 "it": "Plugin Analyzer Statico Custom (alnetto_lints)"
             },
             "detail": {
-                "en": "Authored 23 custom Dart AST lint rules (including domain_purity_guard, no_double_for_money, and no_mutable_controller_state) to enforce layer isolation, immutability, design tokens, and domain invariants automatically inside CI and the IDE.",
-                "it": "Sviluppo di 23 regole lint AST Dart personalizzate (tra cui domain_purity_guard, no_double_for_money e no_mutable_controller_state) per imporre automaticamente isolamento tra layer, immutabilità, design token e invarianti di dominio in CI e nell’IDE."
+                "en": "Authored custom Dart AST lint rules (including domain_purity_guard, no_double_for_money, and no_mutable_controller_state) to enforce layer isolation, immutability, design tokens, and domain invariants automatically inside CI and the IDE.",
+                "it": "Sviluppo di regole lint AST Dart personalizzate (tra cui domain_purity_guard, no_double_for_money e no_mutable_controller_state) per imporre automaticamente isolamento tra layer, immutabilità, design token e invarianti di dominio in CI e nell’IDE."
             }
         },
         {
@@ -69,8 +69,8 @@
             "it": "Confini tra package netti che consentono unit test rapidi sulle regole finanziarie in Dart puro senza dipendenze UI."
         },
         {
-            "en": "Published live on Google Play (v1.12.0) with automated WCAG 2.1 AA accessibility checks across all 10 screens and 200% text-scaling smoke tests in CI.",
-            "it": "Pubblicata live su Google Play (v1.12.0) con verifiche automatiche di accessibilità WCAG 2.1 AA su tutte le 10 schermate e smoke test di scaling testo al 200% in CI."
+            "en": "Published live on Google Play with automated WCAG 2.1 AA accessibility checks across all app screens and 200% text-scaling smoke tests in CI.",
+            "it": "Pubblicata live su Google Play con verifiche automatiche di accessibilità WCAG 2.1 AA su tutte le schermate dell’app e smoke test di scaling testo al 200% in CI."
         }
     ],
     "stack": [

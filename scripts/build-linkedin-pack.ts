@@ -22,7 +22,6 @@ interface ResumeProjectItem {
     readonly tagline: string;
     readonly platform: string;
     readonly status: string;
-    readonly version: string;
     readonly summary: string;
     readonly metrics?: readonly { readonly value: string; readonly label: string }[];
     readonly stack: readonly string[];
@@ -222,7 +221,7 @@ async function main(): Promise<void> {
             const metricsStr = p.metrics
                 ? ` [${p.metrics.map((m) => `${m.value} ${m.label}`).join(' · ')}]`
                 : '';
-            return `- **${p.name} (${p.platform}, ${p.status} ${p.version})**${metricsStr}: ${p.summary}`;
+            return `- **${p.name} (${p.platform}, ${p.status})**${metricsStr}: ${p.summary}`;
         })
         .join('\n');
 

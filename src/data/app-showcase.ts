@@ -61,8 +61,7 @@ export interface AppShowcaseData {
         readonly p1Label: LocalizedText;
         readonly p1Text: LocalizedText;
         readonly p2Label: LocalizedText;
-        readonly p2Part1: LocalizedText;
-        readonly p2Part2: LocalizedText;
+        readonly p2Text: LocalizedText;
         readonly p3Label: LocalizedText;
         readonly p3Part1: LocalizedText;
         readonly policyLinkText: string;

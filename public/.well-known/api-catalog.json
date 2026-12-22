@@ -15,7 +15,7 @@
         {
             "path": "/projects/",
             "method": "GET",
-            "description": "Software products, 4 bilingual engineering case studies (/projects/<slug>/), and core engineering domains (/it/projects/ in Italian)."
+            "description": "Software products, bilingual engineering case studies (/projects/<slug>/), and core engineering domains (/it/projects/ in Italian)."
         },
         {
             "path": "/cv/",
@@ -45,7 +45,7 @@
         {
             "path": "/apps/alnetto/",
             "method": "GET",
-            "description": "AlNetto v1.12.0 privacy-first Android budgeting app page and legal docs (/it/apps/alnetto/ in Italian)."
+            "description": "AlNetto privacy-first Android budgeting app page and legal docs (/it/apps/alnetto/ in Italian)."
         },
         {
             "path": "/api/projects.json",

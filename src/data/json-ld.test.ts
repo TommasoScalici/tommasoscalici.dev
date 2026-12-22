@@ -211,7 +211,7 @@ describe('json-ld', () => {
             expect(alNetto?.installUrl).toBe(
                 'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
             );
-            expect(alNetto?.softwareVersion).toBe('1.12.0');
+            expect(alNetto?.softwareVersion).toBeUndefined();
             expect((alNetto?.author as Record<string, string>)['@id']).toBe(
                 'https://tommasoscalici.dev/#person',
             );

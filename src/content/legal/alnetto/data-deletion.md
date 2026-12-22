@@ -3,7 +3,7 @@ title: 'AlNetto - Data Deletion Instructions'
 description: 'Step-by-step instructions to permanently delete your AlNetto account, PRO waitlist entry, EU cloud records, and local SQLite data.'
 ---
 
-<p class="text-sm text-muted">Last updated: December 16, 2026</p>
+<p class="text-sm text-muted">Last updated: December 22, 2026</p>
 
 If you want to permanently delete your **AlNetto** account, leave the PRO waitlist, or erase your data, follow the instructions below:
 
@@ -16,9 +16,9 @@ If you want to permanently delete your **AlNetto** account, leave the PRO waitli
 Upon confirmation (this operation is irreversible; export a manual backup in **JSON, CSV, or `.xlsx`** beforehand if you wish to keep a copy):
 
 - Your Google session is signed out and your Firebase Authentication account is permanently deleted.
-- Your user profile and all synchronized records in **`users/{uid}`** on **Google Cloud Firestore (`europe-west1`)** are permanently erased.
-- Any AlNetto PRO waitlist registration in **`pro_waitlist/{uid}`** (`europe-west1`) is deleted.
-- The local Drift (SQLite) database on your device is wiped.
+- Your user profile and all synchronized records on **European Union servers (Google Cloud EU)** are permanently erased.
+- Any AlNetto PRO waitlist registration is deleted.
+- The local database on your device is wiped.
 - All scheduled local reminders are canceled and the Android Home Screen widget is cleared.
 
 ## Leaving Only the PRO Waitlist (Without Deleting Your Account)
@@ -27,7 +27,7 @@ If you only want to remove yourself from the **AlNetto PRO** waitlist while keep
 
 1. Open the **AlNetto PRO** panel inside the App.
 2. Tap **"Leave waitlist"**.
-3. Your **`pro_waitlist/{uid}`** entry in `europe-west1` is removed immediately.
+3. Your PRO waitlist registration is removed immediately.
 
 ## Option 2: Revoke Google Account Access
 
@@ -42,5 +42,5 @@ If you no longer have access to the device or app, send an email to [contact@tom
 Your request will be fulfilled within **30 days** of receipt pursuant to **Art. 12(3) GDPR**.
 
 <div class="not-prose border-primary/30 bg-primary/10 text-main mt-8 rounded-xl border p-4 text-sm leading-relaxed">
-    <strong>Guest Mode &amp; Local SQLite Data:</strong> If you use AlNetto in Guest Mode without Google Sign-In, all data stays exclusively on your device inside Android's private sandbox (with <code>allowBackup="false"</code>). Export an unencrypted manual backup (<strong>JSON, CSV, or Excel <code>.xlsx</code></strong>) first if you wish to keep a copy, then delete records inside the app or uninstall AlNetto to erase all local data.
+    <strong>Guest Mode &amp; Local Data:</strong> If you use AlNetto in Guest Mode without Google Sign-In, all data stays exclusively on your device inside Android's private app storage (with automatic cloud backups disabled). Export an unencrypted manual backup (<strong>JSON, CSV, or Excel <code>.xlsx</code></strong>) first if you wish to keep a copy, then delete records inside the app or uninstall AlNetto to erase all local data.
 </div>

@@ -16,8 +16,8 @@
         "it": "Creatore & Product Engineer Unico"
     },
     "summary": {
-        "en": "Shipped and maintained an offline-first Italian Tax Code utility on Google Play (v2.0.1) spanning Android smartphones and a Pure Flutter Wear OS companion, backed by Vertex AI Gemini Flash multimodal OCR via Firebase Cloud Functions (Node 24).",
-        "it": "Sviluppo e manutenzione end-to-end su Google Play (v2.0.1) di un’app offline-first per il Codice Fiscale su Android e smartwatch Wear OS (Pure Flutter), con OCR multimodale Vertex AI Gemini Flash su Firebase Cloud Functions (Node 24)."
+        "en": "Shipped and maintained an offline-first Italian Tax Code utility on Google Play spanning Android smartphones and a Pure Flutter Wear OS companion, backed by Vertex AI Gemini Flash multimodal OCR via Firebase Cloud Functions.",
+        "it": "Sviluppo e manutenzione end-to-end su Google Play di un’app offline-first per il Codice Fiscale su Android e smartwatch Wear OS (Pure Flutter), con OCR multimodale Vertex AI Gemini Flash su Firebase Cloud Functions."
     },
     "metrics": [
         {
@@ -47,8 +47,8 @@
         "it": "Gli utenti necessitavano di calcolo offline del Codice Fiscale e codici ottici (Codice 39/128 e QR) sia su smartphone che su smartwatch senza account obbligatori, oltre a una scansione affidabile delle tessere fisiche tramite fotocamera."
     },
     "architecture": {
-        "en": "Built on an offline-first Flutter core with Hive CE local storage and official D.M. 23/12/1976 calculation + Belfiore municipality lookup. A dedicated Pure Flutter Wear OS target shares domain models while adapting UX to rotary crown input. Document OCR runs ephemerally through Firebase Cloud Functions (Node 24) invoking Vertex AI Gemini Flash with Remote Config model/prompt tuning.",
-        "it": "Basata su un core Flutter offline-first con storage locale Hive CE, algoritmo ministeriale D.M. 23/12/1976 e database comuni Belfiore. Il target Wear OS Pure Flutter condivide i modelli di dominio adattando la UX alla ghiera rotante. L’OCR gira in modo effimero su Firebase Cloud Functions (Node 24) verso Vertex AI Gemini Flash con configurazione dinamica via Remote Config."
+        "en": "Built on an offline-first Flutter core with Hive CE local storage and official D.M. 23/12/1976 calculation + Belfiore municipality lookup. A dedicated Pure Flutter Wear OS target shares domain models while adapting UX to rotary crown input. Document OCR runs ephemerally through Firebase Cloud Functions invoking Vertex AI Gemini Flash with Remote Config model/prompt tuning.",
+        "it": "Basata su un core Flutter offline-first con storage locale Hive CE, algoritmo ministeriale D.M. 23/12/1976 e database comuni Belfiore. Il target Wear OS Pure Flutter condivide i modelli di dominio adattando la UX alla ghiera rotante. L’OCR gira in modo effimero su Firebase Cloud Functions verso Vertex AI Gemini Flash con configurazione dinamica via Remote Config."
     },
     "decisions": [
         {
@@ -57,8 +57,8 @@
                 "it": "Proxy OCR Multimodale Gemini Effimero"
             },
             "detail": {
-                "en": "Routed Health Card and ID scans through Firebase Cloud Functions (Node 24) to Vertex AI Gemini Flash with zero server-side image retention and dynamic prompt/model configuration without app redeploy.",
-                "it": "Inoltro delle scansioni tramite Firebase Cloud Functions (Node 24) verso Vertex AI Gemini Flash senza salvataggio immagini su server e con aggiornamento dinamico di modello/prompt senza redeploy."
+                "en": "Routed Health Card and ID scans through Firebase Cloud Functions to Vertex AI Gemini Flash with zero server-side image retention and dynamic prompt/model configuration without app redeploy.",
+                "it": "Inoltro delle scansioni tramite Firebase Cloud Functions verso Vertex AI Gemini Flash senza salvataggio immagini su server e con aggiornamento dinamico di modello/prompt senza redeploy."
             }
         },
         {
@@ -99,7 +99,7 @@
         "Wear OS",
         "Vertex AI",
         "Gemini Flash",
-        "Firebase Functions (Node 24)",
+        "Firebase Functions",
         "Cloud Firestore",
         "Hive CE"
     ],

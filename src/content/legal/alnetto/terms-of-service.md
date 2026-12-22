@@ -3,9 +3,9 @@ title: 'AlNetto - Terms of Service'
 description: 'Terms of Service, GNU GPL v3.0 license information, AlNetto PRO waitlist terms, trademark notice, and budgeting disclaimer for AlNetto.'
 ---
 
-<p class="text-sm text-muted">Last updated: December 16, 2026</p>
+<p class="text-sm text-muted">Last updated: December 22, 2026</p>
 
-Welcome to **AlNetto** ("the App", v1.12.0), developed and maintained by **Tommaso Scalici** ("Developer"). By installing or using the App, you agree to these Terms of Service.
+Welcome to **AlNetto** ("the App"), developed and maintained by **Tommaso Scalici** ("Developer"). By installing or using the App, you agree to these Terms of Service.
 
 <hr class="my-8 border-surface" />
 
@@ -28,8 +28,8 @@ AlNetto is a personal utility for manually tracking recurring fixed expenses, va
 
 ## 3. Guest Mode, Accounts & AlNetto PRO
 
-- **Guest Mode:** Core features operate completely offline using a local Drift (SQLite) database stored inside Android's private app sandbox (with `allowBackup="false"`), without requiring an account.
-- **AlNetto PRO (Coming Soon / Free Waitlist):** In **v1.12.0**, multi-device EU cloud synchronization and assistive AI features belong to **AlNetto PRO**, currently in Early Access via a **free waitlist** with **no active in-app purchases or Google Play Billing**.
+- **Guest Mode:** Core features operate completely offline using a local database stored inside Android's private app storage (with automatic cloud backups disabled), without requiring an account.
+- **AlNetto PRO (Coming Soon / Free Waitlist):** Multi-device EU cloud synchronization and assistive AI features belong to **AlNetto PRO**, currently in Early Access via a **free waitlist** with **no active in-app purchases or Google Play Billing**.
 - **Optional Google Sign-In:** Joining the AlNetto PRO waitlist—and future cloud synchronization—requires signing in with a Google Account. You are responsible for keeping your Google Account credentials secure.
 - **Data Removal:** You may leave the PRO waitlist anytime from the **AlNetto PRO** panel inside the App, or permanently delete your account, cloud records, and local data by following our [Data Deletion Instructions](/apps/alnetto/data-deletion/).
 

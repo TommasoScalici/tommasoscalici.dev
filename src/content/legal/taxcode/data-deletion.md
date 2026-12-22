@@ -3,6 +3,8 @@ title: 'Tax Code by Tommaso Scalici - Data Deletion Instructions'
 description: 'Step-by-step instructions on how to delete your account and all associated cloud data from Tax Code by Tommaso Scalici.'
 ---
 
+<p class="text-sm text-muted">Last updated: December 22, 2026</p>
+
 If you wish to delete your account and all associated data from **Tax Code by Tommaso Scalici**, please follow the instructions below:
 
 ## Option 1: In-App Account Deletion (Immediate & Automated)

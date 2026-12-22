@@ -3,7 +3,7 @@ title: 'Tax Code by Tommaso Scalici - Privacy Policy'
 description: 'Privacy Policy and Google API Services User Data Policy compliance for Tax Code by Tommaso Scalici.'
 ---
 
-<p class="text-sm text-muted">Last updated: November 6, 2026</p>
+<p class="text-sm text-muted">Last updated: December 22, 2026</p>
 
 This Privacy Policy describes how personal information and user data are handled by the application **Tax Code by Tommaso Scalici** (referred to as "the App", "we", "our", or "us"), developed by **Tommaso Scalici** ("Data Controller").
 
@@ -25,9 +25,9 @@ We are deeply committed to user privacy and data security. The App is designed o
 
 The App integrates **Google Sign-In** as an optional feature solely to allow users to synchronize their saved Tax Code cards across their personal devices (e.g., Android mobile phones and Wear OS smartwatches).
 
-### Google Scopes & Data Accessed
+### Google Account Data Accessed
 
-When you explicitly choose to sign in with your Google Account, the App requests access to standard authentication scopes (`openid`, `profile`, `email`) managed securely through Firebase Authentication. We collect:
+When you explicitly choose to sign in with your Google Account, the App requests only basic Google profile information managed securely through Firebase Authentication. We collect:
 
 - Your unique Google User ID (UID)
 - Your email address
@@ -42,7 +42,7 @@ When you explicitly choose to sign in with your Google Account, the App requests
 
 - **Encrypted in Transit:** All communications with Google Cloud services use secure transport protocols (HTTPS with TLS 1.3).
 - **Encrypted at Rest:** Data stored in Google Cloud Firestore is encrypted at rest using Google Cloud managed encryption keys.
-- **Strict Access Control:** Database security rules enforce that only your authenticated account (`request.auth.uid == userId`) can read, write, or delete your synchronized records.
+- **Strict Access Control:** Database security rules enforce that only your authenticated account can read, write, or delete your synchronized records.
 
 ### Google API Services User Data Policy Disclosure
 
@@ -73,11 +73,11 @@ The App includes an assistive camera scanner to recognize physical Health Cards 
 - When you use the document scanner, the image capture is transmitted over TLS directly to secure Google Cloud Functions powered by **Google Cloud AI (Gemini API)** for optical character recognition (OCR) and structured field extraction.
 - Scanned images are processed transiently in memory and are **immediately discarded**. Images are **never stored on servers** and are **never used to train machine learning models**.
 
-### C. Local Storage and Guest Mode (Hive CE - Pure Guest Mode)
+### C. Local Storage and Guest Mode
 
-The App implements a **Pure Guest Mode** that operates 100% locally: no anonymous accounts are created in Firebase, and no authentication tokens or device identifiers are sent to external servers. Saved tax codes and preferences remain stored strictly in local on-device storage using Hive CE, under your exclusive physical control.
+The App implements a **Guest Mode** that operates 100% locally: no accounts are created, and no device identifiers are sent to external servers. Saved tax codes and preferences remain stored strictly in local on-device storage, under your exclusive physical control.
 
-- **Requirements for Advanced Features:** **Smart Document Scanning (AI OCR)** and multi-device **Cloud Synchronization** are advanced features that require authentication via a Google Account (Google OAuth 2.0).
+- **Requirements for Advanced Features:** **Smart Document Scanning (AI OCR)** and multi-device **Cloud Synchronization** are advanced features that require authentication via a Google Account.
 - **Data Reconciliation and Safe Migration:** When transitioning from Guest Mode to a Google Account, cards saved locally on the device are automatically, securely, and non-destructively reconciled and transferred to your private cloud database in Google Cloud Firestore.
 
 ### D. Google Gemini Integration and Voice Commands (Android AppFunctions)
@@ -104,7 +104,7 @@ The processing of personal data is carried out in compliance with the General Da
 We believe in complete data ownership and user control:
 
 - **Data Retention Period:** Your synchronized data is retained in Cloud Firestore only for as long as your account remains active.
-- **In-App Account Deletion & Cascading Server-Side Deletion:** You can permanently delete your account and all associated cloud data at any time directly within the app under **Settings → Delete Account**. This action automatically invokes a secure server-side trigger (Firebase Cloud Functions) that irreversibly deletes your user record and all associated subcollections of saved cards in Google Cloud Firestore in a cascading manner.
+- **In-App Account Deletion:** You can permanently delete your account and all associated cloud data at any time directly within the app under **Settings → Delete Account**. This action automatically triggers an automated server-side deletion process that irreversibly erases your user account and all synchronized tax code cards from Google Cloud Firestore.
 - **Web Data Deletion Guide:** For step-by-step instructions or deletion requests, please refer to our dedicated [Data Deletion Instructions](/apps/taxcode/data-deletion/) page.
 - **Revoking Google Permissions:** You can revoke the App's access to your Google Account at any time through your [Google Account Permissions Settings](https://myaccount.google.com/permissions).
 

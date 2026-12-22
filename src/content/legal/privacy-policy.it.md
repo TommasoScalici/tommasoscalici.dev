@@ -3,7 +3,7 @@ title: 'Informativa sulla Privacy'
 description: 'Informativa sulla Privacy ai sensi dell’Art. 13 GDPR per tommasoscalici.dev: finalità, basi giuridiche, conservazione e diritti.'
 ---
 
-Ultimo aggiornamento: 21 Dicembre 2026
+Ultimo aggiornamento: 22 Dicembre 2026
 
 La presente informativa descrive come vengono trattati i dati personali su **tommasoscalici.dev** ai sensi del Regolamento (UE) 2016/679 (**GDPR**).
 
@@ -20,7 +20,7 @@ Email: [contact@tommasoscalici.dev](mailto:contact@tommasoscalici.dev)
 
 ## 3. Strumenti Analitici e Marketing Facoltativi (Solo Opt-In)
 
-Tutti gli strumenti non essenziali sono **disattivati di default** e non effettuano connessioni preventive pre-consenso (`preconnect` e `dns-prefetch` rimossi):
+Tutti gli strumenti non essenziali sono **disattivati di default** e non avviano connessioni verso servizi terzi prima del consenso:
 
 - **Google Analytics 4 (GA4):** Caricato **solo** previo consenso esplicito agli **Analitici**. Configurato con Google Signals disattivati, personalizzazione annunci disattivata e _restricted data processing_ attivo.
 - **Meta Pixel (Facebook) e TikTok Pixel:** Attivi **esclusivamente** sulle landing musicali Spotify (`/prog`, `/lofi`, `/jrpg`) e **solo** previo consenso esplicito **Marketing**. Sono completamente disabilitati sul portfolio principale, `/uses/` e `/apps/*`.
@@ -42,7 +42,7 @@ Alcuni fornitori (Cloudflare Inc., Google LLC, Meta Platforms Inc., TikTok) poss
 
 ## 7. Revoca del Consenso e Gestione Cookie (Art. 7(3))
 
-Puoi modificare o revocare il consenso in qualsiasi momento tramite il pulsante **Preferenze Cookie** nel footer o l’icona cookie nell’header. Alla revoca, gli script opzionali vengono arrestati e i cookie di tracciamento eventualmente impostati (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) insieme a `sessionStorage.traffic_origin` vengono rimossi automaticamente.
+Puoi modificare o revocare il consenso in qualsiasi momento tramite il pulsante **Preferenze Cookie** nel footer o l’icona cookie nell’header. Alla revoca, gli script opzionali vengono arrestati e i cookie di tracciamento eventualmente impostati (`_ga*`, `_gid`, `_gat`, `_fbp`, `_fbc`, `_ttp`, `_tt_enable_cookie`) e i relativi dati tecnici di sessione vengono rimossi automaticamente.
 
 Per l’elenco completo delle chiavi tecniche e dei cookie consulta la [Cookie Policy](/it/cookie-policy/).
 
