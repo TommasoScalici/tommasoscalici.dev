@@ -164,8 +164,8 @@ export const careerSnapshot: readonly CareerMilestone[] = [
             it: 'Google Play & Wear OS',
         },
         summary: {
-            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS, 5.6k+ organic installs) and AlNetto (local-first Safe to Spend budgeting engine in Private Beta).',
-            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (live su Android & Wear OS, oltre 5.6k installazioni organiche) e AlNetto (motore local-first per spese fisse e "Al Netto per te" in Private Beta).',
+            en: 'Independent privacy-first mobile products: Tax Code by Tommaso Scalici (live on Android & Wear OS, 5.6k+ organic installs) and AlNetto (live on Google Play — local-first Safe to Spend budgeting engine).',
+            it: 'Prodotti mobile indipendenti privacy-first: Tax Code by Tommaso Scalici (live su Android & Wear OS, oltre 5.6k installazioni organiche) e AlNetto (live su Google Play — motore local-first per spese fisse e "Al Netto per te").',
         },
         accent: 'primary',
     },

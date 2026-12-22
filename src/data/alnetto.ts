@@ -1,6 +1,8 @@
 import type { AppShowcaseData } from './app-showcase';
 
 export const ALNETTO_CONFIG = {
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
+    repoUrl: 'https://github.com/TommasoScalici/alnetto',
     supportEmail: 'contact@tommasoscalici.dev',
     developerName: 'Tommaso Scalici',
     googleUserPolicyUrl: 'https://developers.google.com/terms/api-services-user-data-policy',
@@ -8,7 +10,9 @@ export const ALNETTO_CONFIG = {
 
 export const ALNETTO_APP: AppShowcaseData = {
     slug: 'alnetto',
-    status: 'coming-soon',
+    status: 'live',
+    playStoreUrl: ALNETTO_CONFIG.playStoreUrl,
+    repoUrl: ALNETTO_CONFIG.repoUrl,
     supportEmail: ALNETTO_CONFIG.supportEmail,
     developerName: ALNETTO_CONFIG.developerName,
     googleUserPolicyUrl: ALNETTO_CONFIG.googleUserPolicyUrl,
@@ -24,8 +28,8 @@ export const ALNETTO_APP: AppShowcaseData = {
     },
     hero: {
         statusLabel: {
-            en: 'v1.12.0 · Coming Soon',
-            it: 'v1.12.0 · In Arrivo',
+            en: 'v1.12.0 · Live on Google Play',
+            it: 'v1.12.0 · Live su Google Play',
         },
         badges: [
             { icon: 'lucide:smartphone', label: 'Android', accent: 'primary' },
@@ -38,9 +42,13 @@ export const ALNETTO_APP: AppShowcaseData = {
             en: 'A privacy-first, local-first Android application to calculate your real Safe to Spend ("Al Netto per te") across 8 spending pillars, switch between Accrual and Monthly Cashflow views, and project 12-month cashflow—with zero open-banking credentials.',
             it: 'Un’applicazione Android privacy-first e local-first per calcolare il tuo vero "Al Netto per te" su 8 pilastri di spesa, alternare vista Spalmato (Competenza) e Cassa Mese (Liquidità) e proiettare i flussi a 12 mesi, senza credenziali bancarie.',
         },
-        ctaComingSoon: {
-            en: 'Internal Testing (v1.12.0) — Coming Soon on Google Play',
-            it: 'Testing Interno (v1.12.0) — Presto su Google Play',
+        ctaPlayStore: {
+            en: 'Get on Google Play',
+            it: 'Disponibile su Google Play',
+        },
+        ctaGitHub: {
+            en: 'View on GitHub',
+            it: 'Codice su GitHub',
         },
         disclaimer: {
             en: 'Personal manual budgeting utility. No open-banking connections or financial aggregators; does not constitute financial, accounting, tax, or legal advice.',

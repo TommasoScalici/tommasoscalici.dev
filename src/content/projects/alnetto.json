@@ -6,7 +6,9 @@
     },
     "techStack": ["Flutter", "Dart", "Android", "Riverpod", "Drift SQLite", "Firebase"],
     "featured": true,
-    "status": "coming-soon",
+    "status": "live",
     "order": 2,
+    "repoUrl": "https://github.com/TommasoScalici/alnetto",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto",
     "demoUrl": "/apps/alnetto/"
 }

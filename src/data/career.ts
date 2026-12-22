@@ -216,14 +216,15 @@ export const selectedProducts: readonly SelectedProductEntry[] = [
             it: 'Motore di Finanza Personale Privacy-First',
         },
         platform: 'Android',
-        status: 'private-beta',
-        version: 'v1.12',
+        status: 'live',
+        version: 'v1.12.0',
         summary: {
             en: 'Architected a modular Dart Pub Workspace monorepo (alnetto_domain, alnetto_data, alnetto_design_system) with a custom static analyzer plugin (alnetto_lints), integer minor-unit financial math, Drift SQLite persistence, and optional EU GDPR-compliant Firebase sync.',
             it: 'Monorepo modulare Dart Pub Workspace (alnetto_domain, alnetto_data, alnetto_design_system) con plugin di analisi statica custom (alnetto_lints), aritmetica finanziaria in centesimi interi, persistenza Drift SQLite e sync Firebase UE opzionale conforme al GDPR.',
         },
         stack: ['Flutter', 'Dart', 'Dart Pub Workspace', 'Riverpod', 'Drift SQLite', 'Firebase'],
         repoUrl: 'https://github.com/TommasoScalici/alnetto',
+        liveUrl: 'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
         caseStudySlug: 'alnetto',
     },
     {

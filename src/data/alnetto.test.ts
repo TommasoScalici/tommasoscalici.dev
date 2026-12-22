@@ -21,13 +21,18 @@ describe('alnetto data configuration', () => {
         expect(ALNETTO_CONFIG.developerName).toBe('Tommaso Scalici');
     });
 
-    it('exposes clean app identity and coming-soon status without external store links yet', () => {
+    it('exposes clean app identity and live Google Play & GitHub links', () => {
         expect(ALNETTO_APP.slug).toBe('alnetto');
-        expect(ALNETTO_APP.status).toBe('coming-soon');
+        expect(ALNETTO_APP.status).toBe('live');
         expect(ALNETTO_APP.hero.appNamePrefix).toBe('AlNetto');
         expect(ALNETTO_APP.hero.appNameSuffix).toBeUndefined();
-        expect(ALNETTO_APP.playStoreUrl).toBeUndefined();
-        expect(ALNETTO_APP.repoUrl).toBeUndefined();
+        expect(ALNETTO_APP.playStoreUrl).toBe(
+            'https://play.google.com/store/apps/details?id=dev.tommasoscalici.alnetto',
+        );
+        expect(ALNETTO_APP.repoUrl).toBe('https://github.com/TommasoScalici/alnetto');
+        expect(ALNETTO_APP.hero.ctaPlayStore).toBeDefined();
+        expect(ALNETTO_APP.hero.ctaGitHub).toBeDefined();
+        expect(ALNETTO_APP.hero.ctaComingSoon).toBeUndefined();
     });
 
     it('provides complete bilingual SEO, feature, accessibility, and legal definitions', () => {
