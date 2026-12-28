@@ -408,7 +408,6 @@ const groups = [
         matchesCommandQuery,
         type SearchableCommand,
     } from '../../lib/command-palette';
-    import { toggleTheme } from '../../lib/theme';
 
     class CommandPalette extends HTMLElement {
         #dialog: HTMLDialogElement | null = null;
@@ -627,7 +626,7 @@ const groups = [
 
             if (action === 'toggle-theme') {
                 e.preventDefault();
-                toggleTheme();
+                window.__toggleTheme?.();
                 this.#dialog?.close();
                 return;
             }

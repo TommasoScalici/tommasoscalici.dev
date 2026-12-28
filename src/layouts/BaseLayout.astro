@@ -1,7 +1,8 @@
 ---
-import '@fontsource-variable/inter';
+import '../styles/fonts-inter.css';
 import '../styles/global.css';
 
+import interLatinWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import {
     ENABLE_FACEBOOK_PIXEL,
     ENABLE_TIKTOK_PIXEL,
@@ -39,6 +40,8 @@ const {
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
+
+        <link rel="preload" as="font" type="font/woff2" href={interLatinWoff2} crossorigin />
 
         <AnalyticsHead
             gaId={gaId}

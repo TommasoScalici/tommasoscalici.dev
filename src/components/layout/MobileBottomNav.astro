@@ -154,8 +154,6 @@ const isUsesActive = activeNavKey === 'uses';
 </mobile-bottom-nav>
 
 <script>
-    import { toggleTheme } from '../../lib/theme';
-
     class MobileBottomNav extends HTMLElement {
         #dialog: HTMLDialogElement | null = null;
         #moreTrigger: HTMLButtonElement | null = null;
@@ -297,7 +295,7 @@ const isUsesActive = activeNavKey === 'uses';
         };
 
         #handleTheme = () => {
-            toggleTheme();
+            window.__toggleTheme?.();
         };
 
         #handleLangSwitch = (e: MouseEvent) => {

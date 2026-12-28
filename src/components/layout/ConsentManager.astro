@@ -45,11 +45,11 @@
 
             if (typeof window.gtag === 'function') {
                 window.gtag('consent', 'update', gtagPayload);
-                if (prefs.analytics) {
+                if (prefs.analytics && isUpdate) {
                     if (typeof window.__loadGaScript === 'function') {
                         window.__loadGaScript();
                     }
-                    if (isUpdate) window.gtag('event', 'page_view');
+                    window.gtag('event', 'page_view');
                 }
             }
 
@@ -60,10 +60,12 @@
                     } else {
                         window.fbq('consent', 'grant');
                     }
-                    if (typeof window.__loadFbPixel === 'function') {
-                        window.__loadFbPixel();
+                    if (isUpdate) {
+                        if (typeof window.__loadFbPixel === 'function') {
+                            window.__loadFbPixel();
+                        }
+                        window.fbq('track', 'PageView');
                     }
-                    if (isUpdate) window.fbq('track', 'PageView');
                 } else if (window.__fbPixelInitialized) {
                     window.fbq('consent', 'revoke');
                 }

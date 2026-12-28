@@ -31,5 +31,6 @@ interface Window {
     };
     __loadFbPixel?: () => Promise<boolean>;
     __loadGaScript?: () => void;
+    __toggleTheme?: () => 'dark' | 'light';
     __trafficOrigin?: 'meta' | 'tiktok';
 }

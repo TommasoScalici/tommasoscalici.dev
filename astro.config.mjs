@@ -67,7 +67,7 @@ export default defineConfig({
     output: 'static',
     build: {
         format: 'directory',
-        inlineStylesheets: 'auto',
+        inlineStylesheets: 'always',
     },
     i18n: {
         defaultLocale: 'en',
