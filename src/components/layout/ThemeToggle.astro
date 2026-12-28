@@ -20,8 +20,6 @@ const { ariaLabel = 'Toggle Theme' } = Astro.props;
 </theme-toggle>
 
 <script>
-    import { toggleTheme } from '../../lib/theme';
-
     class ThemeToggle extends HTMLElement {
         #button: HTMLButtonElement | null = null;
 
@@ -40,7 +38,7 @@ const { ariaLabel = 'Toggle Theme' } = Astro.props;
 
         #handleClick = (e: MouseEvent) => {
             e.preventDefault();
-            toggleTheme();
+            window.__toggleTheme?.();
         };
     }
 
